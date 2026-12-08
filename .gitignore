@@ -88,6 +88,8 @@ desktop.ini
 # Instrucciones locales para Claude Code (no se publican; guardar respaldo aparte)
 CLAUDE.md
 CLAUDE.local.md
+# Instrucciones para agentes que genera `next dev` automáticamente
+AGENTS.md
 EMPEZAR-AQUI.md
 
 # Código preliminar del kit: se conserva solo en local hasta que las
