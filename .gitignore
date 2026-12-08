@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# JuriData · .gitignore
+# Regla: si un archivo contiene secretos o datos reales de
+# clientes, su patrón va aquí ANTES de crearlo.
+# ─────────────────────────────────────────────────────────────
+
+# Dependencias y builds
+node_modules/
+.pnp
+.pnp.*
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno (solo se versiona .env.example)
+.env
+.env.*
+!.env.example
+
+# Llaves, certificados y firma digital (incluye llave criptográfica de Hacienda)
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+*.jks
+*.keystore
+secrets/
+certs/
+
+# Credenciales de Google / OAuth
+client_secret*.json
+credentials*.json
+token*.json
+service-account*.json
+*-sa.json
+
+# Supabase (estado local de la CLI)
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/**/.env
+
+# Datos reales, respaldos y exportaciones
+backups/
+exports/
+dumps/
+*.dump
+*.backup
+*.sql.gz
+datos-reales/
+**/privado/
+
+# Hosting (Netlify / Vercel)
+.vercel/
+.netlify/
+
+# Pruebas y cobertura
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Claude Code: configuración personal local
+.claude/settings.local.json
+
+# Instrucciones locales para Claude Code (no se publican; guardar respaldo aparte)
+CLAUDE.md
+CLAUDE.local.md
+EMPEZAR-AQUI.md
+
+# Código preliminar del kit: se conserva solo en local hasta que las
+# fases 2 y 3 lo integren (ver docs/specs/fase-00-cimientos.md, P3)
+referencia/

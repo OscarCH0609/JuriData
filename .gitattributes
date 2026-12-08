@@ -1,0 +1,14 @@
+# Finales de línea LF en el repositorio y en la copia de trabajo,
+# también en Windows. Evita diffs ruidosos y problemas con Prettier y los hooks.
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

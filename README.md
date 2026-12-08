@@ -1,1 +1,348 @@
+<!--
+  Living document. Update this README at the end of every phase:
+  move items from 🗓️ Planned to ✅ Done, add real screenshots, and remove anything
+  that is no longer accurate. Never describe unfinished work as finished.
+-->
+
+<div align="center">
+
 # JuriData
+
+**Practice management for law and notary offices in Costa Rica.**
+Cases, clients, custom legal workflows, court deadlines, Google Calendar, fees, and notarial protocol — in one bilingual web app.
+
+![Status](https://img.shields.io/badge/status-in%20development-22395C)
+![Version](https://img.shields.io/badge/version-0.0.0-6B6253)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-1B1E22)
+<!-- After Phase 0, add the CI badge:
+![CI](https://github.com/OscarCH0609/juridata/actions/workflows/ci.yml/badge.svg) -->
+
+[English](#overview) · [Resumen en español](#resumen-en-español)
+
+</div>
+
+---
+
+> **Project status:** JuriData is being built in public, one phase at a time. Every phase ships as a pull request, a version tag, and a changelog entry, so the commit history documents how the product evolves. The feature list below marks what is ✅ done and what is 🗓️ planned.
+
+## Table of contents
+
+- [Overview](#overview)
+- [Why JuriData](#why-juridata)
+- [Features](#features)
+- [Built for Costa Rica](#built-for-costa-rica)
+- [Roles and permissions](#roles-and-permissions)
+- [Bilingual by design](#bilingual-by-design)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Security and privacy](#security-and-privacy)
+- [Data model](#data-model)
+- [Roadmap](#roadmap)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Development workflow](#development-workflow)
+- [Screenshots](#screenshots)
+- [License](#license)
+- [Author](#author)
+- [Resumen en español](#resumen-en-español)
+
+## Overview
+
+JuriData is a multi-tenant SaaS web application for solo lawyers, notaries, and small law offices. It replaces the mix of paper files, spreadsheets, and scattered calendars that many offices still rely on with one place to:
+
+- keep a client database with conflict-of-interest checks,
+- **design the office's own legal workflows** (stages, tasks, and deadlines) and open case files from them,
+- calculate court deadlines in **business days**, using Costa Rican public holidays and court closures,
+- sync hearings and deadlines with **Google Calendar**,
+- track fees, expenses, payments, and client balances,
+- prepare monthly summaries that support tax filings with Costa Rica's Ministry of Finance (TRIBU-CR),
+- manage the **notarial protocol** and the fortnightly notarial index.
+
+The first user is a practicing attorney in Puriscal, Costa Rica, whose day-to-day work in labor, constitutional, and administrative litigation shaped the requirements.
+
+## Why JuriData
+
+International tools such as Clio, MyCase, and PracticePanther are excellent, but they are built around U.S. procedure, U.S. billing, and English-first interfaces. Local legal tech in Costa Rica is focused on legal research and AI-powered consultation. JuriData targets the gap in between: **daily office management** that understands Costa Rican deadlines, notarial obligations, and tax realities, in Spanish and English, with a modern interface.
+
+Design goals:
+
+1. **The lawyer models the work, not the developer.** Workflows are data, not code. Each office builds and versions its own process templates.
+2. **Zero manual database work.** Anyone with a Google account can sign up and set up an office from the UI. All schema changes ship as versioned migrations.
+3. **Confidentiality first.** Client data is protected by row-level security, encrypted tokens, and strict secret hygiene in a public repository.
+4. **Professional, not generic.** An editorial design system inspired by legal paper and notarial ink, instead of a stock dashboard template.
+
+## Features
+
+### Accounts and offices
+| Feature | Status |
+|---|---|
+| Sign in with Google (self-service sign-up) | 🗓️ Planned |
+| Guided onboarding: create an office in one step | 🗓️ Planned |
+| Invite assistants by email; they join automatically when they sign in | 🗓️ Planned |
+| Per-module permissions for assistants | 🗓️ Planned |
+| Settings: preferences, profile, office, team, integrations | 🗓️ Planned |
+
+### Clients
+| Feature | Status |
+|---|---|
+| Individuals and companies, with Costa Rican ID validation (cédula, cédula jurídica, DIMEX, passport) | 🗓️ Planned |
+| Conflict-of-interest check against clients and opposing parties (accent- and case-insensitive) | 🗓️ Planned |
+| Reusable opposing parties and institutions | 🗓️ Planned |
+| CSV import with preview | 🗓️ Planned |
+
+### Custom legal workflows
+| Feature | Status |
+|---|---|
+| Configurable practice areas per office | 🗓️ Planned |
+| Visual template editor: ordered stages, tasks, deadlines in business or calendar days | 🗓️ Planned |
+| Custom fields per template (text, number, date, list) | 🗓️ Planned |
+| Template versioning: existing case files keep the version they started with | 🗓️ Planned |
+| Starter templates (MEP teacher labor claim, amparo appeal, administrative litigation, property sale, special power of attorney) | 🗓️ Planned |
+
+### Case files
+| Feature | Status |
+|---|---|
+| Open a case file from any template, with automatic internal numbering | 🗓️ Planned |
+| "Foliated file" view: numbered stages with start date, deadline, and due date | 🗓️ Planned |
+| Activity log and internal notes | 🗓️ Planned |
+| Filters by area, status, owner, and client | 🗓️ Planned |
+
+### Calendar and deadlines
+| Feature | Status |
+|---|---|
+| Month, week, and agenda views; hearings, deadlines, meetings, signings | 🗓️ Planned |
+| Business-day deadline engine with Costa Rican holidays (including Holy Week) and custom closures | 🗓️ Planned |
+| Standalone deadline calculator | 🗓️ Planned |
+| Automatic due dates when a stage is completed; email reminders | 🗓️ Planned |
+| Two-way Google Calendar sync with a dedicated "JuriData" calendar | 🗓️ Planned |
+
+### Fees, payments, and tax support
+| Feature | Status |
+|---|---|
+| Fees (VAT 13 %, configurable) and reimbursable expenses per client and case | 🗓️ Planned |
+| Payments via SINPE Móvil, bank transfer, cash, or card, including partial payments | 🗓️ Planned |
+| Client statements as PDF, in the client's language | 🗓️ Planned |
+| Fee agreements: flat, per stage, or contingency | 🗓️ Planned |
+| Fee and stamp-duty calculator with configurable tables | 🗓️ Planned |
+| Monthly VAT summary and annual income summary to support filings in TRIBU-CR; CSV/Excel export | 🗓️ Planned |
+
+### Notarial protocol
+| Feature | Status |
+|---|---|
+| Deed registry: number, volume, folio, act, parties, amount, fees, stamps, status | 🗓️ Planned |
+| Gap-free numbering validation | 🗓️ Planned |
+| Fortnightly notarial index generation and filing reminders | 🗓️ Planned |
+| Shown only to users who practice as notaries | 🗓️ Planned |
+
+### Dashboard
+| Feature | Status |
+|---|---|
+| Today's and this week's deadlines, upcoming hearings, overdue tasks, balances due, cases by stage | 🗓️ Planned |
+
+## Built for Costa Rica
+
+- **Business-day deadlines.** Court deadlines skip weekends, national holidays (Holy Thursday and Good Friday are computed each year), and office-defined closures such as the Judiciary's collective vacation.
+- **TRIBU-CR.** Since October 2025, Costa Rica's tax filings go through TRIBU-CR, which cross-checks electronic invoices against declarations. TRIBU-CR has no public filing API, so JuriData prepares accurate monthly summaries (VAT form 150, income) for the lawyer or their accountant to file. Electronic invoicing (v4.4) is on the post-1.0 roadmap.
+- **Notarial obligations.** The fortnightly notarial index is due within five business days after the 15th and the last day of each month. JuriData builds the index from the deed registry and reminds the notary before the deadline.
+- **Local payment methods** such as SINPE Móvil, and amounts in colones (₡) or U.S. dollars.
+- **Data protection** aligned with Costa Rica's Law 8968 on personal data.
+
+## Roles and permissions
+
+| Role | What they can do |
+|---|---|
+| **Lawyer (office admin)** | Everything: configure the office, manage the team, see financial reports |
+| **Assistant** | Work on clients, case files, calendar, and billing, limited to the modules the lawyer enables |
+| **Client** *(planned, post-1.0)* | View the status of their own case files and shared documents through a client portal |
+
+Every table carries an `office_id` and is protected by Postgres **row-level security**. Users can never read or write data from another office, even with a crafted request.
+
+## Bilingual by design
+
+The whole interface is available in **Spanish and English** and can be switched at any time from *Settings → Preferences*, without signing out.
+
+- Built with `next-intl`, without locale prefixes in URLs.
+- The language preference is stored in the user profile, so it follows the user across devices.
+- No hard-coded UI strings: every string lives in `messages/es.json` and `messages/en.json`, and CI fails if a key is missing in either language.
+- Dates, numbers, currency, and plurals are formatted per locale.
+- A legal glossary keeps translations consistent (*expediente* → case file, *escritura* → public deed, *recurso de amparo* → amparo appeal).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Browser<br/>Next.js App Router<br/>React 19] -->|Server Actions / Route Handlers| S[Next.js server<br/>on Netlify]
+  S -->|supabase-js + RLS| DB[(Supabase Postgres)]
+  S --> ST[(Supabase Storage)]
+  U -->|Google OAuth| A[Supabase Auth]
+  A --> DB
+  S -->|Calendar API<br/>encrypted tokens| G[Google Calendar]
+  GH[GitHub Actions] -->|CI: lint · typecheck · test · build · gitleaks| GH
+  GH -->|supabase db push on merge| DB
+  GH -->|deploy| S
+```
+
+Key decisions (each documented as an ADR in `docs/adr/`):
+
+- **Server-first.** Data access runs in Server Components and Server Actions. The browser never receives the Supabase service-role key or OAuth tokens.
+- **Multi-tenancy in the database.** Isolation is enforced by RLS policies built on `is_member(office_id)` and `is_admin(office_id)` helpers, not only by application code.
+- **Snapshots for workflows.** A case file copies its template's stages when it is opened, so editing a template never rewrites history.
+- **Migrations as the only path to schema changes.** Local development uses the Supabase CLI; production migrations run from GitHub Actions on merge.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router), React 19, TypeScript (strict) |
+| Styling | Tailwind CSS v4 with custom design tokens; Spectral and Public Sans typefaces |
+| Data and auth | Supabase: Postgres, Row Level Security, Auth (Google), Storage |
+| Forms and validation | React Hook Form, Zod |
+| Internationalization | next-intl |
+| Dates | date-fns |
+| Testing | Vitest (unit, RLS), Playwright (end-to-end) |
+| CI/CD | GitHub Actions, gitleaks, Dependabot |
+| Hosting | Netlify (free tier) |
+
+The project runs entirely on free tiers.
+
+## Security and privacy
+
+JuriData handles information protected by attorney–client privilege, and this repository is public. Security is a requirement in every phase, not a final step.
+
+- **Secrets never reach Git.** A strict `.gitignore` covers environment files, private keys and certificates (including the Ministry of Finance signing key), Google credentials, Supabase local state, backups, and data exports. Only `.env.example` with empty placeholders is committed.
+- **Secret scanning** with gitleaks in a pre-commit hook and in CI, plus GitHub secret scanning and push protection.
+- **Row-level security on every table**, with automated tests proving that one office cannot access another office's data.
+- **Server-only credentials.** Only public Supabase values use the `NEXT_PUBLIC_` prefix; the service-role key and Google tokens stay on the server, and tokens are encrypted at rest.
+- **Validation on the server** with Zod for every input, even when the client also validates.
+- **No personal data in logs** or error messages.
+- **Fictional data only** in seeds, tests, and screenshots.
+- **Incident rule:** a leaked credential is rotated immediately; removing it from history is not enough.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Data model
+
+Simplified overview (the full schema lives in `supabase/migrations/`):
+
+```mermaid
+erDiagram
+  OFFICES ||--o{ OFFICE_MEMBERS : has
+  PROFILES ||--o{ OFFICE_MEMBERS : joins
+  OFFICES ||--o{ CLIENTS : owns
+  OFFICES ||--o{ PRACTICE_AREAS : defines
+  OFFICES ||--o{ PROCESS_TEMPLATES : designs
+  PROCESS_TEMPLATES ||--o{ TEMPLATE_VERSIONS : versions
+  CLIENTS ||--o{ CASE_FILES : has
+  TEMPLATE_VERSIONS ||--o{ CASE_FILES : instantiates
+  CASE_FILES ||--o{ CASE_STAGES : tracks
+  CASE_FILES ||--o{ CASE_ACTIVITY : logs
+  OFFICES ||--o{ EVENTS : schedules
+  CASE_FILES ||--o{ EVENTS : links
+  CLIENTS ||--o{ CHARGES : billed
+  CLIENTS ||--o{ PAYMENTS : pays
+  OFFICES ||--o{ DEEDS : records
+```
+
+> Table names are shown in English for readability; the actual schema uses Spanish domain names (for example `despachos`, `expedientes`, `escrituras`).
+
+## Roadmap
+
+| Phase | Scope | Version | Status |
+|---|---|---|---|
+| 0 | Foundations: public repo, CI, secret scanning, design system, Spanish/English switch | v0.1.0 | 🗓️ |
+| 1 | Google sign-in, self-service office setup, team and permissions, Settings | v0.2.0 | 🗓️ |
+| 2 | Clients, conflict checks, and custom workflow templates | v0.3.0 | 🗓️ |
+| 3 | Case files, calendar, and business-day deadlines | v0.4.0 | 🗓️ |
+| 4 | Two-way Google Calendar sync | v0.5.0 | 🗓️ |
+| 5 | Fees, payments, and tax-support reports | v0.6.0 | 🗓️ |
+| 6 | Notarial protocol, dashboard, and 1.0 launch | v1.0.0 | 🗓️ |
+
+After 1.0: client portal, document generation from templates, electronic invoicing (v4.4), and an AI assistant for case summaries and drafts.
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for detailed scope and acceptance criteria (in Spanish) and [CHANGELOG.md](CHANGELOG.md) for what each release shipped.
+
+## Getting started
+
+> Available after Phase 1. These instructions will be verified and updated as the project evolves.
+
+**Requirements:** Node.js 22+, npm, Docker (for the local Supabase stack), and the Supabase CLI.
+
+```bash
+git clone https://github.com/OscarCH0609/juridata.git
+cd juridata
+npm install
+
+cp .env.example .env.local      # fill in your own values; never commit this file
+
+supabase start                  # local Postgres, Auth, and Storage
+supabase db reset               # apply migrations and load fictional seed data
+
+npm run dev                     # http://localhost:3000
+```
+
+Google sign-in requires a one-time setup of an OAuth client in Google Cloud and the Google provider in Supabase. Step-by-step instructions are in `docs/configuracion-inicial.md`.
+
+### Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+| `npm run test` | Unit and RLS tests (Vitest) |
+| `npm run test:e2e` | End-to-end tests (Playwright) |
+
+## Project structure
+
+```
+src/
+  app/(public)/        landing and sign-in
+  app/(app)/           authenticated office routes
+  features/<module>/   components, server actions, Zod schemas, queries
+  lib/                 shared utilities (deadlines, formatting, Supabase clients)
+  i18n/                next-intl configuration
+messages/              es.json, en.json
+supabase/migrations/   versioned SQL migrations
+docs/                  roadmap, phase specs, ADRs, glossary
+```
+
+## Development workflow
+
+- **One phase at a time.** Each phase starts with a written spec (`docs/specs/`) that is reviewed before any code is written.
+- **Branch per phase** (`fase/NN-name`), small commits following Conventional Commits, a pull request with green CI, a squash merge, and a version tag.
+- **Quality gates** on every pull request: lint, type check, tests, build, and secret scanning.
+- **Documentation as part of done:** changelog, README, and roadmap are updated before a phase is closed.
+
+## Screenshots
+
+> Coming with Phase 0. All screenshots use fictional data.
+
+<!--
+| Case file ("foliated file") | Workflow editor | Calendar |
+|---|---|---|
+| ![](docs/img/expediente.png) | ![](docs/img/plantillas.png) | ![](docs/img/agenda.png) |
+-->
+
+## License
+
+Copyright © 2026 Óscar David Charpentier Zúñiga. **All rights reserved.**
+
+The source code is public so it can be viewed as part of the author's portfolio. It is **not open source**: no permission is granted to use, copy, modify, distribute, or deploy it without prior written consent. See [LICENSE](LICENSE).
+
+## Author
+
+**Óscar David Charpentier Zúñiga** — Software Engineering student at ULACIT, San José, Costa Rica.
+
+- GitHub: [@OscarCH0609](https://github.com/OscarCH0609)
+- LinkedIn: [oscar-charpentier-zuniga](https://www.linkedin.com/in/oscar-charpentier-zuniga)
+
+---
+
+## Resumen en español
+
+**JuriData** es una aplicación web para despachos de abogados y notarios en Costa Rica. Reúne clientes con control de conflictos, **procesos personalizables** que cada despacho diseña a su medida, expedientes, plazos calculados en días hábiles con los feriados de Costa Rica, sincronización con Google Calendar, honorarios y pagos (incluido SINPE Móvil), reportes de apoyo para TRIBU-CR y el protocolo notarial con su índice quincenal.
+
+La interfaz funciona completa en español e inglés, y el idioma se cambia en cualquier momento desde Configuración. Cualquier persona con cuenta de Google puede registrarse y crear su despacho sin pasos técnicos. El abogado administra el despacho e invita asistentes con permisos por módulo, y hay un portal para clientes planeado.
+
+El proyecto se construye por fases públicas: cada una queda registrada como un pull request, un tag de versión y una entrada en el changelog. El código es público como portafolio, pero **no es de código abierto**: todos los derechos están reservados.
