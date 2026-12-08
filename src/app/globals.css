@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño "editorial sobrio": papel legal y tinta notarial.
+ * Estos tokens son la única fuente de colores, tipografías y radios.
+ * tests/contraste.test.ts los lee de aquí para verificar el contraste AA.
+ */
+@theme {
+  --color-*: initial;
+  --color-papel: #f5f2ea; /* papel bond: fondo */
+  --color-lomo: #eae4d6; /* papel de lomo: barra lateral y superficies */
+  --color-tinta: #1b1e22; /* texto */
+  --color-acento: #22395c; /* tinta notarial azul: único acento */
+  --color-sepia: #6b6253; /* texto secundario */
+  --color-exito: #3f6b4e; /* pagado, completado */
+  --color-alerta: #885e1b; /* por vencer (el #9a6b1f original no cumplía AA) */
+  --color-peligro: #8e3b2f; /* vencido */
+  --color-regla: #d3cbb9; /* reglas finas decorativas (no lleva texto) */
+  --color-black: #000;
+  --color-transparent: transparent;
+
+  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
+
+  --radius-control: 5px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
