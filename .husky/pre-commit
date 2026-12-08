@@ -1,0 +1,23 @@
+# 1. Escaneo de secretos sobre lo preparado para commit.
+#    Si gitleaks no está instalado, el commit se bloquea: preferimos un commit
+#    detenido a un secreto publicado en un repositorio público.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo ""
+  echo "✖ gitleaks no está instalado, así que el commit se detuvo."
+  echo "  Instalalo y abrí una terminal nueva:"
+  echo "    Windows: winget install --id Gitleaks.Gitleaks -e --source winget"
+  echo "    macOS:   brew install gitleaks"
+  echo ""
+  exit 1
+fi
+
+gitleaks git --staged --redact --no-banner --config .gitleaks.toml || {
+  echo ""
+  echo "✖ gitleaks encontró un posible secreto en los cambios preparados."
+  echo "  Sacalo del commit. Si ya se publicó en algún lado, rotá la credencial."
+  echo ""
+  exit 1
+}
+
+# 2. ESLint y Prettier solo sobre los archivos modificados.
+npx lint-staged

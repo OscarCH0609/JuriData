@@ -1,0 +1,21 @@
+# Configuración de gitleaks para JuriData.
+# Usa todas las reglas por defecto y agrega reglas propias del stack.
+title = "JuriData"
+
+[extend]
+useDefault = true
+
+# Llaves secretas de Supabase con el formato nuevo (sb_secret_...).
+# Las llaves heredadas en formato JWT ya las detecta la regla "jwt" por defecto.
+[[rules]]
+id = "supabase-secret-key"
+description = "Llave secreta de Supabase"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}\b'''
+keywords = ["sb_secret_"]
+
+# Llave de cifrado de tokens OAuth (32 bytes en base64) asignada en un archivo.
+[[rules]]
+id = "juridata-token-encryption-key"
+description = "Llave de cifrado de tokens de JuriData"
+regex = '''TOKEN_ENCRYPTION_KEY\s*=\s*['"]?[A-Za-z0-9+/]{43}=['"]?'''
+keywords = ["TOKEN_ENCRYPTION_KEY"]
