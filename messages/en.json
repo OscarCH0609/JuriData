@@ -1,0 +1,100 @@
+{
+  "app": {
+    "nombre": "JuriData",
+    "descripcion": "Practice management for law and notary offices in Costa Rica."
+  },
+  "navegacion": {
+    "marca": "JuriData",
+    "principal": "Main navigation",
+    "menu": "Menu",
+    "cerrarMenu": "Close menu",
+    "saltarAlContenido": "Skip to content"
+  },
+  "idioma": {
+    "etiqueta": "Language",
+    "nombre": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "corto": {
+      "es": "ES",
+      "en": "EN"
+    }
+  },
+  "modulos": {
+    "escritorio": {
+      "titulo": "Dashboard",
+      "descripcion": "Your day at a glance: today's and this week's deadlines, upcoming hearings, overdue tasks, and balances due."
+    },
+    "clientes": {
+      "titulo": "Clients",
+      "descripcion": "Individuals and companies, with ID validation and conflict-of-interest checks."
+    },
+    "procesos": {
+      "titulo": "Workflows",
+      "descripcion": "Your office's process templates: stages, tasks, and deadlines in business or calendar days, designed your way."
+    },
+    "expedientes": {
+      "titulo": "Case files",
+      "descripcion": "Each case file as a foliated file: numbered stages, deadlines, due dates, and an activity log."
+    },
+    "agenda": {
+      "titulo": "Calendar",
+      "descripcion": "Hearings, deadlines, meetings, and signings, with deadlines calculated using Costa Rican public holidays."
+    },
+    "cobros": {
+      "titulo": "Billing",
+      "descripcion": "Fees, expenses, payments, and statements by client and by case file."
+    },
+    "reportes": {
+      "titulo": "Reports",
+      "descripcion": "Summaries that support your TRIBU-CR filings: monthly VAT, expenses, and annual income."
+    },
+    "protocolo": {
+      "titulo": "Notarial protocol",
+      "descripcion": "Public deeds, volumes, and folios, with the fortnightly notarial index and its filing reminder."
+    },
+    "configuracion": {
+      "titulo": "Settings",
+      "descripcion": "Preferences, profile, office details, team and permissions, and integrations."
+    }
+  },
+  "pagina": {
+    "folio": "Phase {fase}",
+    "disponibleEnFase": "This module arrives in phase {fase} of the roadmap."
+  },
+  "noEncontrado": {
+    "codigo": "404",
+    "titulo": "We couldn't find this page",
+    "descripcion": "The address may be misspelled, or the page may no longer exist.",
+    "volver": "Go to the dashboard"
+  },
+  "diseno": {
+    "titulo": "Design system",
+    "descripcion": "Internal page to review the design tokens. Only available in development.",
+    "colores": "Colors",
+    "tipografia": "Typography",
+    "titular": "Case file 0042-2026 · Labor claim",
+    "parrafo": "Public Sans for the interface: text, forms, and tables. Amounts and dates use tabular figures.",
+    "cifras": "₡1,250,000.00 · 12/15/2026",
+    "controles": "Controls",
+    "botonPrimario": "Save client",
+    "botonSecundario": "Cancel",
+    "enlace": "View case file",
+    "estados": "Statuses",
+    "pagado": "Paid",
+    "porVencer": "Due soon",
+    "vencido": "Overdue",
+    "token": {
+      "papel": "Bond paper",
+      "lomo": "Spine paper",
+      "tinta": "Ink",
+      "acento": "Notarial ink",
+      "sepia": "Sepia",
+      "exito": "Green",
+      "alerta": "Amber",
+      "peligro": "Brick red",
+      "regla": "Rule"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "app": {
+    "nombre": "JuriData",
+    "descripcion": "Gestión de despachos de abogados y notarios en Costa Rica."
+  },
+  "navegacion": {
+    "marca": "JuriData",
+    "principal": "Navegación principal",
+    "menu": "Menú",
+    "cerrarMenu": "Cerrar menú",
+    "saltarAlContenido": "Saltar al contenido"
+  },
+  "idioma": {
+    "etiqueta": "Idioma",
+    "nombre": {
+      "es": "Español",
+      "en": "Inglés"
+    },
+    "corto": {
+      "es": "ES",
+      "en": "EN"
+    }
+  },
+  "modulos": {
+    "escritorio": {
+      "titulo": "Escritorio",
+      "descripcion": "Tu día de un vistazo: vencimientos de hoy y de la semana, audiencias próximas, tareas atrasadas y saldos por cobrar."
+    },
+    "clientes": {
+      "titulo": "Clientes",
+      "descripcion": "Personas físicas y jurídicas, con validación de identificación y control de conflictos de interés."
+    },
+    "procesos": {
+      "titulo": "Procesos",
+      "descripcion": "Las plantillas de proceso de tu despacho: etapas, tareas y plazos en días hábiles o naturales, diseñados a tu medida."
+    },
+    "expedientes": {
+      "titulo": "Expedientes",
+      "descripcion": "Cada expediente como un legajo foliado: etapas numeradas, plazos, vencimientos y bitácora de actuaciones."
+    },
+    "agenda": {
+      "titulo": "Agenda",
+      "descripcion": "Audiencias, vencimientos, citas y firmas, con plazos calculados según los feriados de Costa Rica."
+    },
+    "cobros": {
+      "titulo": "Cobros",
+      "descripcion": "Honorarios, gastos, pagos y estados de cuenta por cliente y por expediente."
+    },
+    "reportes": {
+      "titulo": "Reportes",
+      "descripcion": "Resúmenes de apoyo para tus declaraciones en TRIBU-CR: IVA mensual, gastos e ingresos anuales."
+    },
+    "protocolo": {
+      "titulo": "Protocolo notarial",
+      "descripcion": "Escrituras, tomos y folios, con el índice notarial quincenal y el recordatorio de su plazo."
+    },
+    "configuracion": {
+      "titulo": "Configuración",
+      "descripcion": "Preferencias, perfil, datos del despacho, equipo y permisos, e integraciones."
+    }
+  },
+  "pagina": {
+    "folio": "Fase {fase}",
+    "disponibleEnFase": "Este módulo llega en la fase {fase} de la hoja de ruta."
+  },
+  "noEncontrado": {
+    "codigo": "404",
+    "titulo": "No encontramos esta página",
+    "descripcion": "Puede que la dirección esté mal escrita o que la página ya no exista.",
+    "volver": "Ir al escritorio"
+  },
+  "diseno": {
+    "titulo": "Sistema de diseño",
+    "descripcion": "Página interna para revisar los tokens. Solo existe en desarrollo.",
+    "colores": "Colores",
+    "tipografia": "Tipografía",
+    "titular": "Expediente 0042-2026 · Reclamo laboral",
+    "parrafo": "Public Sans para la interfaz: textos, formularios y tablas. Los montos y las fechas usan cifras tabulares.",
+    "cifras": "₡1 250 000,00 · 15/12/2026",
+    "controles": "Controles",
+    "botonPrimario": "Guardar cliente",
+    "botonSecundario": "Cancelar",
+    "enlace": "Ver expediente",
+    "estados": "Estados",
+    "pagado": "Pagado",
+    "porVencer": "Por vencer",
+    "vencido": "Vencido",
+    "token": {
+      "papel": "Papel bond",
+      "lomo": "Papel de lomo",
+      "tinta": "Tinta",
+      "acento": "Tinta notarial",
+      "sepia": "Sepia",
+      "exito": "Verde",
+      "alerta": "Ámbar",
+      "peligro": "Rojo ladrillo",
+      "regla": "Regla"
+    }
+  }
+}
