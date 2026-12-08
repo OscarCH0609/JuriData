@@ -5,6 +5,7 @@ Resumen de lo que ofrecen otras herramientas y qué tomamos para JuriData. Sirve
 ## Comerciales internacionales
 
 **Clio, MyCase, PracticePanther, Smokeball, Rocket Matter, CosmoLex, Filevine.** Son los líderes para despachos pequeños y medianos, con precios de entrada entre unos 39 y 59 USD por usuario al mes. Todos cubren gestión de casos, facturación, portal del cliente y firma electrónica.
+
 - Clio: el más completo y con más integraciones (250+).
 - MyCase: fuerte en captación de clientes (intake) y portal del cliente.
 - PracticePanther: fuerte en automatización de flujos de trabajo.
@@ -16,6 +17,7 @@ Resumen de lo que ofrecen otras herramientas y qué tomamos para JuriData. Sirve
 ## Latinoamérica
 
 **Lemontech (Chile).** Se presenta como la legaltech número 1 de la región: más de 1.300 clientes en 15 países. Productos:
+
 - TimeBilling: facturación por horas.
 - CaseTracking: seguimiento de juicios con monitoreo automático de los portales judiciales.
 - LemonSuite y LemonFlow: gestión de despachos y departamentos legales.
@@ -27,7 +29,7 @@ Sus clientes priorizan la seguridad y las certificaciones incluso por encima de 
 ## Costa Rica
 
 - **Master Lex**: más de 30 años en tecnología jurídica y notarial en Centroamérica, con cobro con tarjeta para abogados y notarios. Ahora integrada a Tirant lo Blanch, que lanzó SOFIA 3.0, una IA jurídica.
-- **GlobaLex**: lanzó *Lexi*, asistente con IA especializado en legislación, jurisprudencia, cálculos y modelos de documentos.
+- **GlobaLex**: lanzó _Lexi_, asistente con IA especializado en legislación, jurisprudencia, cálculos y modelos de documentos.
 - **Hallazgo:** el mercado local se mueve hacia la consulta jurídica con IA, pero no aparece un producto moderno, en español costarricense, centrado en la **gestión diaria** del despacho que combine litigio, notariado, plazos hábiles locales y la realidad de Hacienda. Ese es el espacio de JuriData.
 
 ## Open source (referencias de código y diseño)
