@@ -6,6 +6,7 @@ import { z } from "zod";
 import type { EstadoFormulario } from "@/features/configuracion/acciones";
 import { obtenerContexto } from "@/features/cuentas/contexto";
 import { sumarPlazo } from "@/lib/plazos";
+import { empujarEvento, quitarDeGoogle } from "@/features/google/sincronizacion";
 import { obtenerInhabiles } from "./inhabiles";
 
 const TIPOS = ["audiencia", "vencimiento", "cita", "firma", "otro"] as const;
@@ -63,15 +64,20 @@ export async function guardarEvento(
     lugar: d.lugar,
     notas: d.notas,
   };
-  const { error } = d.id
+  const { data: guardado, error } = d.id
     ? await supabase
         .from("eventos")
         .update({ ...fila, recordatorio_enviado: false })
         .eq("id", d.id)
+        .select("id")
+        .single()
     : await supabase
         .from("eventos")
-        .insert({ ...fila, despacho_id: despachoId, creado_por: usuario.id });
-  if (error) return { error: "servidor" };
+        .insert({ ...fila, despacho_id: despachoId, creado_por: usuario.id })
+        .select("id")
+        .single();
+  if (error || !guardado) return { error: "servidor" };
+  await empujarEvento(guardado.id as string);
   revalidatePath("/agenda");
   redirect(`/agenda?fecha=${d.fecha}`);
 }
@@ -79,7 +85,13 @@ export async function guardarEvento(
 export async function eliminarEvento(formData: FormData) {
   const id = z.uuid().parse(formData.get("id"));
   const { supabase } = await obtenerContexto();
-  await supabase.from("eventos").delete().eq("id", id);
+  const { data: borrado } = await supabase
+    .from("eventos")
+    .delete()
+    .eq("id", id)
+    .select("creado_por, google_event_id")
+    .maybeSingle<{ creado_por: string | null; google_event_id: string | null }>();
+  if (borrado) await quitarDeGoogle(borrado.creado_por, borrado.google_event_id);
   revalidatePath("/agenda");
   redirect("/agenda");
 }

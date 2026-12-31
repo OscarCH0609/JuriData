@@ -203,8 +203,31 @@
     },
     "integraciones": {
       "calendar": "Google Calendar",
-      "calendarDescripcion": "Sincroniza tu agenda de JuriData con tu calendario de Google, en ambos sentidos.",
-      "proximamente": "Disponible en la fase 4"
+      "calendarDescripcion": "Tus audiencias, citas y vencimientos aparecen en tu Google Calendar, y lo que cambiés allá vuelve a la agenda de JuriData.",
+      "conectar": "Conectar Google Calendar",
+      "permisos": "Google te va a pedir permiso para crear un calendario llamado JuriData y administrar sus eventos. No leemos tus otros calendarios.",
+      "noConfigurado": "La integración todavía no está configurada en este servidor. Seguí los pasos de la guía de configuración inicial.",
+      "conectadoOk": "Google Calendar quedó conectado.",
+      "cuenta": "Cuenta de Google",
+      "cuentaDesconocida": "Cuenta conectada",
+      "calendario": "Calendario",
+      "calendarioDedicado": "JuriData (calendario propio)",
+      "calendarioPrincipal": "Calendario principal",
+      "ultimaSincronizacion": "Última sincronización",
+      "nunca": "Todavía no",
+      "sincronizar": "Sincronizar ahora",
+      "desconectar": "Desconectar",
+      "comoFunciona": "Los cambios de JuriData se envían al instante. Los cambios hechos en Google llegan cada 15 minutos o cuando tocás Sincronizar ahora. Al desconectar, revocamos el permiso y borramos las credenciales; los eventos ya copiados se quedan en ambos lados.",
+      "errorSincronizacion": "La última sincronización falló. Probá de nuevo; si sigue fallando, desconectá y volvé a conectar.",
+      "errores": {
+        "estado": "La solicitud expiró o no es válida. Intentá conectar de nuevo.",
+        "cancelado": "Cancelaste el permiso en Google. No se conectó nada.",
+        "sinRefresh": "Google no entregó un permiso permanente. Quitá JuriData de los permisos de tu cuenta de Google e intentá de nuevo.",
+        "alcance": "No se concedió el permiso de calendario. Marcá la casilla de Google Calendar al conectar.",
+        "servidor": "No pudimos guardar la conexión. Intentá de nuevo.",
+        "google": "Google no respondió como esperábamos. Intentá de nuevo en unos minutos.",
+        "configuracion": "La integración todavía no está configurada en este servidor."
+      }
     },
     "areas": {
       "ayuda": "Las áreas agrupan tus plantillas de proceso. Ocultar un área no borra sus plantillas.",

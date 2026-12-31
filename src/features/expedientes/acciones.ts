@@ -6,6 +6,7 @@ import { z } from "zod";
 import { obtenerInhabiles } from "@/features/agenda/inhabiles";
 import type { EstadoFormulario } from "@/features/configuracion/acciones";
 import { obtenerContexto } from "@/features/cuentas/contexto";
+import { empujarEvento, quitarDeGoogle } from "@/features/google/sincronizacion";
 import type { CampoGuardado, Plantilla } from "@/features/procesos/esquema";
 import { hoyCostaRica, sumarPlazo, type Fecha } from "@/lib/plazos";
 import type { EtapaExpediente } from "./tipos";
@@ -56,21 +57,42 @@ async function programarEtapa(
   await supabase.from("etapas_expediente").update({ inicio, vencimiento }).eq("id", etapa.id);
   if (vencimiento) {
     // Todo el día en Costa Rica: de 00:00 a 23:59 en UTC−6.
-    await supabase.from("eventos").upsert(
-      {
-        despacho_id: ctx.despachoId,
-        expediente_id: ctx.expedienteId,
-        etapa_id: etapa.id,
-        tipo: "vencimiento",
-        titulo: `${ctx.numero} · ${etapa.nombre}`,
-        inicio: `${vencimiento}T06:00:00Z`,
-        fin: `${vencimiento}T06:00:00Z`,
-        todo_el_dia: true,
-        creado_por: ctx.usuarioId,
-      },
-      { onConflict: "etapa_id" },
-    );
+    await supabase
+      .from("eventos")
+      .upsert(
+        {
+          despacho_id: ctx.despachoId,
+          expediente_id: ctx.expedienteId,
+          etapa_id: etapa.id,
+          tipo: "vencimiento",
+          titulo: `${ctx.numero} · ${etapa.nombre}`,
+          inicio: `${vencimiento}T06:00:00Z`,
+          fin: `${vencimiento}T06:00:00Z`,
+          todo_el_dia: true,
+          creado_por: ctx.usuarioId,
+        },
+        { onConflict: "etapa_id" },
+      )
+      .select("id")
+      .single()
+      .then(async ({ data }) => {
+        if (data) await empujarEvento(data.id as string);
+      });
   }
+}
+
+/** Borra el vencimiento de una etapa aquí y en Google Calendar. */
+async function borrarVencimiento(
+  supabase: Awaited<ReturnType<typeof obtenerContexto>>["supabase"],
+  etapaId: string,
+) {
+  const { data } = await supabase
+    .from("eventos")
+    .delete()
+    .eq("etapa_id", etapaId)
+    .select("creado_por, google_event_id")
+    .returns<{ creado_por: string | null; google_event_id: string | null }[]>();
+  for (const e of data ?? []) await quitarDeGoogle(e.creado_por, e.google_event_id);
 }
 
 /** Crea un expediente a partir de una plantilla y programa el vencimiento de la primera etapa. */
@@ -169,7 +191,7 @@ export async function completarEtapa(formData: FormData) {
   if (!etapa) return;
 
   await supabase.from("etapas_expediente").update({ completada: hoy }).eq("id", id);
-  await supabase.from("eventos").delete().eq("etapa_id", id);
+  await borrarVencimiento(supabase, id);
 
   const [{ data: siguiente }, { data: expediente }] = await Promise.all([
     supabase
@@ -227,7 +249,7 @@ export async function reabrirEtapa(formData: FormData) {
       .from("etapas_expediente")
       .update({ inicio: null, vencimiento: null })
       .eq("id", siguiente.id);
-    await supabase.from("eventos").delete().eq("etapa_id", siguiente.id);
+    await borrarVencimiento(supabase, siguiente.id);
   }
   revalidatePath(`/expedientes/${etapa.expediente_id}`);
 }
