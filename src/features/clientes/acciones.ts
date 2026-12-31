@@ -90,7 +90,11 @@ export async function guardarPersona(
 export async function eliminarPersona(formData: FormData) {
   const id = z.uuid().parse(formData.get("id"));
   const { supabase } = await obtenerContexto();
-  await supabase.from("personas").delete().eq("id", id);
+  // Un cliente con expedientes no se puede borrar (la llave foránea lo impide):
+  // se vuelve a su ficha con el aviso en lugar de fingir que se eliminó.
+  const { error } = await supabase.from("personas").delete().eq("id", id);
+  if (error)
+    redirect(`/clientes/${id}?error=${error.code === "23503" ? "tieneExpedientes" : "servidor"}`);
   revalidatePath("/clientes");
   redirect("/clientes");
 }

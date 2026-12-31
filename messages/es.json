@@ -399,6 +399,12 @@
         "direccion": "Es demasiado largo.",
         "ocupacion": "Es demasiado largo.",
         "notas": "Es demasiado largo."
+      },
+      "idioma": "Idioma de los documentos",
+      "idiomaAyuda": "Estados de cuenta y correos salen en este idioma.",
+      "idiomas": {
+        "es": "Español",
+        "en": "Inglés"
       }
     },
     "importacion": {
@@ -425,7 +431,9 @@
     "idiomas": {
       "es": "Español",
       "en": "Inglés"
-    }
+    },
+    "noEliminable": "No se puede eliminar porque tiene expedientes. Cerrá o archivá sus expedientes; la ficha se conserva como respaldo.",
+    "errorEliminar": "No pudimos eliminarlo. Intentá de nuevo."
   },
   "procesos": {
     "nueva": "Nueva plantilla",

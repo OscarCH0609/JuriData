@@ -399,6 +399,12 @@
         "direccion": "It's too long.",
         "ocupacion": "It's too long.",
         "notas": "It's too long."
+      },
+      "idioma": "Document language",
+      "idiomaAyuda": "Statements and emails are sent in this language.",
+      "idiomas": {
+        "es": "Spanish",
+        "en": "English"
       }
     },
     "importacion": {
@@ -425,7 +431,9 @@
     "idiomas": {
       "es": "Spanish",
       "en": "English"
-    }
+    },
+    "noEliminable": "This person can't be deleted because they have case files. Close or archive the case files; the record is kept for reference.",
+    "errorEliminar": "We couldn't delete it. Try again."
   },
   "procesos": {
     "nueva": "New template",
