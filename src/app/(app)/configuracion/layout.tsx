@@ -5,7 +5,15 @@ import { obtenerContexto } from "@/features/cuentas/contexto";
 import { SubnavConfiguracion } from "@/features/configuracion/SubnavConfiguracion";
 
 // Secciones implementadas hasta ahora; las fases siguientes agregan las suyas.
-const DISPONIBLES = ["preferencias", "perfil", "despacho", "equipo", "areas", "integraciones"];
+const DISPONIBLES = [
+  "preferencias",
+  "perfil",
+  "despacho",
+  "equipo",
+  "areas",
+  "diasInhabiles",
+  "integraciones",
+];
 
 export default async function LayoutConfiguracion({ children }: { children: ReactNode }) {
   const t = await getTranslations("modulos.configuracion");

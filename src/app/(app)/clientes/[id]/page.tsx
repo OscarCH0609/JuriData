@@ -29,12 +29,22 @@ function Dato({ etiqueta, children }: { etiqueta: string; children: ReactNode })
 
 export default async function PaginaPersona({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { esAdmin } = await requerirModulo("clientes");
+  const { esAdmin, supabase, membresia } = await requerirModulo("clientes");
   const persona = await obtenerPersona(id);
   const t = await getTranslations("clientes");
   const tf = await getTranslations("clientes.formulario");
   const formato = await getFormatter();
   const vacio = t("sinDato");
+
+  const verExpedientes = membresia.es_admin || membresia.permisos.includes("expedientes");
+  const { data: expedientes } = verExpedientes
+    ? await supabase
+        .from("expedientes")
+        .select("id, numero, titulo, estado")
+        .or(`cliente_id.eq.${persona.id},contraparte_id.eq.${persona.id}`)
+        .order("creado_en", { ascending: false })
+        .returns<{ id: string; numero: string; titulo: string; estado: string }[]>()
+    : { data: [] };
 
   const ubicacion = [persona.distrito, persona.canton, persona.provincia]
     .filter(Boolean)
@@ -94,6 +104,36 @@ export default async function PaginaPersona({ params }: { params: Promise<{ id: 
           </span>
         </Dato>
       </dl>
+
+      {verExpedientes ? (
+        <section className="border-regla mt-8 border-t pt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className="font-serif text-2xl font-medium">{t("expedientes")}</h2>
+            {persona.relacion === "cliente" ? (
+              <Link
+                href={`/expedientes/nuevo?cliente=${persona.id}`}
+                className="text-acento font-semibold hover:underline"
+              >
+                {t("nuevoExpediente")}
+              </Link>
+            ) : null}
+          </div>
+          {(expedientes ?? []).length === 0 ? (
+            <p className="text-sepia mt-3">{t("sinExpedientes")}</p>
+          ) : (
+            <ul className="divide-regla mt-3 divide-y">
+              {(expedientes ?? []).map((x) => (
+                <li key={x.id} className="grid grid-cols-[8rem_1fr] gap-4 py-2">
+                  <span className="text-sepia font-serif tabular-nums">{x.numero}</span>
+                  <Link href={`/expedientes/${x.id}`} className="text-acento hover:underline">
+                    {x.titulo}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
 
       {persona.notas ? (
         <section className="border-regla mt-8 border-t pt-6">

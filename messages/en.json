@@ -212,6 +212,20 @@
       "mostrar": "Show",
       "nueva": "New practice area",
       "agregar": "Add area"
+    },
+    "diasInhabiles": {
+      "ayuda": "Deadlines in business days skip weekends, statutory holidays and the days you add here: the Judiciary's collective vacation, office closures or holidays moved by law.",
+      "desde": "From",
+      "hasta": "To",
+      "hastaAyuda": "Leave it empty for a single day.",
+      "descripcion": "Reason",
+      "descripcionEjemplo": "Judiciary collective vacation",
+      "agregar": "Add non-working days",
+      "delDespacho": "Law office non-working days",
+      "ninguno": "You haven't added any non-working days yet.",
+      "quitar": "Remove",
+      "feriados": "Statutory holidays {anio}",
+      "feriadosAyuda": "Calculated automatically every year, including Holy Week. If a law moves a holiday, add the moved day above."
     }
   },
   "clientes": {
@@ -328,7 +342,10 @@
       "importar": "Import {total} rows",
       "volver": "Back to clients",
       "resultado": "{importadas} rows imported. {rechazadas} were skipped because of errors."
-    }
+    },
+    "expedientes": "Case files",
+    "nuevoExpediente": "Open case file",
+    "sinExpedientes": "No case files yet."
   },
   "procesos": {
     "nueva": "New template",
@@ -397,6 +414,155 @@
       "agregarCampo": "Add field",
       "guardar": "Save template",
       "avisoVersion": "Saved as a new version. Existing case files keep theirs."
+    }
+  },
+  "plazos": {
+    "vencido": "Was due {fecha} ({dias, plural, one {# day} other {# days}} ago)",
+    "porVencer": "Due {fecha} ({dias, plural, =0 {that is today} one {in # day} other {in # days}})",
+    "aTiempo": "Due {fecha}",
+    "feriados": {
+      "anioNuevo": "New Year's Day",
+      "juevesSanto": "Holy Thursday",
+      "viernesSanto": "Good Friday",
+      "juanSantamaria": "Juan Santamaría Day",
+      "trabajador": "Labor Day",
+      "anexionNicoya": "Annexation of Nicoya",
+      "virgenAngeles": "Our Lady of the Angels",
+      "diaMadre": "Mother's Day",
+      "personaNegra": "Black Person's Day",
+      "independencia": "Independence Day",
+      "abolicionEjercito": "Army Abolition Day",
+      "navidad": "Christmas Day"
+    }
+  },
+  "recordatorios": {
+    "asunto": "Reminder: {titulo} ({fecha})",
+    "cuerpo": "Hello,\n\nThis is a reminder of this item on the {despacho} calendar:\n\n{titulo}\nDate: {fecha}\n\nSee the details in JuriData.\n\nThis email is sent automatically."
+  },
+  "expedientes": {
+    "buscar": "Search",
+    "buscarPlaceholder": "Title, internal number or court number",
+    "estado": "Status",
+    "estados": {
+      "activo": "Active",
+      "suspendido": "Suspended",
+      "cerrado": "Closed",
+      "archivado": "Archived"
+    },
+    "sinResultados": "No case files match.",
+    "vacio": "No case files with this status.",
+    "etapaActual": "Stage: {etapa}",
+    "sinDato": "—",
+    "legajo": "Dossier",
+    "folio": "F. {numero}",
+    "completadaEl": "Completed {fecha}",
+    "iniciada": "Started {fecha}",
+    "sinPlazo": "No fixed deadline",
+    "pendiente": "Pending",
+    "plazoHabiles": "{dias, plural, one {# business day} other {# business days}} deadline",
+    "plazoNaturales": "{dias, plural, one {# calendar day} other {# calendar days}} deadline",
+    "completarEtapa": "Complete stage",
+    "reabrir": "Reopen this stage",
+    "cliente": "Client",
+    "contraparte": "Opposing party",
+    "oficina": "Office",
+    "responsable": "Lawyer in charge",
+    "apertura": "Opened",
+    "honorarios": "Agreed fees",
+    "plantilla": "Template",
+    "plantillaVersion": "{nombre} (v{version})",
+    "cambiar": "Change",
+    "editarDatos": "Edit case file details",
+    "guardarDatos": "Save details",
+    "tituloCampo": "Title",
+    "numeroJudicial": "Court number",
+    "bitacora": {
+      "titulo": "Activity log",
+      "nueva": "New entry",
+      "placeholder": "What happened: filing submitted, ruling served, call with the client…",
+      "agregar": "Add to the log",
+      "interna": "Internal note (the client will never see it)",
+      "notaInterna": "Internal note"
+    },
+    "nuevo": {
+      "encabezado": "New case file",
+      "descripcion": "Choose the client and the template. The stages are copied into the case file and the first deadline starts running from the opening date.",
+      "titulo": "Title",
+      "tituloAyuda": "For example: Professional career salary differences.",
+      "cliente": "Client",
+      "contraparte": "Opposing party",
+      "sinContraparte": "No opposing party",
+      "plantilla": "Workflow template",
+      "responsable": "Lawyer in charge",
+      "numeroJudicial": "Court number",
+      "numeroJudicialAyuda": "Optional. You can add it later.",
+      "oficina": "Office",
+      "oficinaAyuda": "Court, tribunal or institution.",
+      "apertura": "Opening date",
+      "aperturaAyuda": "The first stage's deadline runs from here.",
+      "honorarios": "Agreed fees (₡)",
+      "camposPlantilla": "Template details",
+      "crear": "Create case file",
+      "errorCampo": "Check this field.",
+      "faltanClientes": "To open a case file you first need at least one client.",
+      "faltanPlantillas": "To open a case file you first need at least one workflow template.",
+      "crearCliente": "Add client",
+      "crearPlantilla": "Create template"
+    }
+  },
+  "agenda": {
+    "calculadora": "Deadline calculator",
+    "nuevoEvento": "New event",
+    "editarEvento": "Edit event",
+    "eliminarEvento": "Delete event",
+    "eventoDeEtapa": "This deadline was created by a case file stage.",
+    "verExpediente": "View case file",
+    "anterior": "Previous period",
+    "siguiente": "Next period",
+    "anteriorCorto": "Previous",
+    "siguienteCorto": "Next",
+    "hoy": "Today",
+    "vistas": "Calendar view",
+    "vista": {
+      "mes": "Month",
+      "semana": "Week",
+      "lista": "List"
+    },
+    "inhabil": "Non-working",
+    "masEventos": "{total} more",
+    "todoElDia": "All day",
+    "sinEventos": "No events in the next 60 days.",
+    "tipos": {
+      "audiencia": "Hearing",
+      "vencimiento": "Deadline",
+      "cita": "Appointment",
+      "firma": "Signing",
+      "otro": "Other"
+    },
+    "formulario": {
+      "titulo": "Title",
+      "tipo": "Type",
+      "fecha": "Date",
+      "todoElDia": "All day",
+      "horaInicio": "Start time",
+      "horaFin": "End time",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "lugar": "Location",
+      "notas": "Notes",
+      "guardar": "Save event"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Work out when a deadline expires. It uses Costa Rica's holidays and your office's non-working days. The start day doesn't count.",
+      "desde": "Service or start date",
+      "desdeAyuda": "The deadline starts running the next day.",
+      "dias": "Days",
+      "tipo": "Type of days",
+      "habiles": "Business",
+      "naturales": "Calendar",
+      "calcular": "Calculate due date",
+      "vence": "The deadline expires on",
+      "error": "Check the date and the number of days."
     }
   }
 }

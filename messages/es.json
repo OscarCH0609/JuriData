@@ -212,6 +212,20 @@
       "mostrar": "Mostrar",
       "nueva": "Nueva área de práctica",
       "agregar": "Agregar área"
+    },
+    "diasInhabiles": {
+      "ayuda": "Los plazos en días hábiles se saltan fines de semana, feriados de ley y los días que agregués aquí: vacaciones colectivas del Poder Judicial, cierres del despacho o feriados trasladados por ley.",
+      "desde": "Desde",
+      "hasta": "Hasta",
+      "hastaAyuda": "Dejalo vacío si es un solo día.",
+      "descripcion": "Motivo",
+      "descripcionEjemplo": "Vacaciones colectivas del Poder Judicial",
+      "agregar": "Agregar días inhábiles",
+      "delDespacho": "Días inhábiles del despacho",
+      "ninguno": "Todavía no agregaste días inhábiles.",
+      "quitar": "Quitar",
+      "feriados": "Feriados de ley {anio}",
+      "feriadosAyuda": "Se calculan solos cada año, incluida Semana Santa. Si una ley traslada un feriado, agregá el día trasladado arriba."
     }
   },
   "clientes": {
@@ -328,7 +342,10 @@
       "importar": "Importar {total} filas",
       "volver": "Volver a clientes",
       "resultado": "Se importaron {importadas} filas. {rechazadas} se descartaron por errores."
-    }
+    },
+    "expedientes": "Expedientes",
+    "nuevoExpediente": "Abrir expediente",
+    "sinExpedientes": "Todavía no tiene expedientes."
   },
   "procesos": {
     "nueva": "Nueva plantilla",
@@ -397,6 +414,155 @@
       "agregarCampo": "Agregar campo",
       "guardar": "Guardar plantilla",
       "avisoVersion": "Se guarda como versión nueva. Los expedientes existentes conservan la suya."
+    }
+  },
+  "plazos": {
+    "vencido": "Venció el {fecha} (hace {dias, plural, one {# día} other {# días}})",
+    "porVencer": "Vence el {fecha} ({dias, plural, =0 {es hoy} one {en # día} other {en # días}})",
+    "aTiempo": "Vence el {fecha}",
+    "feriados": {
+      "anioNuevo": "Año Nuevo",
+      "juevesSanto": "Jueves Santo",
+      "viernesSanto": "Viernes Santo",
+      "juanSantamaria": "Día de Juan Santamaría",
+      "trabajador": "Día del Trabajador",
+      "anexionNicoya": "Anexión del Partido de Nicoya",
+      "virgenAngeles": "Virgen de los Ángeles",
+      "diaMadre": "Día de la Madre",
+      "personaNegra": "Día de la Persona Negra",
+      "independencia": "Independencia",
+      "abolicionEjercito": "Abolición del Ejército",
+      "navidad": "Navidad"
+    }
+  },
+  "recordatorios": {
+    "asunto": "Recordatorio: {titulo} ({fecha})",
+    "cuerpo": "Hola:\n\nTe recordamos este compromiso de la agenda de {despacho}:\n\n{titulo}\nFecha: {fecha}\n\nRevisá los detalles en JuriData.\n\nEste correo se envía automáticamente."
+  },
+  "expedientes": {
+    "buscar": "Buscar",
+    "buscarPlaceholder": "Título, número interno o número judicial",
+    "estado": "Estado",
+    "estados": {
+      "activo": "Activo",
+      "suspendido": "Suspendido",
+      "cerrado": "Cerrado",
+      "archivado": "Archivado"
+    },
+    "sinResultados": "No hay expedientes que coincidan.",
+    "vacio": "No hay expedientes en este estado.",
+    "etapaActual": "Etapa: {etapa}",
+    "sinDato": "—",
+    "legajo": "Legajo",
+    "folio": "F. {numero}",
+    "completadaEl": "Completada el {fecha}",
+    "iniciada": "Iniciada el {fecha}",
+    "sinPlazo": "Sin plazo fijo",
+    "pendiente": "Pendiente",
+    "plazoHabiles": "Plazo de {dias, plural, one {# día hábil} other {# días hábiles}}",
+    "plazoNaturales": "Plazo de {dias, plural, one {# día natural} other {# días naturales}}",
+    "completarEtapa": "Completar etapa",
+    "reabrir": "Reabrir esta etapa",
+    "cliente": "Cliente",
+    "contraparte": "Contraparte",
+    "oficina": "Oficina",
+    "responsable": "Responsable",
+    "apertura": "Apertura",
+    "honorarios": "Honorarios pactados",
+    "plantilla": "Plantilla",
+    "plantillaVersion": "{nombre} (v{version})",
+    "cambiar": "Cambiar",
+    "editarDatos": "Editar datos del expediente",
+    "guardarDatos": "Guardar datos",
+    "tituloCampo": "Título",
+    "numeroJudicial": "Número judicial",
+    "bitacora": {
+      "titulo": "Bitácora de actuaciones",
+      "nueva": "Nueva actuación",
+      "placeholder": "Qué pasó: escrito presentado, resolución notificada, llamada con el cliente…",
+      "agregar": "Agregar a la bitácora",
+      "interna": "Nota interna (nunca la verá el cliente)",
+      "notaInterna": "Nota interna"
+    },
+    "nuevo": {
+      "encabezado": "Nuevo expediente",
+      "descripcion": "Elegí el cliente y la plantilla. Las etapas se copian al expediente y el plazo de la primera empieza a correr desde la fecha de apertura.",
+      "titulo": "Título",
+      "tituloAyuda": "Por ejemplo: Diferencias por carrera profesional.",
+      "cliente": "Cliente",
+      "contraparte": "Contraparte",
+      "sinContraparte": "Sin contraparte",
+      "plantilla": "Plantilla de proceso",
+      "responsable": "Responsable",
+      "numeroJudicial": "Número judicial",
+      "numeroJudicialAyuda": "Opcional. Lo podés agregar después.",
+      "oficina": "Oficina",
+      "oficinaAyuda": "Juzgado, tribunal o institución.",
+      "apertura": "Fecha de apertura",
+      "aperturaAyuda": "Desde aquí corre el plazo de la primera etapa.",
+      "honorarios": "Honorarios pactados (₡)",
+      "camposPlantilla": "Datos de la plantilla",
+      "crear": "Crear expediente",
+      "errorCampo": "Revisá este dato.",
+      "faltanClientes": "Para abrir un expediente primero necesitás al menos un cliente.",
+      "faltanPlantillas": "Para abrir un expediente primero necesitás al menos una plantilla de proceso.",
+      "crearCliente": "Agregar cliente",
+      "crearPlantilla": "Crear plantilla"
+    }
+  },
+  "agenda": {
+    "calculadora": "Calculadora de plazos",
+    "nuevoEvento": "Nuevo evento",
+    "editarEvento": "Editar evento",
+    "eliminarEvento": "Eliminar evento",
+    "eventoDeEtapa": "Este vencimiento lo creó una etapa de expediente.",
+    "verExpediente": "Ver expediente",
+    "anterior": "Período anterior",
+    "siguiente": "Período siguiente",
+    "anteriorCorto": "Anterior",
+    "siguienteCorto": "Siguiente",
+    "hoy": "Hoy",
+    "vistas": "Vista de la agenda",
+    "vista": {
+      "mes": "Mes",
+      "semana": "Semana",
+      "lista": "Lista"
+    },
+    "inhabil": "Inhábil",
+    "masEventos": "{total} más",
+    "todoElDia": "Todo el día",
+    "sinEventos": "No hay eventos en los próximos 60 días.",
+    "tipos": {
+      "audiencia": "Audiencia",
+      "vencimiento": "Vencimiento",
+      "cita": "Cita",
+      "firma": "Firma",
+      "otro": "Otro"
+    },
+    "formulario": {
+      "titulo": "Título",
+      "tipo": "Tipo",
+      "fecha": "Fecha",
+      "todoElDia": "Todo el día",
+      "horaInicio": "Hora de inicio",
+      "horaFin": "Hora de fin",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "lugar": "Lugar",
+      "notas": "Notas",
+      "guardar": "Guardar evento"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Calculá cuándo vence un plazo. Usa los feriados de Costa Rica y los días inhábiles de tu despacho. El día de inicio no cuenta.",
+      "desde": "Fecha de notificación o inicio",
+      "desdeAyuda": "El plazo empieza a correr al día siguiente.",
+      "dias": "Días de plazo",
+      "tipo": "Tipo de días",
+      "habiles": "Hábiles",
+      "naturales": "Naturales",
+      "calcular": "Calcular vencimiento",
+      "vence": "El plazo vence el",
+      "error": "Revisá la fecha y la cantidad de días."
     }
   }
 }

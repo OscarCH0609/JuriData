@@ -40,7 +40,9 @@ describe("traducciones", () => {
   });
 
   it("los dos idiomas usan las mismas variables en cada texto", () => {
-    const variables = (texto: string) => [...texto.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();
+    // Solo nombres de variable ({nombre} o {dias, plural, …}), no el texto de las ramas del plural.
+    const variables = (texto: string) =>
+      [...texto.matchAll(/\{(\w+)\s*[},]/g)].map((m) => m[1]).sort();
     const textosEn = new Map(hojas(en));
 
     const distintas = hojas(es)
