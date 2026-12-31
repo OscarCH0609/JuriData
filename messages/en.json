@@ -205,6 +205,198 @@
       "calendar": "Google Calendar",
       "calendarDescripcion": "Syncs your JuriData calendar with your Google Calendar, both ways.",
       "proximamente": "Available in phase 4"
+    },
+    "areas": {
+      "ayuda": "Practice areas group your workflow templates. Hiding an area doesn't delete its templates.",
+      "ocultar": "Hide",
+      "mostrar": "Show",
+      "nueva": "New practice area",
+      "agregar": "Add area"
+    }
+  },
+  "clientes": {
+    "importar": "Import from CSV",
+    "nuevoCliente": "New client",
+    "nuevaContraparte": "New opposing party",
+    "vistas": "Clients or opposing parties",
+    "pestanas": {
+      "cliente": "Clients",
+      "contraparte": "Opposing parties"
+    },
+    "buscar": "Search",
+    "buscarPlaceholder": "Name or ID number",
+    "filtroTipo": "Type of person",
+    "todos": "All",
+    "fisicas": "Individuals",
+    "juridicas": "Legal entities",
+    "sinResultados": "No results for that search.",
+    "vacio": {
+      "cliente": "No clients yet. Add the first one or import them from a CSV.",
+      "contraparte": "No opposing parties yet. For example: the MEP, a municipality or the other side in a lawsuit."
+    },
+    "columnas": {
+      "nombre": "Name",
+      "identificacion": "ID",
+      "telefono": "Phone",
+      "canton": "Canton"
+    },
+    "tipoCorto": {
+      "fisica": "Individual",
+      "juridica": "Legal entity"
+    },
+    "editar": "Edit details",
+    "editarNombre": "Edit {nombre}",
+    "sinDato": "—",
+    "registrado": "Added",
+    "eliminar": "Delete person",
+    "eliminarAyuda": "Only the administrator can delete. This can't be undone.",
+    "formulario": {
+      "identificacion": "Identification",
+      "relacion": "This person is a",
+      "relaciones": {
+        "cliente": "Client",
+        "contraparte": "Opposing party"
+      },
+      "tipo": "Type of person",
+      "tipos": {
+        "fisica": "Individual",
+        "juridica": "Legal entity"
+      },
+      "tipoIdentificacion": "ID type",
+      "sinIdentificacion": "No ID",
+      "tiposIdentificacion": {
+        "cedula_fisica": "National ID (cédula)",
+        "cedula_juridica": "Corporate ID (cédula jurídica)",
+        "dimex": "DIMEX (resident ID)",
+        "nite": "NITE",
+        "pasaporte": "Passport",
+        "institucion": "Public institution"
+      },
+      "numero": "Number",
+      "consulta": {
+        "inactiva": "Once you type the full ID number, we look up the name with the Ministry of Finance.",
+        "buscando": "Looking up the name…",
+        "encontrada": "Name from the Ministry of Finance taxpayer registry. Please check it.",
+        "sin-resultado": "The Ministry of Finance doesn't have that number. Type the name yourself."
+      },
+      "nombre": "Full name or company name",
+      "conflictos": {
+        "titulo": "Possible conflict of interest: someone with that name or ID already exists.",
+        "detalle": " · {relacion} · {identificacion}"
+      },
+      "contacto": "Contact and address",
+      "telefono": "Phone",
+      "correo": "Email",
+      "provincia": "Province",
+      "canton": "Canton",
+      "distrito": "District",
+      "ubicacion": "Location",
+      "direccion": "Address details",
+      "ocupacion": "Occupation",
+      "notas": "Internal notes",
+      "notasAyuda": "Only the law office team can see them.",
+      "guardar": "Save",
+      "guardarDeTodasFormas": "Save anyway",
+      "errores": {
+        "nombre": "Enter the name.",
+        "identificacion": "The number doesn't match that ID type's format.",
+        "correo": "Check the email.",
+        "relacion": "Choose an option.",
+        "tipo": "Choose an option.",
+        "tipo_identificacion": "Choose an option.",
+        "telefono": "Check the phone number.",
+        "provincia": "Check the province.",
+        "canton": "Check the canton.",
+        "distrito": "Check the district.",
+        "direccion": "It's too long.",
+        "ocupacion": "It's too long.",
+        "notas": "It's too long."
+      }
+    },
+    "importacion": {
+      "instrucciones": "Upload a CSV file (comma or semicolon separated) with a header row. You'll see a preview before importing.",
+      "columnas": "nombre, identificacion, relacion (cliente or contraparte), tipo (fisica or juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "archivo": "CSV file",
+      "resumen": "{total} rows read, {validas} ready to import.",
+      "vistaPrevia": "Import preview",
+      "estado": "Status",
+      "nombre": "Name",
+      "identificacion": "ID",
+      "relacion": "Relationship",
+      "valida": "Ready",
+      "invalida": "Has errors",
+      "importar": "Import {total} rows",
+      "volver": "Back to clients",
+      "resultado": "{importadas} rows imported. {rechazadas} were skipped because of errors."
+    }
+  },
+  "procesos": {
+    "nueva": "New template",
+    "nuevaAyuda": "Define the stages in the order they happen. Every case file created from this template follows them.",
+    "editar": "Edit template",
+    "editarNombre": "Edit {nombre}",
+    "sinArea": "No area",
+    "verArchivadas": "Show archived templates",
+    "verVigentes": "Show templates in use",
+    "vacio": "No templates yet. Create the first one.",
+    "vacioArchivadas": "No archived templates.",
+    "resumen": "{etapas, plural, one {# stage} other {# stages}} · version {version}",
+    "duplicar": "Duplicate",
+    "versionActual": "Version {version}",
+    "versionAnterior": "earlier version, read only",
+    "honorarios": "suggested fees {monto}",
+    "folio": "F. {numero}",
+    "plazoHabiles": "Deadline: {dias, plural, one {# business day} other {# business days}}",
+    "plazoNaturales": "Deadline: {dias, plural, one {# calendar day} other {# calendar days}}",
+    "sinPlazo": "No fixed deadline",
+    "camposTitulo": "Custom fields",
+    "historial": "Version history",
+    "versionN": "Version {version}",
+    "archivar": "Archive template",
+    "restaurar": "Use again",
+    "archivarAyuda": "An archived template isn't offered for new case files. Existing ones don't change.",
+    "tiposCampo": {
+      "texto": "Text",
+      "numero": "Number",
+      "fecha": "Date",
+      "lista": "List of options"
+    },
+    "editor": {
+      "datos": "General details",
+      "nombre": "Template name",
+      "errorNombre": "Enter a name.",
+      "descripcion": "Description",
+      "area": "Practice area",
+      "sinArea": "No area",
+      "honorarios": "Suggested fees (₡)",
+      "honorariosAyuda": "Optional. Proposed when creating the case file.",
+      "etapas": "Stages",
+      "etapasAyuda": "Each stage's deadline counts from when it starts. In business days, weekends, holidays and the office's non-working days are skipped.",
+      "errorEtapas": "The template needs at least one stage.",
+      "folio": "F. {numero}",
+      "etapaNombre": "Name of stage {numero}",
+      "errorNombreEtapa": "Enter the stage name.",
+      "plazo": "Deadline in days",
+      "tipoDias": "Type of days",
+      "diasHabiles": "Count business days only",
+      "tareas": "Tasks",
+      "tareasAyuda": "One per line.",
+      "nota": "Note for the team",
+      "subir": "Move up",
+      "bajar": "Move down",
+      "quitarEtapa": "Remove stage",
+      "agregarEtapa": "Add stage",
+      "campos": "Custom fields",
+      "camposAyuda": "Extra details each case file of this type asks for. For example: property number or the teacher's position.",
+      "campoEtiqueta": "Field name",
+      "campoTipo": "Type",
+      "campoOpciones": "Options",
+      "campoOpcionesAyuda": "Lists only. One per line.",
+      "campoRequerido": "Required",
+      "quitarCampo": "Remove field",
+      "agregarCampo": "Add field",
+      "guardar": "Save template",
+      "avisoVersion": "Saved as a new version. Existing case files keep theirs."
     }
   }
 }

@@ -205,6 +205,198 @@
       "calendar": "Google Calendar",
       "calendarDescripcion": "Sincroniza tu agenda de JuriData con tu calendario de Google, en ambos sentidos.",
       "proximamente": "Disponible en la fase 4"
+    },
+    "areas": {
+      "ayuda": "Las áreas agrupan tus plantillas de proceso. Ocultar un área no borra sus plantillas.",
+      "ocultar": "Ocultar",
+      "mostrar": "Mostrar",
+      "nueva": "Nueva área de práctica",
+      "agregar": "Agregar área"
+    }
+  },
+  "clientes": {
+    "importar": "Importar desde CSV",
+    "nuevoCliente": "Nuevo cliente",
+    "nuevaContraparte": "Nueva contraparte",
+    "vistas": "Clientes o contrapartes",
+    "pestanas": {
+      "cliente": "Clientes",
+      "contraparte": "Contrapartes"
+    },
+    "buscar": "Buscar",
+    "buscarPlaceholder": "Nombre o número de identificación",
+    "filtroTipo": "Tipo de persona",
+    "todos": "Todas",
+    "fisicas": "Personas físicas",
+    "juridicas": "Personas jurídicas",
+    "sinResultados": "No hay resultados para esa búsqueda.",
+    "vacio": {
+      "cliente": "Todavía no hay clientes. Agregá el primero o importalos desde un CSV.",
+      "contraparte": "Todavía no hay contrapartes. Por ejemplo: el MEP, una municipalidad o la parte contraria de un juicio."
+    },
+    "columnas": {
+      "nombre": "Nombre",
+      "identificacion": "Identificación",
+      "telefono": "Teléfono",
+      "canton": "Cantón"
+    },
+    "tipoCorto": {
+      "fisica": "Persona física",
+      "juridica": "Persona jurídica"
+    },
+    "editar": "Editar datos",
+    "editarNombre": "Editar a {nombre}",
+    "sinDato": "—",
+    "registrado": "Registrado",
+    "eliminar": "Eliminar persona",
+    "eliminarAyuda": "Solo el administrador puede eliminar. No se puede deshacer.",
+    "formulario": {
+      "identificacion": "Identificación",
+      "relacion": "Es",
+      "relaciones": {
+        "cliente": "Cliente",
+        "contraparte": "Contraparte"
+      },
+      "tipo": "Tipo de persona",
+      "tipos": {
+        "fisica": "Persona física",
+        "juridica": "Persona jurídica"
+      },
+      "tipoIdentificacion": "Tipo de identificación",
+      "sinIdentificacion": "Sin identificación",
+      "tiposIdentificacion": {
+        "cedula_fisica": "Cédula física",
+        "cedula_juridica": "Cédula jurídica",
+        "dimex": "DIMEX",
+        "nite": "NITE",
+        "pasaporte": "Pasaporte",
+        "institucion": "Institución pública"
+      },
+      "numero": "Número",
+      "consulta": {
+        "inactiva": "Al escribir la cédula completa, buscamos el nombre en Hacienda.",
+        "buscando": "Buscando el nombre…",
+        "encontrada": "Nombre según el registro de contribuyentes de Hacienda. Revisalo.",
+        "sin-resultado": "Hacienda no tiene ese número. Escribí el nombre a mano."
+      },
+      "nombre": "Nombre completo o razón social",
+      "conflictos": {
+        "titulo": "Posible conflicto de interés: ya existe alguien con ese nombre o identificación.",
+        "detalle": " · {relacion} · {identificacion}"
+      },
+      "contacto": "Contacto y dirección",
+      "telefono": "Teléfono",
+      "correo": "Correo",
+      "provincia": "Provincia",
+      "canton": "Cantón",
+      "distrito": "Distrito",
+      "ubicacion": "Ubicación",
+      "direccion": "Otras señas",
+      "ocupacion": "Ocupación",
+      "notas": "Notas internas",
+      "notasAyuda": "Solo las ve el equipo del despacho.",
+      "guardar": "Guardar",
+      "guardarDeTodasFormas": "Guardar de todas formas",
+      "errores": {
+        "nombre": "Escribí el nombre.",
+        "identificacion": "El número no tiene el formato de ese tipo de identificación.",
+        "correo": "Revisá el correo.",
+        "relacion": "Elegí una opción.",
+        "tipo": "Elegí una opción.",
+        "tipo_identificacion": "Elegí una opción.",
+        "telefono": "Revisá el teléfono.",
+        "provincia": "Revisá la provincia.",
+        "canton": "Revisá el cantón.",
+        "distrito": "Revisá el distrito.",
+        "direccion": "Es demasiado largo.",
+        "ocupacion": "Es demasiado largo.",
+        "notas": "Es demasiado largo."
+      }
+    },
+    "importacion": {
+      "instrucciones": "Subí un archivo CSV (separado por comas o punto y coma) con una fila de encabezados. Antes de importar vas a ver una vista previa.",
+      "columnas": "nombre, identificacion, relacion (cliente o contraparte), tipo (fisica o juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "archivo": "Archivo CSV",
+      "resumen": "{total} filas leídas, {validas} listas para importar.",
+      "vistaPrevia": "Vista previa de la importación",
+      "estado": "Estado",
+      "nombre": "Nombre",
+      "identificacion": "Identificación",
+      "relacion": "Relación",
+      "valida": "Lista",
+      "invalida": "Con errores",
+      "importar": "Importar {total} filas",
+      "volver": "Volver a clientes",
+      "resultado": "Se importaron {importadas} filas. {rechazadas} se descartaron por errores."
+    }
+  },
+  "procesos": {
+    "nueva": "Nueva plantilla",
+    "nuevaAyuda": "Definí las etapas en el orden en que ocurren. Cada expediente creado con esta plantilla las va a seguir.",
+    "editar": "Editar plantilla",
+    "editarNombre": "Editar {nombre}",
+    "sinArea": "Sin área",
+    "verArchivadas": "Ver plantillas archivadas",
+    "verVigentes": "Ver plantillas en uso",
+    "vacio": "Todavía no hay plantillas. Creá la primera.",
+    "vacioArchivadas": "No hay plantillas archivadas.",
+    "resumen": "{etapas, plural, one {# etapa} other {# etapas}} · versión {version}",
+    "duplicar": "Duplicar",
+    "versionActual": "Versión {version}",
+    "versionAnterior": "versión anterior, solo lectura",
+    "honorarios": "honorarios sugeridos {monto}",
+    "folio": "F. {numero}",
+    "plazoHabiles": "Plazo: {dias, plural, one {# día hábil} other {# días hábiles}}",
+    "plazoNaturales": "Plazo: {dias, plural, one {# día natural} other {# días naturales}}",
+    "sinPlazo": "Sin plazo fijo",
+    "camposTitulo": "Campos personalizados",
+    "historial": "Historial de versiones",
+    "versionN": "Versión {version}",
+    "archivar": "Archivar plantilla",
+    "restaurar": "Volver a usar",
+    "archivarAyuda": "Una plantilla archivada no se ofrece para expedientes nuevos. Los existentes no cambian.",
+    "tiposCampo": {
+      "texto": "Texto",
+      "numero": "Número",
+      "fecha": "Fecha",
+      "lista": "Lista de opciones"
+    },
+    "editor": {
+      "datos": "Datos generales",
+      "nombre": "Nombre de la plantilla",
+      "errorNombre": "Escribí un nombre.",
+      "descripcion": "Descripción",
+      "area": "Área de práctica",
+      "sinArea": "Sin área",
+      "honorarios": "Honorarios sugeridos (₡)",
+      "honorariosAyuda": "Opcional. Se propone al crear el expediente.",
+      "etapas": "Etapas",
+      "etapasAyuda": "El plazo de cada etapa se cuenta desde que empieza. Si es en días hábiles, se saltan fines de semana, feriados y los días inhábiles del despacho.",
+      "errorEtapas": "La plantilla necesita al menos una etapa.",
+      "folio": "F. {numero}",
+      "etapaNombre": "Nombre de la etapa {numero}",
+      "errorNombreEtapa": "Escribí el nombre de la etapa.",
+      "plazo": "Plazo en días",
+      "tipoDias": "Tipo de días",
+      "diasHabiles": "Contar solo días hábiles",
+      "tareas": "Tareas",
+      "tareasAyuda": "Una por línea.",
+      "nota": "Nota para el equipo",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "quitarEtapa": "Quitar etapa",
+      "agregarEtapa": "Agregar etapa",
+      "campos": "Campos personalizados",
+      "camposAyuda": "Datos extra que pide cada expediente de este tipo. Por ejemplo: número de finca o puesto del docente.",
+      "campoEtiqueta": "Nombre del campo",
+      "campoTipo": "Tipo",
+      "campoOpciones": "Opciones",
+      "campoOpcionesAyuda": "Solo para listas. Una por línea.",
+      "campoRequerido": "Obligatorio",
+      "quitarCampo": "Quitar campo",
+      "agregarCampo": "Agregar campo",
+      "guardar": "Guardar plantilla",
+      "avisoVersion": "Se guarda como versión nueva. Los expedientes existentes conservan la suya."
     }
   }
 }

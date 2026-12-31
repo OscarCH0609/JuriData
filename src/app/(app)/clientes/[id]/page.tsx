@@ -1,0 +1,116 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getFormatter, getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+import { claseBotonPeligro, claseBotonSecundario } from "@/components/ui/clases";
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
+import { eliminarPersona } from "@/features/clientes/acciones";
+import { obtenerPersona } from "@/features/clientes/consultas";
+import { requerirModulo } from "@/features/cuentas/contexto";
+import { formatearIdentificacion } from "@/lib/identificacion";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const persona = await obtenerPersona((await params).id);
+  return { title: persona.nombre };
+}
+
+function Dato({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[10rem_1fr] gap-4 py-3">
+      <dt className="text-sepia text-sm">{etiqueta}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+export default async function PaginaPersona({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { esAdmin } = await requerirModulo("clientes");
+  const persona = await obtenerPersona(id);
+  const t = await getTranslations("clientes");
+  const tf = await getTranslations("clientes.formulario");
+  const formato = await getFormatter();
+  const vacio = t("sinDato");
+
+  const ubicacion = [persona.distrito, persona.canton, persona.provincia]
+    .filter(Boolean)
+    .join(", ");
+
+  return (
+    <div className="max-w-3xl">
+      <EncabezadoPagina
+        titulo={persona.nombre}
+        descripcion={`${tf(`relaciones.${persona.relacion}`)} · ${tf(`tipos.${persona.tipo}`)}`}
+        acciones={
+          <Link href={`/clientes/${persona.id}/editar`} className={claseBotonSecundario}>
+            {t("editar")}
+          </Link>
+        }
+      />
+
+      <dl className="divide-regla mt-6 divide-y">
+        <Dato etiqueta={tf("numero")}>
+          <span className="tabular-nums">
+            {persona.identificacion
+              ? `${formatearIdentificacion(persona.tipo_identificacion, persona.identificacion)} · ${
+                  persona.tipo_identificacion
+                    ? tf(`tiposIdentificacion.${persona.tipo_identificacion}`)
+                    : ""
+                }`
+              : vacio}
+          </span>
+        </Dato>
+        <Dato etiqueta={tf("telefono")}>
+          {persona.telefono ? (
+            <a
+              href={`tel:${persona.telefono}`}
+              className="text-acento tabular-nums hover:underline"
+            >
+              {persona.telefono}
+            </a>
+          ) : (
+            vacio
+          )}
+        </Dato>
+        <Dato etiqueta={tf("correo")}>
+          {persona.correo ? (
+            <a href={`mailto:${persona.correo}`} className="text-acento hover:underline">
+              {persona.correo}
+            </a>
+          ) : (
+            vacio
+          )}
+        </Dato>
+        <Dato etiqueta={tf("ubicacion")}>{ubicacion || vacio}</Dato>
+        <Dato etiqueta={tf("direccion")}>{persona.direccion ?? vacio}</Dato>
+        <Dato etiqueta={tf("ocupacion")}>{persona.ocupacion ?? vacio}</Dato>
+        <Dato etiqueta={t("registrado")}>
+          <span className="tabular-nums">
+            {formato.dateTime(new Date(persona.creado_en), { dateStyle: "long" })}
+          </span>
+        </Dato>
+      </dl>
+
+      {persona.notas ? (
+        <section className="border-regla mt-8 border-t pt-6">
+          <h2 className="font-serif text-2xl font-medium">{tf("notas")}</h2>
+          <p className="mt-3 whitespace-pre-line">{persona.notas}</p>
+        </section>
+      ) : null}
+
+      {esAdmin ? (
+        <form action={eliminarPersona} className="border-regla mt-12 border-t pt-6">
+          <input type="hidden" name="id" value={persona.id} />
+          <button type="submit" className={claseBotonPeligro}>
+            {t("eliminar")}
+          </button>
+          <p className="text-sepia mt-1 text-sm">{t("eliminarAyuda")}</p>
+        </form>
+      ) : null}
+    </div>
+  );
+}
