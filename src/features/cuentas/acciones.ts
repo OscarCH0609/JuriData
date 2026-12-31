@@ -97,7 +97,7 @@ export async function ingresarConContrasena(
 }
 
 export type EstadoRegistro = {
-  estado?: "confirmar";
+  estado?: "confirmar" | "yaExiste";
   error?: "datos" | "contrasena" | "servidor";
 };
 
@@ -136,10 +136,14 @@ export async function registrarConContrasena(
   if (error) return { error: error.code === "weak_password" ? "contrasena" : "servidor" };
   // Si el proyecto no exige confirmación (solo en local), ya hay sesión.
   if (data.session) redirect("/escritorio");
+  // Supabase no da error si el correo ya tiene cuenta confirmada: devuelve un
+  // usuario sin identidades y no envía correo. Sin este aviso, la persona
+  // esperaría un correo de confirmación que nunca llega.
+  if (data.user && data.user.identities?.length === 0) return { estado: "yaExiste" };
   return { estado: "confirmar" };
 }
 
-export type EstadoRecuperar = { estado?: "enviado"; error?: "datos" };
+export type EstadoRecuperar = { estado?: "enviado"; error?: "datos" | "limite" };
 
 /** Envía el enlace para elegir una contraseña nueva. */
 export async function solicitarRecuperacion(
@@ -149,10 +153,12 @@ export async function solicitarRecuperacion(
   const correo = z.email().safeParse(formData.get("correo"));
   if (!correo.success) return { error: "datos" };
   const supabase = await crearClienteServidor();
-  await supabase.auth.resetPasswordForEmail(correo.data, {
+  const { error } = await supabase.auth.resetPasswordForEmail(correo.data, {
     redirectTo: `${await origen()}/auth/callback?siguiente=/configuracion/perfil`,
   });
-  // Siempre la misma respuesta, exista o no la cuenta.
+  // El límite de envíos es del proyecto, no de la cuenta: avisarlo no revela nada.
+  if (error?.code === "over_email_send_rate_limit") return { error: "limite" };
+  // En cualquier otro caso, la misma respuesta exista o no la cuenta.
   return { estado: "enviado" };
 }
 

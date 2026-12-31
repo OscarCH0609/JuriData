@@ -84,6 +84,9 @@ export function FormularioIngreso({ siguiente }: { siguiente: string }) {
         {pendiente ? t("ingresando") : t("ingresar")}
       </button>
       {estado.error ? <Mensaje tipo="error" texto={t(`errores.${estado.error}`)} /> : null}
+      {estado.error === "credenciales" ? (
+        <p className="text-sepia text-sm">{t("sinContrasenaAun")}</p>
+      ) : null}
     </form>
   );
 }
@@ -97,6 +100,16 @@ export function FormularioRegistro() {
   );
   if (estado.estado === "confirmar") {
     return <Mensaje tipo="exito" texto={t("confirmaCorreo")} />;
+  }
+  if (estado.estado === "yaExiste") {
+    return (
+      <div className="space-y-3">
+        <p>{t("yaExiste")}</p>
+        <Link href="/recuperar" className={claseEnlace}>
+          {t("crearContrasena")}
+        </Link>
+      </div>
+    );
   }
   return (
     <form action={accion} className="space-y-4">
@@ -137,7 +150,7 @@ export function FormularioRecuperar() {
       <button type="submit" disabled={pendiente} className={claseBotonAncho}>
         {t("enviarRecuperacion")}
       </button>
-      {estado.error ? <Mensaje tipo="error" texto={t("errores.datos")} /> : null}
+      {estado.error ? <Mensaje tipo="error" texto={t(`errores.${estado.error}`)} /> : null}
     </form>
   );
 }

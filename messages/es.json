@@ -192,8 +192,12 @@
         "sinConfirmar": "Todavía no confirmaste tu correo. Buscá el mensaje de confirmación en tu bandeja.",
         "contrasena": "La contraseña necesita al menos 10 caracteres.",
         "distintas": "Las contraseñas no coinciden.",
-        "servidor": "No pudimos completar la operación. Intentá de nuevo en unos minutos."
-      }
+        "servidor": "No pudimos completar la operación. Intentá de nuevo en unos minutos.",
+        "limite": "Se enviaron demasiados correos en poco tiempo. Esperá unos minutos e intentá de nuevo."
+      },
+      "sinContrasenaAun": "Si antes entraste con Google o con un enlace por correo, tu cuenta todavía no tiene contraseña. Usá «¿Olvidaste tu contraseña?» para crear una.",
+      "yaExiste": "Ese correo ya tiene una cuenta. Si nunca le pusiste contraseña (entraste con Google o con un enlace), creá una con el enlace de recuperación.",
+      "crearContrasena": "Crear o recuperar la contraseña"
     }
   },
   "configuracion": {

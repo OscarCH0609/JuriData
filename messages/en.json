@@ -192,8 +192,12 @@
         "sinConfirmar": "You haven't confirmed your email yet. Look for the confirmation message in your inbox.",
         "contrasena": "The password needs at least 10 characters.",
         "distintas": "The passwords don't match.",
-        "servidor": "We couldn't complete that. Try again in a few minutes."
-      }
+        "servidor": "We couldn't complete that. Try again in a few minutes.",
+        "limite": "Too many emails were sent in a short time. Wait a few minutes and try again."
+      },
+      "sinContrasenaAun": "If you signed in before with Google or an email link, your account has no password yet. Use “Forgot your password?” to create one.",
+      "yaExiste": "That email already has an account. If you never set a password (you signed in with Google or a link), create one with the recovery link.",
+      "crearContrasena": "Create or recover the password"
     }
   },
   "configuracion": {
