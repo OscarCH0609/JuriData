@@ -7,7 +7,7 @@ import { claseBotonPrimario, claseBotonSecundario, claseControl } from "@/compon
 import { Campo } from "@/components/ui/Campo";
 import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { FormularioAccion } from "@/features/configuracion/FormularioAccion";
-import { requerirModulo } from "@/features/cuentas/contexto";
+import { puedeVer, requerirModulo } from "@/features/cuentas/contexto";
 import {
   actualizarDatosExpediente,
   alternarTarea,
@@ -43,7 +43,7 @@ type ExpedienteCompleto = Expediente & {
 
 async function cargar(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const { supabase } = await requerirModulo("expedientes");
+  const { supabase, membresia } = await requerirModulo("expedientes");
   const { data } = await supabase
     .from("expedientes")
     .select(
@@ -59,7 +59,7 @@ async function cargar(id: string) {
     .order("fecha", { referencedTable: "actuaciones", ascending: false })
     .maybeSingle<ExpedienteCompleto>();
   if (!data) notFound();
-  return data;
+  return { ...data, verCobros: puedeVer(membresia, "cobros") };
 }
 
 export async function generateMetadata({
@@ -270,6 +270,31 @@ export default async function PaginaExpediente({ params }: { params: Promise<{ i
               </Dato>
             ))}
           </dl>
+
+          {x.verCobros ? (
+            <div className="space-y-1 text-sm">
+              <p className="font-semibold">{t("cobros")}</p>
+              <Link href={`/cobros/acuerdos/${x.id}`} className="text-acento block hover:underline">
+                {t("acuerdoHonorarios")}
+              </Link>
+              {x.cliente ? (
+                <Link
+                  href={`/cobros/clientes/${x.cliente.id}?expediente=${x.id}`}
+                  className="text-acento block hover:underline"
+                >
+                  {t("estadoCuenta")}
+                </Link>
+              ) : null}
+              {x.cliente ? (
+                <Link
+                  href={`/cobros/cargo/nuevo?cliente=${x.cliente.id}&expediente=${x.id}`}
+                  className="text-acento block hover:underline"
+                >
+                  {t("registrarCargo")}
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
 
           <form action={cambiarEstado} className="space-y-2">
             <input type="hidden" name="id" value={x.id} />

@@ -28,6 +28,7 @@ export const esquemaPersona = z
     direccion: opcional(500),
     ocupacion: opcional(120),
     notas: opcional(5000),
+    idioma: z.enum(["es", "en"]).default("es"),
   })
   .superRefine((datos, ctx) => {
     if (

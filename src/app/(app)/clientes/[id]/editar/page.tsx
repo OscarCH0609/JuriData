@@ -36,6 +36,7 @@ export default async function PaginaEditarPersona({ params }: { params: Promise<
             direccion: p.direccion ?? "",
             ocupacion: p.ocupacion ?? "",
             notas: p.notas ?? "",
+            idioma: p.idioma ?? "es",
           }}
         />
       </div>

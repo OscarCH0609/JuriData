@@ -56,3 +56,23 @@ export function csvAObjetos(filas: string[][]): Record<string, string>[] {
   );
   return resto.map((f) => Object.fromEntries(claves.map((k, i) => [k, (f[i] ?? "").trim()])));
 }
+
+/**
+ * Escribe un CSV listo para abrir en Excel: BOM UTF-8 (para tildes y ₡),
+ * punto y coma como separador (Excel en español lo espera) y comillas donde haga falta.
+ * Las celdas que empiezan con = + - @ se prefijan con ' para evitar inyección de fórmulas.
+ */
+export function escribirCsv(
+  filas: (string | number | null | undefined)[][],
+  separador = ";",
+): string {
+  const celda = (valor: string | number | null | undefined) => {
+    if (valor === null || valor === undefined) return "";
+    let texto = typeof valor === "number" ? String(valor) : valor;
+    if (typeof valor === "string" && /^[=+\-@\t\r]/.test(texto)) texto = `'${texto}`;
+    return /["\n\r]/.test(texto) || texto.includes(separador)
+      ? `"${texto.replace(/"/g, '""')}"`
+      : texto;
+  };
+  return "\uFEFF" + filas.map((f) => f.map(celda).join(separador)).join("\r\n") + "\r\n";
+}

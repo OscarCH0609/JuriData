@@ -149,7 +149,8 @@
       "equipo": "Team",
       "areas": "Practice areas",
       "diasInhabiles": "Non-working days",
-      "integraciones": "Integrations"
+      "integraciones": "Integrations",
+      "tarifas": "Rates"
     },
     "preferencias": {
       "idioma": "Language",
@@ -177,7 +178,13 @@
       "direccion": "Address",
       "telefono": "Phone",
       "correo": "Law office email",
-      "guardar": "Save law office details"
+      "guardar": "Save law office details",
+      "prefijo": "Case file prefix",
+      "prefijoAyuda": "Numbers look like this: EXP-2026-001.",
+      "diasRecordatorio": "Reminder days",
+      "diasRecordatorioAyuda": "How many days ahead the email reminder arrives.",
+      "tasaIva": "VAT on fees (%)",
+      "tasaIvaAyuda": "Applies to new charges. Earlier charges keep their rate."
     },
     "equipo": {
       "miembros": "Members",
@@ -249,6 +256,25 @@
       "quitar": "Remove",
       "feriados": "Statutory holidays {anio}",
       "feriadosAyuda": "Calculated automatically every year, including Holy Week. If a law moves a holiday, add the moved day above."
+    },
+    "tarifas": {
+      "ayuda": "Load the current fee and stamp tables to use them in the calculator. JuriData doesn't ship fixed tariffs: check the official source and update them when they change.",
+      "nombre": "Name",
+      "tipo": "Type",
+      "tipos": {
+        "honorarios": "Fees",
+        "timbres": "Stamps"
+      },
+      "minimo": "Minimum amount (₡)",
+      "tramos": "Brackets",
+      "tramosAyuda": "One bracket per line: from; to; percentage; fixed amount. Use * as the upper limit of the last bracket.",
+      "tramosEjemplo": "0; 1000000; 10; 0\n1000000; *; 5; 0",
+      "fuente": "Source and validity",
+      "fuenteAyuda": "For example: decree, publication date in La Gaceta.",
+      "guardar": "Save table",
+      "eliminar": "Delete table",
+      "nueva": "New table",
+      "crear": "Create table"
     }
   },
   "clientes": {
@@ -368,7 +394,13 @@
     },
     "expedientes": "Case files",
     "nuevoExpediente": "Open case file",
-    "sinExpedientes": "No case files yet."
+    "sinExpedientes": "No case files yet.",
+    "idioma": "Document language",
+    "idiomaAyuda": "The statement of account is issued in this language.",
+    "idiomas": {
+      "es": "Spanish",
+      "en": "English"
+    }
   },
   "procesos": {
     "nueva": "New template",
@@ -531,7 +563,11 @@
       "faltanPlantillas": "To open a case file you first need at least one workflow template.",
       "crearCliente": "Add client",
       "crearPlantilla": "Create template"
-    }
+    },
+    "cobros": "Billing",
+    "acuerdoHonorarios": "Fee agreement",
+    "estadoCuenta": "Statement of account",
+    "registrarCargo": "Add charge"
   },
   "agenda": {
     "calculadora": "Deadline calculator",
@@ -586,6 +622,203 @@
       "calcular": "Calculate due date",
       "vence": "The deadline expires on",
       "error": "Check the date and the number of days."
+    }
+  },
+  "cobros": {
+    "registrarCargo": "Add charge",
+    "registrarPago": "Record payment",
+    "guardarCargo": "Save charge",
+    "guardarPago": "Save payment",
+    "cargoDescripcion": "Fees (with VAT) or reimbursable expenses you bill to the client.",
+    "pagoDescripcion": "Record a full payment or a partial one.",
+    "calculadora": "Fee and stamp calculator",
+    "porCobrar": "Receivable in {moneda}",
+    "saldosPorCliente": "Balances by client",
+    "verTodos": "Also show zero balances",
+    "soloPendientes": "Show only outstanding balances",
+    "sinSaldos": "No outstanding balances.",
+    "cliente": "Client",
+    "clienteDesconocido": "Unnamed client",
+    "cargado": "Charged",
+    "pagado": "Paid",
+    "saldo": "Balance",
+    "tipos": {
+      "honorario": "Fees",
+      "gasto": "Reimbursable expense"
+    },
+    "metodos": {
+      "sinpe": "SINPE Móvil",
+      "transferencia": "Bank transfer",
+      "efectivo": "Cash",
+      "tarjeta": "Card",
+      "otro": "Other"
+    },
+    "formulario": {
+      "tipo": "Charge type",
+      "descripcion": "Description",
+      "descripcionEjemplo": "Fees for answering the complaint",
+      "cliente": "Client",
+      "elegirCliente": "Choose a client",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "fecha": "Date",
+      "moneda": "Currency",
+      "monedas": {
+        "CRC": "Colones (₡)",
+        "USD": "US dollars ($)"
+      },
+      "monto": "Amount",
+      "aplicaIva": "Add {tasa}% VAT",
+      "ivaAyuda": "Fees only. The amount you enter is the base before VAT.",
+      "metodo": "Payment method",
+      "referencia": "Reference",
+      "referenciaAyuda": "SINPE or transfer receipt number.",
+      "notas": "Notes"
+    },
+    "acuerdo": {
+      "titulo": "Fee agreement",
+      "volverExpediente": "Back to the case file",
+      "verEstadoCuenta": "View statement of account",
+      "tipo": "Agreement type",
+      "tipos": {
+        "fijo": "Flat fee",
+        "por_etapa": "Per stage",
+        "cuota_litis": "Contingency fee"
+      },
+      "tiposAyuda": {
+        "fijo": "One total amount for the whole case.",
+        "por_etapa": "An amount for each stage; write the breakdown in the notes.",
+        "cuota_litis": "A percentage of what is recovered in the case."
+      },
+      "monto": "Amount",
+      "montoAyuda": "For flat or per-stage fees.",
+      "porcentaje": "Percentage",
+      "porcentajeAyuda": "For contingency fees.",
+      "notas": "Terms",
+      "notasAyuda": "Payment schedule, retainers, what's included and what isn't.",
+      "guardar": "Save agreement"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Work out fees and stamps with the tables your office configured.",
+      "sinTablas": "There are no rate tables yet.",
+      "configurarTablas": "Set up tables",
+      "monto": "Amount in dispute or base amount (₡)",
+      "montoAyuda": "The value of the transaction or the claim.",
+      "tablas": "Tables to apply",
+      "tipos": {
+        "honorarios": "Fees",
+        "timbres": "Stamps"
+      },
+      "calcular": "Calculate",
+      "error": "Check the amount and choose at least one table.",
+      "detalle": "Breakdown by bracket",
+      "tramo": "Bracket",
+      "base": "Base",
+      "porcentaje": "Percentage",
+      "resultado": "Result",
+      "rango": "From {desde} to {hasta}",
+      "desdeSinTope": "Over {desde}",
+      "minimoAplicado": "The table's minimum amount was applied.",
+      "total": "Total",
+      "advertencia": "Estimate based on the tables loaded in Settings. Make sure they're current."
+    }
+  },
+  "estadoCuenta": {
+    "titulo": "Statement of account",
+    "imprimir": "Print or save PDF",
+    "imprimirOGuardar": "Print or save as PDF",
+    "volver": "Back",
+    "filtrarExpediente": "Filter by case file",
+    "todosLosExpedientes": "All",
+    "sinMovimientos": "No transactions yet.",
+    "saldoActual": "Balance",
+    "saldoPendiente": "Balance due",
+    "saldoAFavor": "Credit in the client's favor",
+    "moneda": {
+      "CRC": "Colones",
+      "USD": "US dollars"
+    },
+    "fecha": "Date",
+    "concepto": "Description",
+    "cargo": "Charge",
+    "abono": "Payment",
+    "saldo": "Balance",
+    "acciones": "Actions",
+    "anular": "Void",
+    "incluyeIva": "Includes {iva} VAT",
+    "gastoReembolsable": "Reimbursable expense",
+    "pago": {
+      "sinpe": "SINPE Móvil payment",
+      "transferencia": "Bank transfer payment",
+      "efectivo": "Cash payment",
+      "tarjeta": "Card payment",
+      "otro": "Payment"
+    },
+    "emitido": "Issued {fecha}",
+    "cliente": "Client",
+    "identificacion": "ID number",
+    "expediente": "Case file",
+    "pie": "This statement is not an electronic invoice. If you have questions about any item, please contact the office."
+  },
+  "reportes": {
+    "advertencia": "Support report. Check with your accountant before filing.",
+    "gastosDelDespacho": "Office expenses",
+    "anio": "Year",
+    "ivaMensual": "Monthly VAT summary in {moneda}",
+    "dolaresAyuda": "The tax authority takes returns in colones: convert these amounts with the Central Bank's reference exchange rate.",
+    "exportarCsv": "Export to CSV (Excel)",
+    "exportarAnual": "Export annual summary to CSV (Excel)",
+    "mes": "Month",
+    "moneda": "Currency",
+    "total": "Total",
+    "renta": "Annual summary for income tax",
+    "rentaAyuda": "Fee income, amounts collected and office expenses for the year, as a basis for the D-101 return.",
+    "columnasExplicadas": "What each column means",
+    "columnas": {
+      "honorarios": "Fees",
+      "ivaCobrado": "VAT charged",
+      "reembolsables": "Reimbursables",
+      "cobrado": "Collected",
+      "gastos": "Expenses",
+      "ivaSoportado": "VAT paid",
+      "ivaNeto": "Net VAT"
+    },
+    "explicacion": {
+      "honorarios": "Pre-VAT base of the fees charged in the month.",
+      "ivaCobrado": "VAT on those fees (output tax).",
+      "reembolsables": "Expenses billed to the client that carry no office VAT.",
+      "cobrado": "Payments received in the month, for any charge.",
+      "gastos": "Office expenses, before VAT.",
+      "ivaSoportado": "VAT paid on those expenses (input tax).",
+      "ivaNeto": "VAT charged minus VAT paid: the approximate basis for form D-150."
+    },
+    "gastos": {
+      "descripcionPagina": "Rent, utilities, stationery and other office expenses, with the VAT you paid.",
+      "volver": "Back to reports",
+      "nuevo": "Add expense",
+      "guardar": "Save expense",
+      "fecha": "Date",
+      "proveedor": "Supplier",
+      "descripcion": "Description",
+      "categoria": "Category",
+      "categorias": {
+        "general": "General",
+        "alquiler": "Rent",
+        "servicios": "Utilities",
+        "papeleria": "Stationery",
+        "timbres": "Stamps and fiscal duties",
+        "transporte": "Transport",
+        "tecnologia": "Technology"
+      },
+      "moneda": "Currency",
+      "monto": "Amount before VAT",
+      "montoAyuda": "As shown on the electronic invoice.",
+      "iva": "VAT paid",
+      "comprobante": "Receipt no.",
+      "delAnio": "Expenses in {anio}",
+      "vacio": "No expenses recorded this year.",
+      "acciones": "Actions",
+      "eliminar": "Delete"
     }
   }
 }

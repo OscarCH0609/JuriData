@@ -149,7 +149,8 @@
       "equipo": "Equipo",
       "areas": "Áreas de práctica",
       "diasInhabiles": "Días inhábiles",
-      "integraciones": "Integraciones"
+      "integraciones": "Integraciones",
+      "tarifas": "Tarifas"
     },
     "preferencias": {
       "idioma": "Idioma",
@@ -177,7 +178,13 @@
       "direccion": "Dirección",
       "telefono": "Teléfono",
       "correo": "Correo del despacho",
-      "guardar": "Guardar datos del despacho"
+      "guardar": "Guardar datos del despacho",
+      "prefijo": "Prefijo de expedientes",
+      "prefijoAyuda": "Los números quedan así: EXP-2026-001.",
+      "diasRecordatorio": "Días de aviso",
+      "diasRecordatorioAyuda": "Cuántos días antes llega el recordatorio por correo.",
+      "tasaIva": "IVA de honorarios (%)",
+      "tasaIvaAyuda": "Se aplica a los cargos nuevos. Los anteriores conservan su tasa."
     },
     "equipo": {
       "miembros": "Miembros",
@@ -249,6 +256,25 @@
       "quitar": "Quitar",
       "feriados": "Feriados de ley {anio}",
       "feriadosAyuda": "Se calculan solos cada año, incluida Semana Santa. Si una ley traslada un feriado, agregá el día trasladado arriba."
+    },
+    "tarifas": {
+      "ayuda": "Cargá las tablas de honorarios y timbres vigentes para usarlas en la calculadora. JuriData no trae aranceles fijos: revisá la fuente oficial y actualizalas cuando cambien.",
+      "nombre": "Nombre",
+      "tipo": "Tipo",
+      "tipos": {
+        "honorarios": "Honorarios",
+        "timbres": "Timbres"
+      },
+      "minimo": "Monto mínimo (₡)",
+      "tramos": "Tramos",
+      "tramosAyuda": "Un tramo por línea: desde; hasta; porcentaje; monto fijo. Usá * en hasta para el último tramo sin tope.",
+      "tramosEjemplo": "0; 1000000; 10; 0\n1000000; *; 5; 0",
+      "fuente": "Fuente y vigencia",
+      "fuenteAyuda": "Por ejemplo: decreto, fecha de publicación en La Gaceta.",
+      "guardar": "Guardar tabla",
+      "eliminar": "Eliminar tabla",
+      "nueva": "Nueva tabla",
+      "crear": "Crear tabla"
     }
   },
   "clientes": {
@@ -368,7 +394,13 @@
     },
     "expedientes": "Expedientes",
     "nuevoExpediente": "Abrir expediente",
-    "sinExpedientes": "Todavía no tiene expedientes."
+    "sinExpedientes": "Todavía no tiene expedientes.",
+    "idioma": "Idioma de los documentos",
+    "idiomaAyuda": "El estado de cuenta sale en este idioma.",
+    "idiomas": {
+      "es": "Español",
+      "en": "Inglés"
+    }
   },
   "procesos": {
     "nueva": "Nueva plantilla",
@@ -531,7 +563,11 @@
       "faltanPlantillas": "Para abrir un expediente primero necesitás al menos una plantilla de proceso.",
       "crearCliente": "Agregar cliente",
       "crearPlantilla": "Crear plantilla"
-    }
+    },
+    "cobros": "Cobros",
+    "acuerdoHonorarios": "Acuerdo de honorarios",
+    "estadoCuenta": "Estado de cuenta",
+    "registrarCargo": "Registrar cargo"
   },
   "agenda": {
     "calculadora": "Calculadora de plazos",
@@ -586,6 +622,203 @@
       "calcular": "Calcular vencimiento",
       "vence": "El plazo vence el",
       "error": "Revisá la fecha y la cantidad de días."
+    }
+  },
+  "cobros": {
+    "registrarCargo": "Registrar cargo",
+    "registrarPago": "Registrar pago",
+    "guardarCargo": "Guardar cargo",
+    "guardarPago": "Guardar pago",
+    "cargoDescripcion": "Honorarios (con IVA) o gastos reembolsables que le cobrás al cliente.",
+    "pagoDescripcion": "Registrá un pago completo o un abono parcial.",
+    "calculadora": "Calculadora de honorarios y timbres",
+    "porCobrar": "Por cobrar en {moneda}",
+    "saldosPorCliente": "Saldos por cliente",
+    "verTodos": "Ver también los saldos en cero",
+    "soloPendientes": "Ver solo saldos pendientes",
+    "sinSaldos": "No hay saldos pendientes.",
+    "cliente": "Cliente",
+    "clienteDesconocido": "Cliente sin nombre",
+    "cargado": "Cargado",
+    "pagado": "Pagado",
+    "saldo": "Saldo",
+    "tipos": {
+      "honorario": "Honorarios",
+      "gasto": "Gasto reembolsable"
+    },
+    "metodos": {
+      "sinpe": "SINPE Móvil",
+      "transferencia": "Transferencia",
+      "efectivo": "Efectivo",
+      "tarjeta": "Tarjeta",
+      "otro": "Otro"
+    },
+    "formulario": {
+      "tipo": "Tipo de cargo",
+      "descripcion": "Concepto",
+      "descripcionEjemplo": "Honorarios por contestación de demanda",
+      "cliente": "Cliente",
+      "elegirCliente": "Elegí un cliente",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "fecha": "Fecha",
+      "moneda": "Moneda",
+      "monedas": {
+        "CRC": "Colones (₡)",
+        "USD": "Dólares ($)"
+      },
+      "monto": "Monto",
+      "aplicaIva": "Sumar IVA del {tasa} %",
+      "ivaAyuda": "Solo aplica a honorarios. El monto que digitás es la base sin IVA.",
+      "metodo": "Forma de pago",
+      "referencia": "Referencia",
+      "referenciaAyuda": "Número de comprobante SINPE o de transferencia.",
+      "notas": "Notas"
+    },
+    "acuerdo": {
+      "titulo": "Acuerdo de honorarios",
+      "volverExpediente": "Volver al expediente",
+      "verEstadoCuenta": "Ver estado de cuenta",
+      "tipo": "Tipo de acuerdo",
+      "tipos": {
+        "fijo": "Monto fijo",
+        "por_etapa": "Por etapa",
+        "cuota_litis": "Cuota litis"
+      },
+      "tiposAyuda": {
+        "fijo": "Un monto total por el proceso completo.",
+        "por_etapa": "Un monto por cada etapa; anotá el detalle en las notas.",
+        "cuota_litis": "Un porcentaje de lo que se obtenga en el proceso."
+      },
+      "monto": "Monto",
+      "montoAyuda": "Para monto fijo o por etapa.",
+      "porcentaje": "Porcentaje",
+      "porcentajeAyuda": "Para cuota litis.",
+      "notas": "Condiciones",
+      "notasAyuda": "Forma de pago, adelantos, qué incluye y qué no.",
+      "guardar": "Guardar acuerdo"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Calculá honorarios y timbres con las tablas que configuró tu despacho.",
+      "sinTablas": "Todavía no hay tablas de tarifas.",
+      "configurarTablas": "Configurar tablas",
+      "monto": "Cuantía o monto base (₡)",
+      "montoAyuda": "El valor del negocio o de la pretensión.",
+      "tablas": "Tablas que se aplican",
+      "tipos": {
+        "honorarios": "Honorarios",
+        "timbres": "Timbres"
+      },
+      "calcular": "Calcular",
+      "error": "Revisá el monto y elegí al menos una tabla.",
+      "detalle": "Detalle por tramo",
+      "tramo": "Tramo",
+      "base": "Base",
+      "porcentaje": "Porcentaje",
+      "resultado": "Resultado",
+      "rango": "De {desde} a {hasta}",
+      "desdeSinTope": "Más de {desde}",
+      "minimoAplicado": "Se aplicó el monto mínimo de la tabla.",
+      "total": "Total",
+      "advertencia": "Resultado orientativo según las tablas cargadas en Configuración. Verificá que estén vigentes."
+    }
+  },
+  "estadoCuenta": {
+    "titulo": "Estado de cuenta",
+    "imprimir": "Imprimir o guardar PDF",
+    "imprimirOGuardar": "Imprimir o guardar como PDF",
+    "volver": "Volver",
+    "filtrarExpediente": "Filtrar por expediente",
+    "todosLosExpedientes": "Todos",
+    "sinMovimientos": "Todavía no hay movimientos.",
+    "saldoActual": "Saldo",
+    "saldoPendiente": "Saldo pendiente",
+    "saldoAFavor": "Saldo a favor del cliente",
+    "moneda": {
+      "CRC": "Colones",
+      "USD": "Dólares"
+    },
+    "fecha": "Fecha",
+    "concepto": "Concepto",
+    "cargo": "Cargo",
+    "abono": "Abono",
+    "saldo": "Saldo",
+    "acciones": "Acciones",
+    "anular": "Anular",
+    "incluyeIva": "Incluye IVA de {iva}",
+    "gastoReembolsable": "Gasto reembolsable",
+    "pago": {
+      "sinpe": "Pago por SINPE Móvil",
+      "transferencia": "Pago por transferencia",
+      "efectivo": "Pago en efectivo",
+      "tarjeta": "Pago con tarjeta",
+      "otro": "Pago"
+    },
+    "emitido": "Emitido el {fecha}",
+    "cliente": "Cliente",
+    "identificacion": "Identificación",
+    "expediente": "Expediente",
+    "pie": "Este estado de cuenta no es un comprobante electrónico. Si tenés dudas sobre algún movimiento, comunicate con el despacho."
+  },
+  "reportes": {
+    "advertencia": "Reporte de apoyo. Verificá con tu contador antes de declarar.",
+    "gastosDelDespacho": "Gastos del despacho",
+    "anio": "Año",
+    "ivaMensual": "Resumen mensual de IVA en {moneda}",
+    "dolaresAyuda": "Hacienda recibe las declaraciones en colones: convertí estos montos con el tipo de cambio de referencia del Banco Central.",
+    "exportarCsv": "Exportar a CSV (Excel)",
+    "exportarAnual": "Exportar resumen anual a CSV (Excel)",
+    "mes": "Mes",
+    "moneda": "Moneda",
+    "total": "Total",
+    "renta": "Resumen anual para el impuesto sobre la renta",
+    "rentaAyuda": "Ingresos por honorarios, montos cobrados y gastos del despacho del año, como base para la declaración D-101.",
+    "columnasExplicadas": "Qué significa cada columna",
+    "columnas": {
+      "honorarios": "Honorarios",
+      "ivaCobrado": "IVA cobrado",
+      "reembolsables": "Reembolsables",
+      "cobrado": "Cobrado",
+      "gastos": "Gastos",
+      "ivaSoportado": "IVA soportado",
+      "ivaNeto": "IVA neto"
+    },
+    "explicacion": {
+      "honorarios": "Base sin IVA de los honorarios cargados en el mes.",
+      "ivaCobrado": "IVA de esos honorarios (débito fiscal).",
+      "reembolsables": "Gastos cobrados al cliente que no llevan IVA del despacho.",
+      "cobrado": "Pagos recibidos en el mes, de cualquier cargo.",
+      "gastos": "Gastos del despacho, sin IVA.",
+      "ivaSoportado": "IVA pagado en esos gastos (crédito fiscal).",
+      "ivaNeto": "IVA cobrado menos IVA soportado: la base aproximada del formulario D-150."
+    },
+    "gastos": {
+      "descripcionPagina": "Alquiler, servicios, papelería y demás gastos del despacho, con el IVA que pagaste.",
+      "volver": "Volver a reportes",
+      "nuevo": "Registrar gasto",
+      "guardar": "Guardar gasto",
+      "fecha": "Fecha",
+      "proveedor": "Proveedor",
+      "descripcion": "Descripción",
+      "categoria": "Categoría",
+      "categorias": {
+        "general": "General",
+        "alquiler": "Alquiler",
+        "servicios": "Servicios públicos",
+        "papeleria": "Papelería",
+        "timbres": "Timbres y especies fiscales",
+        "transporte": "Transporte",
+        "tecnologia": "Tecnología"
+      },
+      "moneda": "Moneda",
+      "monto": "Monto sin IVA",
+      "montoAyuda": "Según la factura electrónica.",
+      "iva": "IVA pagado",
+      "comprobante": "N.º de comprobante",
+      "delAnio": "Gastos de {anio}",
+      "vacio": "No hay gastos registrados en este año.",
+      "acciones": "Acciones",
+      "eliminar": "Eliminar"
     }
   }
 }

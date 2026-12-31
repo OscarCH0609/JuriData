@@ -24,6 +24,9 @@ export interface Despacho {
   correo: string | null;
   logo_url: string | null;
   idioma: "es" | "en";
+  prefijo_expediente: string;
+  dias_recordatorio: number;
+  tasa_iva: number;
 }
 
 export interface Membresia {

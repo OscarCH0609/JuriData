@@ -68,6 +68,46 @@ export default async function PaginaDespacho() {
           />
         </Campo>
       </div>
+      <div className="grid gap-6 sm:grid-cols-3">
+        <Campo id="prefijo_expediente" etiqueta={t("prefijo")} ayuda={t("prefijoAyuda")}>
+          <input
+            id="prefijo_expediente"
+            name="prefijo_expediente"
+            required
+            maxLength={10}
+            pattern="[A-Za-z0-9]{1,10}"
+            defaultValue={despacho.prefijo_expediente}
+            className={`${claseControl} uppercase`}
+          />
+        </Campo>
+        <Campo
+          id="dias_recordatorio"
+          etiqueta={t("diasRecordatorio")}
+          ayuda={t("diasRecordatorioAyuda")}
+        >
+          <input
+            id="dias_recordatorio"
+            name="dias_recordatorio"
+            type="number"
+            min={0}
+            max={30}
+            defaultValue={despacho.dias_recordatorio}
+            className={`${claseControl} tabular-nums`}
+          />
+        </Campo>
+        <Campo id="tasa_iva" etiqueta={t("tasaIva")} ayuda={t("tasaIvaAyuda")}>
+          <input
+            id="tasa_iva"
+            name="tasa_iva"
+            type="number"
+            min={0}
+            max={100}
+            step="0.01"
+            defaultValue={despacho.tasa_iva}
+            className={`${claseControl} tabular-nums`}
+          />
+        </Campo>
+      </div>
     </FormularioAccion>
   );
 }

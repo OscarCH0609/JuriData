@@ -71,8 +71,18 @@ export async function guardarDespacho(
         .union([z.literal(""), z.email()])
         .transform((v) => (v === "" ? null : v))
         .nullable(),
+      prefijo_expediente: z
+        .string()
+        .trim()
+        .toUpperCase()
+        .regex(/^[A-Z0-9]{1,10}$/),
+      dias_recordatorio: z.coerce.number().int().min(0).max(30),
+      tasa_iva: z.coerce.number().min(0).max(100),
     })
     .safeParse({
+      prefijo_expediente: formData.get("prefijo_expediente") ?? "EXP",
+      dias_recordatorio: formData.get("dias_recordatorio") ?? 3,
+      tasa_iva: formData.get("tasa_iva") ?? 13,
       nombre: formData.get("nombre"),
       cedula_juridica: formData.get("cedula_juridica") ?? "",
       direccion: formData.get("direccion") ?? "",

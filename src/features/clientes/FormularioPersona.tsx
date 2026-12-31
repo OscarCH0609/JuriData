@@ -279,6 +279,12 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
           <Campo id="ocupacion" etiqueta={t("ocupacion")}>
             <input id="ocupacion" {...register("ocupacion")} className={claseControl} />
           </Campo>
+          <Campo id="idioma" etiqueta={t("idioma")} ayuda={t("idiomaAyuda")}>
+            <select id="idioma" {...register("idioma")} className={claseControl}>
+              <option value="es">{t("idiomas.es")}</option>
+              <option value="en">{t("idiomas.en")}</option>
+            </select>
+          </Campo>
         </div>
         <Campo id="direccion" etiqueta={t("direccion")}>
           <textarea id="direccion" rows={2} {...register("direccion")} className={claseControl} />

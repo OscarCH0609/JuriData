@@ -12,6 +12,7 @@ const DISPONIBLES = [
   "equipo",
   "areas",
   "diasInhabiles",
+  "tarifas",
   "integraciones",
 ];
 

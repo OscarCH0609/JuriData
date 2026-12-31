@@ -19,6 +19,7 @@ export interface Persona {
   direccion: string | null;
   ocupacion: string | null;
   notas: string | null;
+  idioma: "es" | "en";
   creado_en: string;
 }
 

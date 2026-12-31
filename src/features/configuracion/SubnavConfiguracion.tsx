@@ -11,6 +11,7 @@ const SECCIONES = [
   { id: "equipo", ruta: "/configuracion/equipo", soloAdmin: true },
   { id: "areas", ruta: "/configuracion/areas", soloAdmin: true },
   { id: "diasInhabiles", ruta: "/configuracion/dias-inhabiles", soloAdmin: true },
+  { id: "tarifas", ruta: "/configuracion/tarifas", soloAdmin: true },
   { id: "integraciones", ruta: "/configuracion/integraciones", soloAdmin: false },
 ] as const;
 
