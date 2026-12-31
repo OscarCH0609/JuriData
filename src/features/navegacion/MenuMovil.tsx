@@ -1,15 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
-import { SelectorIdioma } from "@/features/idioma/SelectorIdioma";
+import { useRef, type ReactNode } from "react";
 import { EnlacesNavegacion } from "./EnlacesNavegacion";
 
 /**
  * Menú para pantallas angostas. Usa <dialog> con showModal(): el navegador
  * atrapa el foco dentro del panel y lo cierra con Esc sin código extra.
  */
-export function MenuMovil() {
+export function MenuMovil({ modulos, pie }: { modulos: string[]; pie?: ReactNode }) {
   const t = useTranslations("navegacion");
   const dialogo = useRef<HTMLDialogElement>(null);
   const cerrar = () => dialogo.current?.close();
@@ -42,9 +41,9 @@ export function MenuMovil() {
             </button>
           </div>
           <nav aria-label={t("principal")} className="flex flex-1 flex-col">
-            <EnlacesNavegacion alNavegar={cerrar} />
+            <EnlacesNavegacion modulos={modulos} alNavegar={cerrar} />
           </nav>
-          <SelectorIdioma />
+          {pie}
         </div>
       </dialog>
     </>

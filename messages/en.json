@@ -96,5 +96,115 @@
       "peligro": "Brick red",
       "regla": "Rule"
     }
+  },
+  "comun": {
+    "guardando": "Saving…",
+    "guardado": "Changes saved.",
+    "cancelar": "Cancel",
+    "eliminar": "Delete",
+    "editar": "Edit",
+    "buscar": "Search",
+    "volver": "Back",
+    "sinDatos": "—",
+    "errores": {
+      "validacion": "Check the highlighted fields and try again.",
+      "servidor": "We couldn't save your changes. Try again in a moment.",
+      "permiso": "You don't have permission to make this change."
+    }
+  },
+  "cuentas": {
+    "salir": "Sign out",
+    "ingresar": {
+      "titulo": "Sign in to your law office",
+      "descripcion": "Use your Google account. If it's your first time, we create your account right away.",
+      "continuarConGoogle": "Continue with Google",
+      "aviso": "We only ask for your name, email and profile picture. We never post anything on your behalf.",
+      "error": "We couldn't sign you in. Try again.",
+      "soloDesarrollo": "Development only: sign in with a link sent to the local test inbox.",
+      "correo": "Email",
+      "enviarEnlace": "Send sign-in link",
+      "enlaceEnviado": "Done. Open the local test inbox and follow the link.",
+      "errorCorreo": "We couldn't send the link. Check the email and try again."
+    },
+    "bienvenida": {
+      "titulo": "Welcome",
+      "saludo": "Welcome to JuriData",
+      "saludoNombre": "Hi, {nombre}",
+      "descripcion": "To get started, tell us your law office's name. You'll be its administrating lawyer, and we'll add sample workflow templates so you don't start from scratch.",
+      "nombreDespacho": "Law office name",
+      "nombreAyuda": "For example, the name you sign your filings with. You can change it later.",
+      "idiomaPlantillas": "Language of the sample templates",
+      "idiomaAyuda": "The templates are yours: edit them however you like.",
+      "crear": "Create my law office",
+      "errorNombre": "Enter a name with at least 2 characters.",
+      "errorServidor": "We couldn't create the law office. Try again."
+    }
+  },
+  "configuracion": {
+    "secciones": {
+      "etiqueta": "Settings sections",
+      "preferencias": "Preferences",
+      "perfil": "Profile",
+      "despacho": "Law office",
+      "equipo": "Team",
+      "areas": "Practice areas",
+      "diasInhabiles": "Non-working days",
+      "integraciones": "Integrations"
+    },
+    "preferencias": {
+      "idioma": "Language",
+      "idiomaAyuda": "Switches the whole interface instantly and is saved to your profile.",
+      "formatoHora": "Time format",
+      "hora12": "12-hour (2:30 PM)",
+      "hora24": "24-hour (14:30)",
+      "tema": "For now the app uses the light theme. A dark theme comes later.",
+      "guardar": "Save preferences"
+    },
+    "perfil": {
+      "correo": "Email",
+      "correoAyuda": "It's your Google account's email and can't be changed here.",
+      "nombre": "Full name",
+      "carne": "Bar Association ID",
+      "carneAyuda": "Shown on statements of account and in the notarial protocol.",
+      "notario": "I also practice as a notary",
+      "notarioAyuda": "Turns on the notarial protocol module.",
+      "guardar": "Save profile"
+    },
+    "despacho": {
+      "nombre": "Law office name",
+      "cedulaJuridica": "Corporate or personal ID number",
+      "cedulaJuridicaAyuda": "The one you invoice with.",
+      "direccion": "Address",
+      "telefono": "Phone",
+      "correo": "Law office email",
+      "guardar": "Save law office details"
+    },
+    "equipo": {
+      "miembros": "Members",
+      "tu": "(you)",
+      "administrador": "Administrating lawyer",
+      "rol": {
+        "abogado": "Lawyer",
+        "asistente": "Assistant",
+        "cliente": "Client"
+      },
+      "inactivo": "no access",
+      "editarAcceso": "Edit access",
+      "permisos": "Modules they can access",
+      "accesoActivo": "Can sign in to the law office",
+      "guardarAcceso": "Save access",
+      "invitar": "Invite an assistant",
+      "invitarAyuda": "When that person signs in with Google using this email, they join your law office automatically. Let them know yourself: the app doesn't send the email yet.",
+      "correo": "Assistant's Google email",
+      "enviarInvitacion": "Save invitation",
+      "pendientes": "Pending invitations",
+      "expira": "Expires {fecha}",
+      "anular": "Cancel invitation"
+    },
+    "integraciones": {
+      "calendar": "Google Calendar",
+      "calendarDescripcion": "Syncs your JuriData calendar with your Google Calendar, both ways.",
+      "proximamente": "Available in phase 4"
+    }
   }
 }

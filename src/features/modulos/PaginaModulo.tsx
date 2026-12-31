@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { requerirModulo } from "@/features/cuentas/contexto";
 import { buscarModulo, type IdModulo } from "./modulos";
 
 /** Metadatos de la página (título de la pestaña) en el idioma activo. */
@@ -12,6 +13,7 @@ export function metadatosDeModulo(id: IdModulo) {
 
 /** Página vacía de un módulo que todavía no está implementado. */
 export async function PaginaModulo({ id }: { id: IdModulo }) {
+  await requerirModulo(id);
   const t = await getTranslations();
   const { fase } = buscarModulo(id);
 

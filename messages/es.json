@@ -96,5 +96,115 @@
       "peligro": "Rojo ladrillo",
       "regla": "Regla"
     }
+  },
+  "comun": {
+    "guardando": "Guardando…",
+    "guardado": "Cambios guardados.",
+    "cancelar": "Cancelar",
+    "eliminar": "Eliminar",
+    "editar": "Editar",
+    "buscar": "Buscar",
+    "volver": "Volver",
+    "sinDatos": "—",
+    "errores": {
+      "validacion": "Revisá los datos marcados e intentá de nuevo.",
+      "servidor": "No pudimos guardar los cambios. Intentá de nuevo en un momento.",
+      "permiso": "No tenés permiso para hacer este cambio."
+    }
+  },
+  "cuentas": {
+    "salir": "Cerrar sesión",
+    "ingresar": {
+      "titulo": "Ingresá a tu despacho",
+      "descripcion": "Usá tu cuenta de Google. Si es la primera vez, creamos tu cuenta en el acto.",
+      "continuarConGoogle": "Continuar con Google",
+      "aviso": "Solo pedimos tu nombre, correo y foto de perfil. Nunca publicamos nada en tu nombre.",
+      "error": "No pudimos iniciar sesión. Intentá de nuevo.",
+      "soloDesarrollo": "Solo en desarrollo: ingresá con un enlace que llega al buzón local de pruebas.",
+      "correo": "Correo",
+      "enviarEnlace": "Enviar enlace de ingreso",
+      "enlaceEnviado": "Listo. Abrí el buzón local de pruebas y seguí el enlace.",
+      "errorCorreo": "No pudimos enviar el enlace. Revisá el correo e intentá de nuevo."
+    },
+    "bienvenida": {
+      "titulo": "Bienvenida",
+      "saludo": "Bienvenido a JuriData",
+      "saludoNombre": "Hola, {nombre}",
+      "descripcion": "Para empezar, contanos cómo se llama tu despacho. Vas a quedar como abogado administrador y te dejamos plantillas de proceso de ejemplo para que no empecés de cero.",
+      "nombreDespacho": "Nombre del despacho",
+      "nombreAyuda": "Por ejemplo, el nombre con que firmás tus escritos. Lo podés cambiar después.",
+      "idiomaPlantillas": "Idioma de las plantillas de ejemplo",
+      "idiomaAyuda": "Las plantillas son tuyas: después las editás como querás.",
+      "crear": "Crear mi despacho",
+      "errorNombre": "Escribí un nombre de al menos 2 caracteres.",
+      "errorServidor": "No pudimos crear el despacho. Intentá de nuevo."
+    }
+  },
+  "configuracion": {
+    "secciones": {
+      "etiqueta": "Secciones de configuración",
+      "preferencias": "Preferencias",
+      "perfil": "Perfil",
+      "despacho": "Despacho",
+      "equipo": "Equipo",
+      "areas": "Áreas de práctica",
+      "diasInhabiles": "Días inhábiles",
+      "integraciones": "Integraciones"
+    },
+    "preferencias": {
+      "idioma": "Idioma",
+      "idiomaAyuda": "Cambia toda la interfaz al instante y se guarda en tu perfil.",
+      "formatoHora": "Formato de hora",
+      "hora12": "12 horas (2:30 p. m.)",
+      "hora24": "24 horas (14:30)",
+      "tema": "Por ahora la app usa el tema claro. El tema oscuro llega más adelante.",
+      "guardar": "Guardar preferencias"
+    },
+    "perfil": {
+      "correo": "Correo",
+      "correoAyuda": "Es el de tu cuenta de Google y no se puede cambiar aquí.",
+      "nombre": "Nombre completo",
+      "carne": "Carné del Colegio de Abogados",
+      "carneAyuda": "Aparece en los estados de cuenta y en el protocolo.",
+      "notario": "También ejerzo como notario",
+      "notarioAyuda": "Activa el módulo de protocolo notarial.",
+      "guardar": "Guardar perfil"
+    },
+    "despacho": {
+      "nombre": "Nombre del despacho",
+      "cedulaJuridica": "Cédula jurídica o física",
+      "cedulaJuridicaAyuda": "La que usás para facturar.",
+      "direccion": "Dirección",
+      "telefono": "Teléfono",
+      "correo": "Correo del despacho",
+      "guardar": "Guardar datos del despacho"
+    },
+    "equipo": {
+      "miembros": "Miembros",
+      "tu": "(vos)",
+      "administrador": "Abogado administrador",
+      "rol": {
+        "abogado": "Abogado",
+        "asistente": "Asistente",
+        "cliente": "Cliente"
+      },
+      "inactivo": "sin acceso",
+      "editarAcceso": "Editar acceso",
+      "permisos": "Módulos a los que tiene acceso",
+      "accesoActivo": "Puede entrar al despacho",
+      "guardarAcceso": "Guardar acceso",
+      "invitar": "Invitar a un asistente",
+      "invitarAyuda": "Cuando esa persona entre con Google usando este correo, queda unida a tu despacho automáticamente. Avisale vos: por ahora la app no envía el correo.",
+      "correo": "Correo de Google del asistente",
+      "enviarInvitacion": "Guardar invitación",
+      "pendientes": "Invitaciones pendientes",
+      "expira": "Vence el {fecha}",
+      "anular": "Anular invitación"
+    },
+    "integraciones": {
+      "calendar": "Google Calendar",
+      "calendarDescripcion": "Sincroniza tu agenda de JuriData con tu calendario de Google, en ambos sentidos.",
+      "proximamente": "Disponible en la fase 4"
+    }
   }
 }
