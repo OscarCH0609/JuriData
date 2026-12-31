@@ -18,12 +18,14 @@ export async function PaginaLegal({ documento }: { documento: "privacidad" | "te
       <Link href="/ingresar" className="text-acento text-sm hover:underline">
         {tLegal("volver")}
       </Link>
-      <h1 className="mt-6 font-serif text-4xl leading-tight font-medium">{t("titulo")}</h1>
+      <h1 className="mt-6 font-serif text-3xl leading-tight font-medium text-balance break-words hyphens-auto sm:text-4xl">
+        {t("titulo")}
+      </h1>
       <p className="text-sepia mt-2 text-sm">{tLegal("actualizado", { fecha: t("fecha") })}</p>
       <div className="mt-8 space-y-8">
         {secciones.map((s, i) => (
           <section key={s.titulo}>
-            <h2 className="font-serif text-2xl font-medium">
+            <h2 className="font-serif text-2xl font-medium break-words hyphens-auto">
               <span className="text-sepia mr-3 tabular-nums">{i + 1}</span>
               {s.titulo}
             </h2>

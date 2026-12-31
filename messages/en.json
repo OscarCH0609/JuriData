@@ -124,7 +124,32 @@
       "correo": "Email",
       "enviarEnlace": "Send sign-in link",
       "enlaceEnviado": "Done. Open the local test inbox and follow the link.",
-      "errorCorreo": "We couldn't send the link. Check the email and try again."
+      "errorCorreo": "We couldn't send the link. Check the email and try again.",
+      "queEs": "Case files, business-day deadlines, calendar, billing and notarial protocol for law offices in Costa Rica.",
+      "muestra": {
+        "etiqueta": "Example of a case file in JuriData",
+        "rotulo": "Example with fictional data. Each stage is a folio with its date and deadline, calculated with Costa Rica's holidays.",
+        "numero": "EXP-2026-014",
+        "titulo": "Professional career salary differences",
+        "partes": "Primary school teacher v. the Ministry of Public Education",
+        "folio": "F. {numero}",
+        "e1": {
+          "nombre": "Administrative claim",
+          "estado": "Completed October 12"
+        },
+        "e2": {
+          "nombre": "Exhaustion of administrative remedies",
+          "estado": "Completed December 3"
+        },
+        "e3": {
+          "nombre": "Filing the complaint",
+          "estado": "Due January 22, in 3 business days"
+        },
+        "e4": {
+          "nombre": "Preliminary hearing",
+          "estado": "Scheduled when the previous stage is completed"
+        }
+      }
     },
     "bienvenida": {
       "titulo": "Welcome",

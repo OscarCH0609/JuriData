@@ -124,7 +124,32 @@
       "correo": "Correo",
       "enviarEnlace": "Enviar enlace de ingreso",
       "enlaceEnviado": "Listo. Abrí el buzón local de pruebas y seguí el enlace.",
-      "errorCorreo": "No pudimos enviar el enlace. Revisá el correo e intentá de nuevo."
+      "errorCorreo": "No pudimos enviar el enlace. Revisá el correo e intentá de nuevo.",
+      "queEs": "Expedientes, plazos en días hábiles, agenda, cobros y protocolo notarial para despachos de Costa Rica.",
+      "muestra": {
+        "etiqueta": "Ejemplo de un expediente en JuriData",
+        "rotulo": "Ejemplo con datos ficticios. Cada etapa es un folio con su fecha y su plazo, calculado con los feriados de Costa Rica.",
+        "numero": "EXP-2026-014",
+        "titulo": "Diferencias salariales por carrera profesional",
+        "partes": "Docente de primaria contra el Ministerio de Educación Pública",
+        "folio": "F. {numero}",
+        "e1": {
+          "nombre": "Reclamo administrativo",
+          "estado": "Completada el 12 de octubre"
+        },
+        "e2": {
+          "nombre": "Agotamiento de la vía administrativa",
+          "estado": "Completada el 3 de diciembre"
+        },
+        "e3": {
+          "nombre": "Presentación de la demanda",
+          "estado": "Vence el 22 de enero, en 3 días hábiles"
+        },
+        "e4": {
+          "nombre": "Audiencia preliminar",
+          "estado": "Se programa al completar la etapa anterior"
+        }
+      }
     },
     "bienvenida": {
       "titulo": "Bienvenida",
