@@ -101,12 +101,13 @@ La app necesita una base de datos Supabase. En tu computadora corre con Docker.
 
 1. En [supabase.com](https://supabase.com), creá un proyecto **separado** del de pruebas (el plan gratuito permite dos). Elegí una región cercana (por ejemplo, `us-east-1`) y guardá la contraseña de la base de datos en tu gestor de contraseñas.
 2. _Authentication_ → _URL Configuration_: **Site URL** `https://juridata.netlify.app` y, en **Redirect URLs**, `https://juridata.netlify.app/auth/callback`.
-3. En GitHub → _Settings_ → _Environments_, creá el ambiente `produccion` y agregá estos secretos (los usa `.github/workflows/migraciones.yml`):
+3. _Authentication_ → _Sign In / Providers_ → **Email**: dejá activado _Enable Email provider_ y **desactivá _Confirm email_**. Las cuentas con correo y contraseña quedan listas al crearlas. Las invitaciones a un despacho solo se aceptan al ingresar con Google (ver la migración `20261230200000_invitaciones_solo_con_google.sql`). En _Policies_, subí _Minimum password length_ a 10 para que coincida con la validación de la app.
+4. En GitHub → _Settings_ → _Environments_, creá el ambiente `produccion` y agregá estos secretos (los usa `.github/workflows/migraciones.yml`):
    - `SUPABASE_ACCESS_TOKEN`: token personal de _Account_ → _Access Tokens_.
    - `SUPABASE_DB_PASSWORD`: la contraseña del paso 1.
    - `SUPABASE_PROJECT_REF`: el identificador del proyecto (aparece en la URL del panel).
-4. En GitHub → _Settings_ → _Secrets and variables_ → _Actions_, agregá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (valores públicos) para el workflow que evita la pausa por inactividad.
-5. En Netlify → _Project configuration_ → _Environment variables_, agregá las variables de `.env.example` con los valores de producción. `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `RESEND_API_KEY` y `CRON_SECRET` se marcan como **secretas** y con alcance solo _Functions_ (no _Builds_).
+5. En GitHub → _Settings_ → _Secrets and variables_ → _Actions_, agregá `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (valores públicos) para el workflow que evita la pausa por inactividad.
+6. En Netlify → _Project configuration_ → _Environment variables_, agregá las variables de `.env.example` con los valores de producción. `SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_CLIENT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `RESEND_API_KEY` y `CRON_SECRET` se marcan como **secretas** y con alcance solo _Functions_ (no _Builds_).
 
 A partir de ahí, cada merge a `main` que toque `supabase/migrations/` aplica las migraciones solo.
 

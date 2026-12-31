@@ -2,7 +2,7 @@
 -- Cada prueba simula un usuario autenticado fijando el claim "sub" del JWT.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(15);
 
 -- Usuarios ficticios
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -45,7 +45,17 @@ select is(
   'Beto no puede modificar el despacho A'
 );
 
--- Carla acepta la invitación
+-- Una cuenta con contraseña y el correo invitado no basta: podría ser de otra
+-- persona, porque el registro no confirma el correo.
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000c"}';
+select is(public.aceptar_invitaciones_pendientes(), 0, 'sin identidad de Google no se acepta la invitación');
+
+-- Carla ingresa con Google (Google verificó su correo) y acepta la invitación
+reset role;
+insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+values ('carla-google', '00000000-0000-0000-0000-00000000000c',
+  '{"sub":"carla-google","email":"carla@ejemplo.test","email_verified":true}', 'google', now(), now(), now());
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000c"}';
 select is(public.aceptar_invitaciones_pendientes(), 1, 'Carla acepta su invitación');

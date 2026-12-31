@@ -172,7 +172,7 @@
       "crearCuenta": "Crear una cuenta",
       "creando": "Creando la cuenta…",
       "tituloRegistro": "Creá tu cuenta",
-      "descripcionRegistro": "Después de confirmar tu correo, configurás tu despacho o te unís al que te invitó.",
+      "descripcionRegistro": "Al crearla, configurás tu despacho. Si te invitaron a un despacho, ingresá con Google usando el correo de la invitación.",
       "reglaContrasena": "Al menos 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.",
       "confirmaCorreo": "Te enviamos un correo para confirmar la cuenta. Abrí el enlace y después ingresá con tu correo y contraseña.",
       "tituloRecuperar": "Recuperá tu contraseña",
