@@ -4,7 +4,16 @@ import { entornoSupabase } from "./entorno";
 
 /** Rutas que no requieren sesión. */
 // Las rutas /api validan la sesión o su propio secreto y responden JSON, sin redirigir.
-const RUTAS_PUBLICAS = ["/ingresar", "/auth", "/api", "/diseno", "/privacidad", "/terminos"];
+const RUTAS_PUBLICAS = [
+  "/ingresar",
+  "/registro",
+  "/recuperar",
+  "/auth",
+  "/api",
+  "/diseno",
+  "/privacidad",
+  "/terminos",
+];
 
 export function esRutaPublica(ruta: string) {
   return RUTAS_PUBLICAS.some((r) => ruta === r || ruta.startsWith(`${r}/`));

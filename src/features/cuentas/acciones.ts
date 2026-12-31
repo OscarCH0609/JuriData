@@ -41,29 +41,136 @@ export async function ingresarConGoogle(formData: FormData) {
   redirect(data.url);
 }
 
-export type EstadoCorreo = { estado: "inicial" | "enviado" | "error" };
+// ---------------------------------------------------------------------------
+// Correo y contraseña
+// ---------------------------------------------------------------------------
 
 /**
- * Enlace mágico por correo. SOLO en desarrollo, para probar sin credenciales de
- * Google (los correos llegan a Mailpit en http://127.0.0.1:54324).
+ * Contraseña: mínimo 10 caracteres (recomendación de NIST SP 800-63B para
+ * contraseñas elegidas por la persona) y máximo 72, el límite de bcrypt que usa
+ * Supabase Auth: más allá de 72 bytes el resto se ignora sin avisar.
  */
-export async function ingresarConCorreo(
-  _previo: EstadoCorreo,
+const esquemaContrasena = z.string().min(10).max(72);
+
+export type EstadoIngreso = { error?: "datos" | "credenciales" | "sinConfirmar" | "servidor" };
+
+/** Copia el idioma del perfil a la cookie, igual que el callback de Google. */
+async function fijarIdiomaDelPerfil(usuarioId: string) {
+  const supabase = await crearClienteServidor();
+  const { data: perfil } = await supabase
+    .from("perfiles")
+    .select("idioma")
+    .eq("id", usuarioId)
+    .single<{ idioma: string }>();
+  if (!perfil?.idioma) return;
+  (await cookies()).set(COOKIE_IDIOMA, perfil.idioma, {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    httpOnly: true,
+  });
+}
+
+export async function ingresarConContrasena(
+  _previo: EstadoIngreso,
   formData: FormData,
-): Promise<EstadoCorreo> {
-  if (process.env.NODE_ENV === "production") return { estado: "error" };
-  const correo = z.email().safeParse(formData.get("correo"));
-  if (!correo.success) return { estado: "error" };
+): Promise<EstadoIngreso> {
+  const datos = z
+    .object({ correo: z.email(), contrasena: z.string().min(1).max(72) })
+    .safeParse({ correo: formData.get("correo"), contrasena: formData.get("contrasena") });
+  if (!datos.success) return { error: "datos" };
 
   const supabase = await crearClienteServidor();
-  const { error } = await supabase.auth.signInWithOtp({
-    email: correo.data,
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: datos.data.correo,
+    password: datos.data.contrasena,
+  });
+  // Mismo mensaje para correo inexistente y contraseña incorrecta: no revela
+  // qué correos tienen cuenta.
+  if (error)
+    return { error: error.code === "email_not_confirmed" ? "sinConfirmar" : "credenciales" };
+
+  await supabase.rpc("aceptar_invitaciones_pendientes");
+  await fijarIdiomaDelPerfil(data.user.id);
+  redirect(rutaSegura(formData.get("siguiente")));
+}
+
+export type EstadoRegistro = {
+  estado?: "confirmar";
+  error?: "datos" | "contrasena" | "servidor";
+};
+
+/**
+ * Crea una cuenta con correo y contraseña. Supabase envía un correo de
+ * confirmación: hasta confirmarlo no hay sesión ni se aceptan invitaciones,
+ * para que nadie pueda reclamar la invitación de otra persona con su correo.
+ */
+export async function registrarConContrasena(
+  _previo: EstadoRegistro,
+  formData: FormData,
+): Promise<EstadoRegistro> {
+  const datos = z
+    .object({
+      nombre: z.string().trim().min(2).max(200),
+      correo: z.email(),
+      contrasena: z.string(),
+    })
+    .safeParse({
+      nombre: formData.get("nombre"),
+      correo: formData.get("correo"),
+      contrasena: formData.get("contrasena"),
+    });
+  if (!datos.success) return { error: "datos" };
+  if (!esquemaContrasena.safeParse(datos.data.contrasena).success) return { error: "contrasena" };
+
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase.auth.signUp({
+    email: datos.data.correo,
+    password: datos.data.contrasena,
     options: {
       emailRedirectTo: `${await origen()}/auth/callback`,
-      data: { idioma: await idiomaActual() },
+      data: { full_name: datos.data.nombre, idioma: await idiomaActual() },
     },
   });
-  return { estado: error ? "error" : "enviado" };
+  if (error) return { error: error.code === "weak_password" ? "contrasena" : "servidor" };
+  // Si el proyecto no exige confirmación (solo en local), ya hay sesión.
+  if (data.session) redirect("/escritorio");
+  return { estado: "confirmar" };
+}
+
+export type EstadoRecuperar = { estado?: "enviado"; error?: "datos" };
+
+/** Envía el enlace para elegir una contraseña nueva. */
+export async function solicitarRecuperacion(
+  _previo: EstadoRecuperar,
+  formData: FormData,
+): Promise<EstadoRecuperar> {
+  const correo = z.email().safeParse(formData.get("correo"));
+  if (!correo.success) return { error: "datos" };
+  const supabase = await crearClienteServidor();
+  await supabase.auth.resetPasswordForEmail(correo.data, {
+    redirectTo: `${await origen()}/auth/callback?siguiente=/configuracion/perfil`,
+  });
+  // Siempre la misma respuesta, exista o no la cuenta.
+  return { estado: "enviado" };
+}
+
+export type EstadoContrasena = { ok?: boolean; error?: "contrasena" | "distintas" | "servidor" };
+
+/** Elige o cambia la contraseña de la cuenta con sesión iniciada. */
+export async function cambiarContrasena(
+  _previo: EstadoContrasena,
+  formData: FormData,
+): Promise<EstadoContrasena> {
+  const contrasena = formData.get("contrasena");
+  if (!esquemaContrasena.safeParse(contrasena).success) return { error: "contrasena" };
+  if (contrasena !== formData.get("confirmacion")) return { error: "distintas" };
+
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.auth.updateUser({ password: contrasena as string });
+  if (error) return { error: error.code === "weak_password" ? "contrasena" : "servidor" };
+  return { ok: true };
 }
 
 /** Crea el despacho desde el asistente de bienvenida. */

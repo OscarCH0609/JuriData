@@ -116,15 +116,10 @@
     "salir": "Sign out",
     "ingresar": {
       "titulo": "Sign in to your law office",
-      "descripcion": "Use your Google account. If it's your first time, we create your account right away.",
+      "descripcion": "With your email and password, or with your Google account.",
       "continuarConGoogle": "Continue with Google",
       "aviso": "We only ask for your name, email and profile picture. We never post anything on your behalf.",
       "error": "We couldn't sign you in. Try again.",
-      "soloDesarrollo": "Development only: sign in with a link sent to the local test inbox.",
-      "correo": "Email",
-      "enviarEnlace": "Send sign-in link",
-      "enlaceEnviado": "Done. Open the local test inbox and follow the link.",
-      "errorCorreo": "We couldn't send the link. Check the email and try again.",
       "queEs": "Case files, business-day deadlines, calendar, billing and notarial protocol for law offices in Costa Rica.",
       "muestra": {
         "etiqueta": "Example of a case file in JuriData",
@@ -163,6 +158,42 @@
       "crear": "Create my law office",
       "errorNombre": "Enter a name with at least 2 characters.",
       "errorServidor": "We couldn't create the law office. Try again."
+    },
+    "acceso": {
+      "correo": "Email",
+      "contrasena": "Password",
+      "nombre": "Full name",
+      "ingresar": "Sign in",
+      "ingresando": "Signing in…",
+      "olvide": "Forgot your password?",
+      "o": "or",
+      "sinCuenta": "Don't have an account yet?",
+      "conCuenta": "Already have an account?",
+      "crearCuenta": "Create an account",
+      "creando": "Creating the account…",
+      "tituloRegistro": "Create your account",
+      "descripcionRegistro": "Once you confirm your email, you set up your law office or join the one that invited you.",
+      "reglaContrasena": "At least 10 characters. A phrase of several words is easy to remember and hard to guess.",
+      "confirmaCorreo": "We sent you an email to confirm the account. Open the link, then sign in with your email and password.",
+      "tituloRecuperar": "Recover your password",
+      "descripcionRecuperar": "We'll send you a link to choose a new password.",
+      "enviarRecuperacion": "Send link",
+      "recuperacionEnviada": "If there is an account with that email, a link will arrive in a few minutes. After opening it, choose the new password in your profile.",
+      "volverIngresar": "Back to sign in",
+      "tituloContrasena": "Password",
+      "descripcionContrasena": "Choose a password to sign in with your email, even if you signed in with Google or a link.",
+      "contrasenaNueva": "New password",
+      "confirmarContrasena": "Repeat the password",
+      "guardarContrasena": "Save password",
+      "contrasenaGuardada": "Done. You can now sign in with your email and this password.",
+      "errores": {
+        "datos": "Check the email and password.",
+        "credenciales": "The email or password doesn't match.",
+        "sinConfirmar": "You haven't confirmed your email yet. Look for the confirmation message in your inbox.",
+        "contrasena": "The password needs at least 10 characters.",
+        "distintas": "The passwords don't match.",
+        "servidor": "We couldn't complete that. Try again in a few minutes."
+      }
     }
   },
   "configuracion": {
@@ -188,7 +219,7 @@
     },
     "perfil": {
       "correo": "Email",
-      "correoAyuda": "It's your Google account's email and can't be changed here.",
+      "correoAyuda": "This is the email you sign in with. It can't be changed here.",
       "nombre": "Full name",
       "carne": "Bar Association ID",
       "carneAyuda": "Shown on statements of account and in the notarial protocol.",

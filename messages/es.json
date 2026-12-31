@@ -116,15 +116,10 @@
     "salir": "Cerrar sesión",
     "ingresar": {
       "titulo": "Ingresá a tu despacho",
-      "descripcion": "Usá tu cuenta de Google. Si es la primera vez, creamos tu cuenta en el acto.",
+      "descripcion": "Con tu correo y contraseña, o con tu cuenta de Google.",
       "continuarConGoogle": "Continuar con Google",
       "aviso": "Solo pedimos tu nombre, correo y foto de perfil. Nunca publicamos nada en tu nombre.",
       "error": "No pudimos iniciar sesión. Intentá de nuevo.",
-      "soloDesarrollo": "Solo en desarrollo: ingresá con un enlace que llega al buzón local de pruebas.",
-      "correo": "Correo",
-      "enviarEnlace": "Enviar enlace de ingreso",
-      "enlaceEnviado": "Listo. Abrí el buzón local de pruebas y seguí el enlace.",
-      "errorCorreo": "No pudimos enviar el enlace. Revisá el correo e intentá de nuevo.",
       "queEs": "Expedientes, plazos en días hábiles, agenda, cobros y protocolo notarial para despachos de Costa Rica.",
       "muestra": {
         "etiqueta": "Ejemplo de un expediente en JuriData",
@@ -163,6 +158,42 @@
       "crear": "Crear mi despacho",
       "errorNombre": "Escribí un nombre de al menos 2 caracteres.",
       "errorServidor": "No pudimos crear el despacho. Intentá de nuevo."
+    },
+    "acceso": {
+      "correo": "Correo",
+      "contrasena": "Contraseña",
+      "nombre": "Nombre completo",
+      "ingresar": "Ingresar",
+      "ingresando": "Ingresando…",
+      "olvide": "¿Olvidaste tu contraseña?",
+      "o": "o",
+      "sinCuenta": "¿Todavía no tenés cuenta?",
+      "conCuenta": "¿Ya tenés cuenta?",
+      "crearCuenta": "Crear una cuenta",
+      "creando": "Creando la cuenta…",
+      "tituloRegistro": "Creá tu cuenta",
+      "descripcionRegistro": "Después de confirmar tu correo, configurás tu despacho o te unís al que te invitó.",
+      "reglaContrasena": "Al menos 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.",
+      "confirmaCorreo": "Te enviamos un correo para confirmar la cuenta. Abrí el enlace y después ingresá con tu correo y contraseña.",
+      "tituloRecuperar": "Recuperá tu contraseña",
+      "descripcionRecuperar": "Te enviamos un enlace para elegir una contraseña nueva.",
+      "enviarRecuperacion": "Enviar enlace",
+      "recuperacionEnviada": "Si hay una cuenta con ese correo, te llegará un enlace en unos minutos. Al abrirlo, elegí la contraseña nueva en tu perfil.",
+      "volverIngresar": "Volver a ingresar",
+      "tituloContrasena": "Contraseña",
+      "descripcionContrasena": "Elegí una contraseña para ingresar con tu correo, aunque hayas entrado con Google o con un enlace.",
+      "contrasenaNueva": "Contraseña nueva",
+      "confirmarContrasena": "Repetí la contraseña",
+      "guardarContrasena": "Guardar contraseña",
+      "contrasenaGuardada": "Listo. Ya podés ingresar con tu correo y esta contraseña.",
+      "errores": {
+        "datos": "Revisá el correo y la contraseña.",
+        "credenciales": "El correo o la contraseña no coinciden.",
+        "sinConfirmar": "Todavía no confirmaste tu correo. Buscá el mensaje de confirmación en tu bandeja.",
+        "contrasena": "La contraseña necesita al menos 10 caracteres.",
+        "distintas": "Las contraseñas no coinciden.",
+        "servidor": "No pudimos completar la operación. Intentá de nuevo en unos minutos."
+      }
     }
   },
   "configuracion": {
@@ -188,7 +219,7 @@
     },
     "perfil": {
       "correo": "Correo",
-      "correoAyuda": "Es el de tu cuenta de Google y no se puede cambiar aquí.",
+      "correoAyuda": "Es el correo con el que ingresás. No se puede cambiar aquí.",
       "nombre": "Nombre completo",
       "carne": "Carné del Colegio de Abogados",
       "carneAyuda": "Aparece en los estados de cuenta y en el protocolo.",
