@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import en from "../messages/en.json";
-import es from "../messages/es.json";
+import enJson from "../messages/en.json";
+import esJson from "../messages/es.json";
 
-type Arbol = { [clave: string]: string | Arbol };
+// Los arreglos (por ejemplo, las secciones de los textos legales) se recorren
+// por índice: legal.privacidad.secciones.0.titulo.
+type Arbol = { [clave: string]: string | Arbol } | Arbol[];
+const es = esJson as unknown as Arbol;
+const en = enJson as unknown as Arbol;
 
 /** Aplana {"a": {"b": "x"}} en [["a.b", "x"]]. */
 function hojas(arbol: Arbol, prefijo = ""): [string, string][] {
@@ -33,7 +37,7 @@ describe("traducciones", () => {
     ["es", es],
     ["en", en],
   ])("ningún texto de %s está vacío", (_idioma, mensajes) => {
-    const vacios = hojas(mensajes as Arbol)
+    const vacios = hojas(mensajes)
       .filter(([, valor]) => valor.trim() === "")
       .map(([clave]) => clave);
     expect(vacios).toEqual([]);

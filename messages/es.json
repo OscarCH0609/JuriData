@@ -820,5 +820,246 @@
       "acciones": "Acciones",
       "eliminar": "Eliminar"
     }
+  },
+  "legal": {
+    "etiqueta": "Documentos legales",
+    "volver": "Volver",
+    "actualizado": "Última actualización: {fecha}",
+    "contacto": "Para consultas sobre estos documentos o sobre tus datos, escribí a",
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "fecha": "30 de diciembre de 2026",
+      "secciones": [
+        {
+          "titulo": "Qué es JuriData",
+          "parrafos": [
+            "JuriData es una aplicación web para despachos de abogados y notarios en Costa Rica. Cada despacho administra sus propios clientes, expedientes, agenda, cobros y protocolo notarial."
+          ]
+        },
+        {
+          "titulo": "Quién responde por cada dato",
+          "parrafos": [
+            "Los datos de los clientes y expedientes los ingresa cada despacho, que es el responsable de esa base de datos según la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales. JuriData los almacena y procesa por cuenta del despacho y solo para prestarle el servicio.",
+            "Los datos de tu propia cuenta (nombre, correo y foto de Google) los trata JuriData para que puedas ingresar y trabajar en tu despacho."
+          ]
+        },
+        {
+          "titulo": "Qué datos recogemos",
+          "parrafos": [
+            "De tu cuenta de Google: nombre, correo electrónico y foto de perfil, que Google nos entrega cuando iniciás sesión.",
+            "Lo que vos o tu despacho ingresan: clientes, contrapartes, expedientes, actuaciones, eventos, cobros, gastos y escrituras.",
+            "Si conectás Google Calendar: los eventos del calendario JuriData que la app crea en tu cuenta y los cambios que hagás en ellos.",
+            "Cookies estrictamente necesarias: la sesión y el idioma elegido. No usamos cookies de publicidad ni de analítica."
+          ]
+        },
+        {
+          "titulo": "Para qué los usamos",
+          "parrafos": [
+            "Para prestar el servicio: mostrar y guardar la información de tu despacho, calcular plazos, enviar recordatorios y sincronizar tu agenda.",
+            "No vendemos datos, no los usamos para publicidad y no los compartimos con terceros salvo con los proveedores de infraestructura necesarios para operar la app."
+          ]
+        },
+        {
+          "titulo": "Uso de los datos de Google",
+          "parrafos": [
+            "El uso que JuriData hace de la información recibida de las API de Google cumple la Política de Datos de Usuario de los Servicios de API de Google, incluidos los requisitos de uso limitado.",
+            "El permiso de Google Calendar es opcional y aparte del inicio de sesión. JuriData solo crea y administra eventos en un calendario propio llamado JuriData; no lee tus otros calendarios. Podés desconectarlo en Configuración → Integraciones, y en ese momento revocamos el permiso y borramos las credenciales."
+          ]
+        },
+        {
+          "titulo": "Dónde se guardan y cómo se protegen",
+          "parrafos": [
+            "La información se guarda en servidores de Supabase (base de datos y autenticación) y la aplicación se sirve desde Netlify. Estos proveedores pueden estar fuera de Costa Rica.",
+            "Cada despacho solo puede ver sus propios datos: la base de datos aplica reglas de acceso por fila. Las credenciales de Google se guardan cifradas y nunca se envían al navegador. Toda la comunicación viaja cifrada por HTTPS."
+          ]
+        },
+        {
+          "titulo": "Cuánto tiempo los conservamos",
+          "parrafos": [
+            "Mientras el despacho tenga su cuenta activa. Si el despacho pide cerrarla, borramos sus datos dentro de los 30 días siguientes, salvo lo que la ley obligue a conservar."
+          ]
+        },
+        {
+          "titulo": "Tus derechos",
+          "parrafos": [
+            "Podés pedir acceso, rectificación, actualización o eliminación de tus datos personales. Si sos cliente de un despacho que usa JuriData, dirigí tu solicitud a ese despacho, que es el responsable de tus datos."
+          ]
+        },
+        {
+          "titulo": "Cambios a esta política",
+          "parrafos": [
+            "Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización."
+          ]
+        }
+      ]
+    },
+    "terminos": {
+      "titulo": "Términos de uso",
+      "fecha": "30 de diciembre de 2026",
+      "secciones": [
+        {
+          "titulo": "Aceptación",
+          "parrafos": [
+            "Al crear una cuenta o usar JuriData aceptás estos términos. Si los aceptás en nombre de un despacho, declarás que tenés autoridad para hacerlo."
+          ]
+        },
+        {
+          "titulo": "El servicio",
+          "parrafos": [
+            "JuriData ofrece herramientas para gestionar clientes, expedientes, plazos, agenda, cobros, reportes de apoyo y protocolo notarial. Las funciones pueden cambiar con el tiempo."
+          ]
+        },
+        {
+          "titulo": "Responsabilidad profesional",
+          "parrafos": [
+            "JuriData es una herramienta de apoyo. El cálculo de plazos, los recordatorios, las calculadoras de honorarios y timbres, los reportes para Hacienda y el índice notarial no sustituyen el criterio profesional ni la revisión de la normativa vigente. Verificá siempre los plazos y montos antes de actuar o declarar.",
+            "Los reportes para Hacienda son de apoyo: las declaraciones se presentan en los sistemas oficiales del Ministerio de Hacienda y conviene revisarlas con un contador."
+          ]
+        },
+        {
+          "titulo": "Tu cuenta y tus datos",
+          "parrafos": [
+            "Sos responsable de lo que se ingresa en tu despacho, de tener base legal para tratar los datos de tus clientes y de dar acceso solo a las personas autorizadas.",
+            "Los datos de tu despacho son tuyos. Podés pedir una copia completa o su eliminación en cualquier momento."
+          ]
+        },
+        {
+          "titulo": "Uso aceptable",
+          "parrafos": [
+            "No uses JuriData para actividades ilícitas, para intentar acceder a datos de otros despachos ni para interferir con el funcionamiento del servicio."
+          ]
+        },
+        {
+          "titulo": "Disponibilidad",
+          "parrafos": [
+            "Hacemos lo posible por mantener el servicio disponible y respaldado, pero se ofrece tal como está, sin garantía de funcionamiento ininterrumpido."
+          ]
+        },
+        {
+          "titulo": "Propiedad intelectual",
+          "parrafos": [
+            "El código y el diseño de JuriData son propiedad de su autor, con todos los derechos reservados. El uso de la app no otorga licencia sobre el código."
+          ]
+        },
+        {
+          "titulo": "Cambios y ley aplicable",
+          "parrafos": [
+            "Podemos actualizar estos términos; la versión vigente es la publicada en esta página. Se rigen por las leyes de la República de Costa Rica."
+          ]
+        }
+      ]
+    }
+  },
+  "protocolo": {
+    "nuevaEscritura": "Asentar escritura",
+    "enTomo": "Tomo {tomo} · {folios} folios",
+    "sinTomoAbierto": "No tenés un tomo abierto. Abrí uno para asentar escrituras.",
+    "recientes": "Escrituras recientes",
+    "sinEscrituras": "Todavía no hay escrituras.",
+    "numeroCorto": "N.º {numero}",
+    "ubicacion": "{fecha} · tomo {tomo}, folios {desde} a {hasta}",
+    "tomoFolio": "T. {tomo}, f. {desde}–{hasta}",
+    "noPaso": "No pasó",
+    "marcarNoPaso": "Marcar como no pasó",
+    "tomos": "Tomos",
+    "tomo": "Tomo {numero}",
+    "cerrado": "Cerrado",
+    "cerrarTomo": "Cerrar tomo",
+    "abrirTomo": "Abrir tomo",
+    "numeroTomo": "Número de tomo",
+    "fechaApertura": "Fecha de apertura",
+    "totalFolios": "Folios del tomo",
+    "escritura": {
+      "numero": "Escritura número {numero}",
+      "fecha": "Fecha",
+      "hora": "Hora",
+      "folioInicio": "Folio inicial",
+      "folioFin": "Folio final",
+      "acto": "Acto o contrato",
+      "actoEjemplo": "Compraventa de inmueble",
+      "otorgantes": "Otorgantes",
+      "otorgantesAyuda": "Nombres y calidades, separados por punto y coma.",
+      "cliente": "Cliente",
+      "sinCliente": "Sin cliente",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "cuantia": "Cuantía",
+      "honorarios": "Honorarios",
+      "timbres": "Timbres",
+      "notas": "Notas",
+      "asentar": "Asentar escritura",
+      "asentada": "Escritura asentada.",
+      "reglas": {
+        "consecutivo": "Otra escritura ocupó ese número. Recargá la página para ver el siguiente.",
+        "folio": "El folio inicial no puede ser anterior al folio final de la escritura previa.",
+        "fecha": "La fecha no puede ser anterior a la de la escritura previa.",
+        "cerrado": "El tomo está cerrado. Abrí uno nuevo.",
+        "excede": "El folio final supera los folios del tomo."
+      }
+    },
+    "indice": {
+      "titulo": "Índice notarial",
+      "ayuda": "Se presenta en la plataforma INDEX del Archivo Nacional dentro de los cinco días hábiles siguientes al 15 y al último día de cada mes.",
+      "alDia": "Todos los índices recientes constan como presentados.",
+      "primeraDe": "1.ª quincena de {mes}",
+      "segundaDe": "2.ª quincena de {mes}",
+      "venceEl": "Vence el {fecha}",
+      "vencioEl": "Venció el {fecha}",
+      "periodo": "Del {desde} al {hasta}",
+      "navegar": "Cambiar de quincena",
+      "volver": "Volver al protocolo",
+      "anterior": "Quincena anterior",
+      "siguiente": "Quincena siguiente",
+      "presentadoEl": "Presentado el {fecha}",
+      "exportar": "Exportar a CSV",
+      "comprobante": "N.º de comprobante",
+      "marcarPresentado": "Marcar como presentado",
+      "desmarcar": "Desmarcar",
+      "ayudaPresentacion": "El CSV es un borrador de trabajo. Verificá en la plataforma INDEX el formato vigente antes de presentar. Si no autorizaste escrituras en la quincena, igual corresponde presentar el índice en blanco.",
+      "sinEscrituras": "No hay escrituras en esta quincena.",
+      "sinCuantia": "Sin cuantía",
+      "columnas": {
+        "numero": "Número",
+        "fecha": "Fecha",
+        "hora": "Hora",
+        "tomo": "Tomo",
+        "tomoFolio": "Tomo y folios",
+        "folioInicio": "Folio inicial",
+        "folioFin": "Folio final",
+        "acto": "Acto o contrato",
+        "otorgantes": "Otorgantes",
+        "moneda": "Moneda",
+        "cuantia": "Cuantía",
+        "estado": "Estado"
+      },
+      "estados": {
+        "autorizada": "Autorizada",
+        "no_paso": "No pasó"
+      }
+    }
+  },
+  "escritorio": {
+    "saludo": "Buen día, {nombre}",
+    "saludoSinNombre": "Buen día",
+    "nuevoEvento": "Nuevo evento",
+    "nuevoExpediente": "Nuevo expediente",
+    "vencidas": "Etapas vencidas",
+    "sinVencidas": "No hay etapas vencidas.",
+    "vencimientosSemana": "Vencimientos de los próximos 7 días",
+    "sinVencimientos": "No hay vencimientos esta semana.",
+    "hoy": "Hoy",
+    "verAgenda": "Ver agenda",
+    "proximos": "Audiencias y citas",
+    "sinProximos": "No hay audiencias ni citas en las próximas dos semanas.",
+    "verTodo": "Ver todo",
+    "porCobrar": "Por cobrar",
+    "sinSaldos": "No hay saldos pendientes.",
+    "verCobros": "Ver cobros",
+    "indices": "Índices notariales pendientes",
+    "verProtocolo": "Ver protocolo",
+    "porEtapa": "Expedientes activos por etapa",
+    "sinExpedientes": "No hay expedientes activos.",
+    "sinEtapa": "Sin etapa pendiente",
+    "verExpedientes": "Ver expedientes"
   }
 }

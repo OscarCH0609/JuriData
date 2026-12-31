@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { claseBotonPrimario } from "@/components/ui/clases";
 import { Mensaje } from "@/components/ui/Mensaje";
@@ -18,6 +19,7 @@ export default async function PaginaIngresar({
   const { siguiente, error } = await searchParams;
   const t = await getTranslations("cuentas.ingresar");
   const tApp = await getTranslations("app");
+  const tLegal = await getTranslations("legal");
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-16">
@@ -40,6 +42,15 @@ export default async function PaginaIngresar({
       <p className="text-sepia mt-6 text-sm">{t("aviso")}</p>
 
       {process.env.NODE_ENV !== "production" ? <FormularioCorreo /> : null}
+
+      <nav aria-label={tLegal("etiqueta")} className="text-sepia mt-10 flex gap-6 text-sm">
+        <Link href="/privacidad" className="hover:underline">
+          {tLegal("privacidad.titulo")}
+        </Link>
+        <Link href="/terminos" className="hover:underline">
+          {tLegal("terminos.titulo")}
+        </Link>
+      </nav>
     </main>
   );
 }

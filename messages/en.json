@@ -820,5 +820,246 @@
       "acciones": "Actions",
       "eliminar": "Delete"
     }
+  },
+  "legal": {
+    "etiqueta": "Legal documents",
+    "volver": "Back",
+    "actualizado": "Last updated: {fecha}",
+    "contacto": "For questions about these documents or your data, write to",
+    "privacidad": {
+      "titulo": "Privacy policy",
+      "fecha": "December 30, 2026",
+      "secciones": [
+        {
+          "titulo": "What JuriData is",
+          "parrafos": [
+            "JuriData is a web application for law and notary offices in Costa Rica. Each office manages its own clients, case files, calendar, billing and notarial protocol."
+          ]
+        },
+        {
+          "titulo": "Who is responsible for each piece of data",
+          "parrafos": [
+            "Client and case file data is entered by each office, which is the controller of that database under Costa Rica's Law 8968 on the Protection of Personal Data. JuriData stores and processes it on the office's behalf and only to provide the service.",
+            "Your own account data (your Google name, email and photo) is processed by JuriData so you can sign in and work in your office."
+          ]
+        },
+        {
+          "titulo": "What data we collect",
+          "parrafos": [
+            "From your Google account: name, email address and profile photo, which Google provides when you sign in.",
+            "What you or your office enter: clients, opposing parties, case files, log entries, events, charges, expenses and deeds.",
+            "If you connect Google Calendar: the events in the JuriData calendar the app creates in your account, and the changes you make to them.",
+            "Strictly necessary cookies: the session and your chosen language. We don't use advertising or analytics cookies."
+          ]
+        },
+        {
+          "titulo": "How we use it",
+          "parrafos": [
+            "To provide the service: show and store your office's information, calculate deadlines, send reminders and sync your calendar.",
+            "We don't sell data, use it for advertising or share it with third parties, except the infrastructure providers needed to run the app."
+          ]
+        },
+        {
+          "titulo": "Use of Google data",
+          "parrafos": [
+            "JuriData's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
+            "The Google Calendar permission is optional and separate from sign-in. JuriData only creates and manages events in its own calendar named JuriData; it doesn't read your other calendars. You can disconnect it in Settings → Integrations, at which point we revoke the permission and delete the credentials."
+          ]
+        },
+        {
+          "titulo": "Where it is stored and how it is protected",
+          "parrafos": [
+            "Information is stored on Supabase servers (database and authentication) and the application is served from Netlify. These providers may be located outside Costa Rica.",
+            "Each office can only see its own data: the database enforces row-level access rules. Google credentials are stored encrypted and never sent to the browser. All traffic is encrypted over HTTPS."
+          ]
+        },
+        {
+          "titulo": "How long we keep it",
+          "parrafos": [
+            "For as long as the office keeps its account active. If the office asks to close it, we delete its data within 30 days, except what the law requires us to keep."
+          ]
+        },
+        {
+          "titulo": "Your rights",
+          "parrafos": [
+            "You can request access to, correction, update or deletion of your personal data. If you are a client of an office that uses JuriData, send your request to that office, which is the controller of your data."
+          ]
+        },
+        {
+          "titulo": "Changes to this policy",
+          "parrafos": [
+            "If we change this policy, we'll publish the new version on this page with its update date."
+          ]
+        }
+      ]
+    },
+    "terminos": {
+      "titulo": "Terms of use",
+      "fecha": "December 30, 2026",
+      "secciones": [
+        {
+          "titulo": "Acceptance",
+          "parrafos": [
+            "By creating an account or using JuriData you accept these terms. If you accept them on behalf of an office, you state that you have the authority to do so."
+          ]
+        },
+        {
+          "titulo": "The service",
+          "parrafos": [
+            "JuriData offers tools to manage clients, case files, deadlines, calendar, billing, support reports and the notarial protocol. Features may change over time."
+          ]
+        },
+        {
+          "titulo": "Professional responsibility",
+          "parrafos": [
+            "JuriData is a support tool. Deadline calculations, reminders, fee and stamp calculators, tax reports and the notarial index don't replace professional judgment or review of current law. Always check deadlines and amounts before acting or filing.",
+            "Tax reports are for support only: returns are filed in the Ministry of Finance's official systems and should be reviewed with an accountant."
+          ]
+        },
+        {
+          "titulo": "Your account and your data",
+          "parrafos": [
+            "You're responsible for what is entered in your office, for having a legal basis to process your clients' data and for giving access only to authorized people.",
+            "Your office's data belongs to you. You can ask for a full copy or its deletion at any time."
+          ]
+        },
+        {
+          "titulo": "Acceptable use",
+          "parrafos": [
+            "Don't use JuriData for unlawful activities, to try to access other offices' data or to interfere with the service."
+          ]
+        },
+        {
+          "titulo": "Availability",
+          "parrafos": [
+            "We do our best to keep the service available and backed up, but it is provided as is, without a guarantee of uninterrupted operation."
+          ]
+        },
+        {
+          "titulo": "Intellectual property",
+          "parrafos": [
+            "JuriData's code and design belong to its author, all rights reserved. Using the app grants no license to the code."
+          ]
+        },
+        {
+          "titulo": "Changes and governing law",
+          "parrafos": [
+            "We may update these terms; the current version is the one published on this page. They are governed by the laws of the Republic of Costa Rica."
+          ]
+        }
+      ]
+    }
+  },
+  "protocolo": {
+    "nuevaEscritura": "Record deed",
+    "enTomo": "Volume {tomo} · {folios} folios",
+    "sinTomoAbierto": "You don't have an open volume. Open one to record deeds.",
+    "recientes": "Recent deeds",
+    "sinEscrituras": "No deeds yet.",
+    "numeroCorto": "No. {numero}",
+    "ubicacion": "{fecha} · volume {tomo}, folios {desde} to {hasta}",
+    "tomoFolio": "Vol. {tomo}, f. {desde}–{hasta}",
+    "noPaso": "Not executed",
+    "marcarNoPaso": "Mark as not executed",
+    "tomos": "Volumes",
+    "tomo": "Volume {numero}",
+    "cerrado": "Closed",
+    "cerrarTomo": "Close volume",
+    "abrirTomo": "Open volume",
+    "numeroTomo": "Volume number",
+    "fechaApertura": "Opening date",
+    "totalFolios": "Folios in the volume",
+    "escritura": {
+      "numero": "Deed number {numero}",
+      "fecha": "Date",
+      "hora": "Time",
+      "folioInicio": "First folio",
+      "folioFin": "Last folio",
+      "acto": "Act or contract",
+      "actoEjemplo": "Real estate sale",
+      "otorgantes": "Grantors",
+      "otorgantesAyuda": "Names and particulars, separated by semicolons.",
+      "cliente": "Client",
+      "sinCliente": "No client",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "cuantia": "Value",
+      "honorarios": "Fees",
+      "timbres": "Stamps",
+      "notas": "Notes",
+      "asentar": "Record deed",
+      "asentada": "Deed recorded.",
+      "reglas": {
+        "consecutivo": "Another deed took that number. Reload the page to see the next one.",
+        "folio": "The first folio can't come before the previous deed's last folio.",
+        "fecha": "The date can't be earlier than the previous deed's.",
+        "cerrado": "The volume is closed. Open a new one.",
+        "excede": "The last folio exceeds the volume's folios."
+      }
+    },
+    "indice": {
+      "titulo": "Notarial index",
+      "ayuda": "Filed on the National Archive's INDEX platform within five business days after the 15th and the last day of each month.",
+      "alDia": "All recent indexes are marked as filed.",
+      "primeraDe": "1st half of {mes}",
+      "segundaDe": "2nd half of {mes}",
+      "venceEl": "Due {fecha}",
+      "vencioEl": "Was due {fecha}",
+      "periodo": "From {desde} to {hasta}",
+      "navegar": "Change period",
+      "volver": "Back to the protocol",
+      "anterior": "Previous period",
+      "siguiente": "Next period",
+      "presentadoEl": "Filed {fecha}",
+      "exportar": "Export to CSV",
+      "comprobante": "Receipt no.",
+      "marcarPresentado": "Mark as filed",
+      "desmarcar": "Unmark",
+      "ayudaPresentacion": "The CSV is a working draft. Check the current format on the INDEX platform before filing. If you executed no deeds in the period, a blank index must still be filed.",
+      "sinEscrituras": "No deeds in this period.",
+      "sinCuantia": "No value",
+      "columnas": {
+        "numero": "Number",
+        "fecha": "Date",
+        "hora": "Time",
+        "tomo": "Volume",
+        "tomoFolio": "Volume and folios",
+        "folioInicio": "First folio",
+        "folioFin": "Last folio",
+        "acto": "Act or contract",
+        "otorgantes": "Grantors",
+        "moneda": "Currency",
+        "cuantia": "Value",
+        "estado": "Status"
+      },
+      "estados": {
+        "autorizada": "Executed",
+        "no_paso": "Not executed"
+      }
+    }
+  },
+  "escritorio": {
+    "saludo": "Good day, {nombre}",
+    "saludoSinNombre": "Good day",
+    "nuevoEvento": "New event",
+    "nuevoExpediente": "New case file",
+    "vencidas": "Overdue stages",
+    "sinVencidas": "No overdue stages.",
+    "vencimientosSemana": "Deadlines in the next 7 days",
+    "sinVencimientos": "No deadlines this week.",
+    "hoy": "Today",
+    "verAgenda": "View calendar",
+    "proximos": "Hearings and appointments",
+    "sinProximos": "No hearings or appointments in the next two weeks.",
+    "verTodo": "View all",
+    "porCobrar": "Receivable",
+    "sinSaldos": "No outstanding balances.",
+    "verCobros": "View billing",
+    "indices": "Pending notarial indexes",
+    "verProtocolo": "View protocol",
+    "porEtapa": "Active case files by stage",
+    "sinExpedientes": "No active case files.",
+    "sinEtapa": "No pending stage",
+    "verExpedientes": "View case files"
   }
 }
