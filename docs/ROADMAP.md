@@ -4,18 +4,20 @@
 
 No se empieza una fase sin cerrar la anterior. Cada fase incluye sus propias pruebas, seguridad, traducciones (español e inglés) y documentación: nada se deja "para el final".
 
-Estado: ⬜ pendiente · 🟨 en curso · ✅ publicada
+Estado: ⬜ pendiente · 🟨 implementada, pendiente de verificar con Supabase y publicar · ✅ publicada
 
 | #   | Fase                                                                    | Tag    | Estado |
 | --- | ----------------------------------------------------------------------- | ------ | ------ |
 | 0   | Cimientos: repo público, diseño e idiomas                               | v0.1.0 | ✅     |
-| 1   | Cuentas con Google, despacho, equipo y configuración                    | v0.2.0 | ⬜     |
-| 2   | Clientes y procesos personalizables                                     | v0.3.0 | ⬜     |
-| 3   | Expedientes, agenda y plazos                                            | v0.4.0 | ⬜     |
-| 4   | Sincronización con Google Calendar                                      | v0.5.0 | ⬜     |
-| 5   | Honorarios, pagos y reportes para Hacienda                              | v0.6.0 | ⬜     |
-| 6   | Protocolo notarial, escritorio y lanzamiento                            | v1.0.0 | ⬜     |
+| 1   | Cuentas con Google, despacho, equipo y configuración                    | v0.2.0 | 🟨     |
+| 2   | Clientes y procesos personalizables                                     | v0.3.0 | 🟨     |
+| 3   | Expedientes, agenda y plazos                                            | v0.4.0 | 🟨     |
+| 4   | Sincronización con Google Calendar                                      | v0.5.0 | 🟨     |
+| 5   | Honorarios, pagos y reportes para Hacienda                              | v0.6.0 | 🟨     |
+| 6   | Protocolo notarial, escritorio y lanzamiento                            | v1.0.0 | 🟨     |
 | —   | Después de 1.0: portal del cliente, documentos, factura electrónica, IA | v1.x   | ⬜     |
+
+> **Estado al 30 de diciembre de 2026:** las fases 1 a 6 están implementadas en `main` (local) y pasan lint, tipos, pruebas unitarias, e2e de páginas públicas y build. Falta verificarlas contra Supabase local (`supabase db reset`, pruebas pgTAP de RLS, flujos con sesión), escribir sus specs retroactivas y publicarlas con su PR y tag. Diferencias con el alcance original: el estado de cuenta se imprime o guarda como PDF desde el navegador (sin librería de PDF), los reportes se exportan a CSV que abre Excel, la sincronización con Calendar usa sondeo cada 15 minutos (las notificaciones push exigen dominio verificado) y el monitoreo de errores y los respaldos periódicos quedan pendientes (ver la fase 6).
 
 ---
 

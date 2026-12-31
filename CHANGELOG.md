@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+Phases 1–6 are implemented on `main` and pass lint, type check, unit tests (85), end-to-end tests for public pages, and the production build. They have **not** yet been verified against a running Supabase database (migrations, row-level security tests, and signed-in flows), so no version tag has been created for them.
+
+### Added
+
+- **Accounts (phase 1):** Google sign-in through Supabase Auth with self-service sign-up, a welcome step that creates the office and seeds example workflows, email invitations for assistants who join automatically on sign-in, per-module permissions, and Settings (preferences with the language switcher, profile, office, team, practice areas, non-working days, rates, integrations). Row-level security on every table, with pgTAP tests.
+- **Clients and workflows (phase 2):** individuals and companies with Costa Rican ID validation, automatic name lookup from the Ministry of Finance public taxpayer registry, accent-insensitive conflict checks, CSV import with preview, province and canton selectors, practice areas, and a versioned workflow template editor with custom fields and five starter templates.
+- **Case files, calendar, and deadlines (phase 3):** case files created from templates with automatic numbering, the "foliated file" view with tasks and an activity log with internal notes, a Costa Rican business-day deadline library (holidays including Holy Week and office closures), automatic due dates when a stage is completed, month/week/list calendar views, a standalone deadline calculator, and daily email reminders (optional, through Resend).
+- **Google Calendar (phase 4):** a separate Calendar consent, a dedicated "JuriData" calendar, AES-256-GCM encrypted tokens readable only by the server, instant push of changes made in JuriData, polling every 15 minutes with sync tokens for changes made in Google, and disconnecting revokes access.
+- **Billing and tax support (phase 5):** charges (fees with configurable VAT and reimbursable expenses) and partial payments in colones or dollars, client statements with running balances and a printable version in the client's language, fee agreements, a tiered fee and stamp calculator with office-defined tables, and monthly VAT, office expense, and annual income support reports exportable to CSV.
+- **Notarial protocol, dashboard, and launch (phase 6):** protocol volumes and deeds with gap-free numbering enforced by the database, the fortnightly notarial index with its five-business-day deadline and CSV export, a dashboard driven by each user's permissions, privacy policy and terms of use in both languages, and a scheduled workflow that keeps the free Supabase project from pausing.
+
+### Changed
+
+- The language switcher moved from the sidebar to Settings → Preferences.
+- End-to-end tests now cover the sign-in redirect, protected API routes, legal pages, and language selection.
+
 ## [0.1.0] - Phase 0: Foundations
 
 ### Added

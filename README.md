@@ -1,6 +1,6 @@
 <!--
   Living document. Update this README at the end of every phase:
-  move items from 🗓️ Planned to ✅ Done, add real screenshots, and remove anything
+  move items from 🗓️ Planned to 🧪 Built and then to ✅ Done, add real screenshots, and remove anything
   that is no longer accurate. Never describe unfinished work as finished.
 -->
 
@@ -22,7 +22,7 @@ Cases, clients, custom legal workflows, court deadlines, Google Calendar, fees, 
 
 ---
 
-> **Project status:** JuriData is being built in public, one phase at a time. Every phase ships as a pull request, a version tag, and a changelog entry, so the commit history documents how the product evolves. The feature list below marks what is ✅ done and what is 🗓️ planned.
+> **Project status:** JuriData is being built in public, one phase at a time. Every phase ships as a pull request, a version tag, and a changelog entry, so the commit history documents how the product evolves. The feature list below marks what is ✅ done (shipped and verified), 🧪 built (code, unit tests, and build are in place, but it has not yet been verified end to end against a real database), and 🗓️ planned.
 
 ## Table of contents
 
@@ -86,77 +86,78 @@ Design goals:
 
 ### Accounts and offices
 
-| Feature                                                               | Status     |
-| --------------------------------------------------------------------- | ---------- |
-| Sign in with Google (self-service sign-up)                            | 🗓️ Planned |
-| Guided onboarding: create an office in one step                       | 🗓️ Planned |
-| Invite assistants by email; they join automatically when they sign in | 🗓️ Planned |
-| Per-module permissions for assistants                                 | 🗓️ Planned |
-| Settings: preferences, profile, office, team, integrations            | 🗓️ Planned |
+| Feature                                                               | Status   |
+| --------------------------------------------------------------------- | -------- |
+| Sign in with Google (self-service sign-up)                            | 🧪 Built |
+| Guided onboarding: create an office in one step                       | 🧪 Built |
+| Invite assistants by email; they join automatically when they sign in | 🧪 Built |
+| Per-module permissions for assistants                                 | 🧪 Built |
+| Settings: preferences, profile, office, team, integrations            | 🧪 Built |
 
 ### Clients
 
-| Feature                                                                                              | Status     |
-| ---------------------------------------------------------------------------------------------------- | ---------- |
-| Individuals and companies, with Costa Rican ID validation (cédula, cédula jurídica, DIMEX, passport) | 🗓️ Planned |
-| Conflict-of-interest check against clients and opposing parties (accent- and case-insensitive)       | 🗓️ Planned |
-| Reusable opposing parties and institutions                                                           | 🗓️ Planned |
-| CSV import with preview                                                                              | 🗓️ Planned |
+| Feature                                                                                              | Status   |
+| ---------------------------------------------------------------------------------------------------- | -------- |
+| Individuals and companies, with Costa Rican ID validation (cédula, cédula jurídica, DIMEX, passport) | 🧪 Built |
+| Type an ID number and the name fills in (Ministry of Finance public taxpayer registry)               | 🧪 Built |
+| Conflict-of-interest check against clients and opposing parties (accent- and case-insensitive)       | 🧪 Built |
+| Reusable opposing parties and institutions                                                           | 🧪 Built |
+| CSV import with preview                                                                              | 🧪 Built |
 
 ### Custom legal workflows
 
-| Feature                                                                                                                         | Status     |
-| ------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Configurable practice areas per office                                                                                          | 🗓️ Planned |
-| Visual template editor: ordered stages, tasks, deadlines in business or calendar days                                           | 🗓️ Planned |
-| Custom fields per template (text, number, date, list)                                                                           | 🗓️ Planned |
-| Template versioning: existing case files keep the version they started with                                                     | 🗓️ Planned |
-| Starter templates (MEP teacher labor claim, amparo appeal, administrative litigation, property sale, special power of attorney) | 🗓️ Planned |
+| Feature                                                                                                                         | Status   |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Configurable practice areas per office                                                                                          | 🧪 Built |
+| Visual template editor: ordered stages, tasks, deadlines in business or calendar days                                           | 🧪 Built |
+| Custom fields per template (text, number, date, list)                                                                           | 🧪 Built |
+| Template versioning: existing case files keep the version they started with                                                     | 🧪 Built |
+| Starter templates (MEP teacher labor claim, amparo appeal, administrative litigation, property sale, special power of attorney) | 🧪 Built |
 
 ### Case files
 
-| Feature                                                                       | Status     |
-| ----------------------------------------------------------------------------- | ---------- |
-| Open a case file from any template, with automatic internal numbering         | 🗓️ Planned |
-| "Foliated file" view: numbered stages with start date, deadline, and due date | 🗓️ Planned |
-| Activity log and internal notes                                               | 🗓️ Planned |
-| Filters by area, status, owner, and client                                    | 🗓️ Planned |
+| Feature                                                                       | Status   |
+| ----------------------------------------------------------------------------- | -------- |
+| Open a case file from any template, with automatic internal numbering         | 🧪 Built |
+| "Foliated file" view: numbered stages with start date, deadline, and due date | 🧪 Built |
+| Activity log and internal notes                                               | 🧪 Built |
+| Search by title or number and filter by status                                | 🧪 Built |
 
 ### Calendar and deadlines
 
-| Feature                                                                                          | Status     |
-| ------------------------------------------------------------------------------------------------ | ---------- |
-| Month, week, and agenda views; hearings, deadlines, meetings, signings                           | 🗓️ Planned |
-| Business-day deadline engine with Costa Rican holidays (including Holy Week) and custom closures | 🗓️ Planned |
-| Standalone deadline calculator                                                                   | 🗓️ Planned |
-| Automatic due dates when a stage is completed; email reminders                                   | 🗓️ Planned |
-| Two-way Google Calendar sync with a dedicated "JuriData" calendar                                | 🗓️ Planned |
+| Feature                                                                                          | Status   |
+| ------------------------------------------------------------------------------------------------ | -------- |
+| Month, week, and agenda views; hearings, deadlines, meetings, signings                           | 🧪 Built |
+| Business-day deadline engine with Costa Rican holidays (including Holy Week) and custom closures | 🧪 Built |
+| Standalone deadline calculator                                                                   | 🧪 Built |
+| Automatic due dates when a stage is completed; email reminders                                   | 🧪 Built |
+| Two-way Google Calendar sync with a dedicated "JuriData" calendar (15-minute polling)            | 🧪 Built |
 
 ### Fees, payments, and tax support
 
-| Feature                                                                                        | Status     |
-| ---------------------------------------------------------------------------------------------- | ---------- |
-| Fees (VAT 13 %, configurable) and reimbursable expenses per client and case                    | 🗓️ Planned |
-| Payments via SINPE Móvil, bank transfer, cash, or card, including partial payments             | 🗓️ Planned |
-| Client statements as PDF, in the client's language                                             | 🗓️ Planned |
-| Fee agreements: flat, per stage, or contingency                                                | 🗓️ Planned |
-| Fee and stamp-duty calculator with configurable tables                                         | 🗓️ Planned |
-| Monthly VAT summary and annual income summary to support filings in TRIBU-CR; CSV/Excel export | 🗓️ Planned |
+| Feature                                                                                  | Status   |
+| ---------------------------------------------------------------------------------------- | -------- |
+| Fees (VAT 13 %, configurable) and reimbursable expenses per client and case              | 🧪 Built |
+| Payments via SINPE Móvil, bank transfer, cash, or card, including partial payments       | 🧪 Built |
+| Printable client statements (save as PDF from the browser), in the client's language     | 🧪 Built |
+| Fee agreements: flat, per stage, or contingency                                          | 🧪 Built |
+| Fee and stamp-duty calculator with configurable tables                                   | 🧪 Built |
+| Monthly VAT summary and annual income summary to support filings in TRIBU-CR; CSV export | 🧪 Built |
 
 ### Notarial protocol
 
-| Feature                                                                          | Status     |
-| -------------------------------------------------------------------------------- | ---------- |
-| Deed registry: number, volume, folio, act, parties, amount, fees, stamps, status | 🗓️ Planned |
-| Gap-free numbering validation                                                    | 🗓️ Planned |
-| Fortnightly notarial index generation and filing reminders                       | 🗓️ Planned |
-| Shown only to users who practice as notaries                                     | 🗓️ Planned |
+| Feature                                                                          | Status   |
+| -------------------------------------------------------------------------------- | -------- |
+| Deed registry: number, volume, folio, act, parties, amount, fees, stamps, status | 🧪 Built |
+| Gap-free numbering validation                                                    | 🧪 Built |
+| Fortnightly notarial index with due dates on the dashboard and CSV export        | 🧪 Built |
+| Shown only to users who practice as notaries                                     | 🧪 Built |
 
 ### Dashboard
 
-| Feature                                                                                           | Status     |
-| ------------------------------------------------------------------------------------------------- | ---------- |
-| Today's and this week's deadlines, upcoming hearings, overdue tasks, balances due, cases by stage | 🗓️ Planned |
+| Feature                                                                                           | Status   |
+| ------------------------------------------------------------------------------------------------- | -------- |
+| Today's and this week's deadlines, upcoming hearings, overdue tasks, balances due, cases by stage | 🧪 Built |
 
 ## Built for Costa Rica
 
@@ -201,11 +202,14 @@ flowchart LR
   GH -->|deploy| S
 ```
 
-Key decisions (recorded as ADRs in [`docs/adr/`](docs/adr/) as they are made; some describe planned phases):
+Key decisions (recorded as ADRs in [`docs/adr/`](docs/adr/)):
 
 - **Server-first.** Data access runs in Server Components and Server Actions. The browser never receives the Supabase service-role key or OAuth tokens.
 - **Multi-tenancy in the database.** Isolation is enforced by RLS policies built on `is_member(office_id)` and `is_admin(office_id)` helpers, not only by application code.
 - **Snapshots for workflows.** A case file copies its template's stages when it is opened, so editing a template never rewrites history.
+- **Money in exact decimals.** Amounts are `numeric(14,2)` in Postgres and are added in integer cents in TypeScript; colones and dollars are never mixed.
+- **Rules enforced by the database.** Gap-free deed numbering, cross-office links, and immutable template versions are checked by triggers, so a bug in the UI cannot break them.
+- **Free-tier friendly background work.** Email reminders, Google Calendar polling, and the Supabase keep-alive run as scheduled GitHub Actions that call protected endpoints.
 - **Migrations as the only path to schema changes.** Local development uses the Supabase CLI; production migrations run from GitHub Actions on merge.
 
 ## Tech stack
@@ -218,7 +222,7 @@ Key decisions (recorded as ADRs in [`docs/adr/`](docs/adr/) as they are made; so
 | Forms and validation | React Hook Form, Zod                                                          |
 | Internationalization | next-intl                                                                     |
 | Dates                | date-fns                                                                      |
-| Testing              | Vitest (unit; RLS from Phase 1), Playwright (end-to-end)                      |
+| Testing              | Vitest (unit), pgTAP (row-level security), Playwright (end-to-end)            |
 | CI/CD                | GitHub Actions, gitleaks, Dependabot                                          |
 | Hosting              | Netlify (free tier)                                                           |
 
@@ -269,12 +273,12 @@ erDiagram
 | Phase | Scope                                                                                | Version | Status |
 | ----- | ------------------------------------------------------------------------------------ | ------- | ------ |
 | 0     | Foundations: public repo, CI, secret scanning, design system, Spanish/English switch | v0.1.0  | ✅     |
-| 1     | Google sign-in, self-service office setup, team and permissions, Settings            | v0.2.0  | 🗓️     |
-| 2     | Clients, conflict checks, and custom workflow templates                              | v0.3.0  | 🗓️     |
-| 3     | Case files, calendar, and business-day deadlines                                     | v0.4.0  | 🗓️     |
-| 4     | Two-way Google Calendar sync                                                         | v0.5.0  | 🗓️     |
-| 5     | Fees, payments, and tax-support reports                                              | v0.6.0  | 🗓️     |
-| 6     | Notarial protocol, dashboard, and 1.0 launch                                         | v1.0.0  | 🗓️     |
+| 1     | Google sign-in, self-service office setup, team and permissions, Settings            | v0.2.0  | 🧪     |
+| 2     | Clients, conflict checks, and custom workflow templates                              | v0.3.0  | 🧪     |
+| 3     | Case files, calendar, and business-day deadlines                                     | v0.4.0  | 🧪     |
+| 4     | Two-way Google Calendar sync                                                         | v0.5.0  | 🧪     |
+| 5     | Fees, payments, and tax-support reports                                              | v0.6.0  | 🧪     |
+| 6     | Notarial protocol, dashboard, and 1.0 launch                                         | v1.0.0  | 🧪     |
 
 After 1.0: client portal, document generation from templates, electronic invoicing (v4.4), and an AI assistant for case summaries and drafts.
 
@@ -291,7 +295,7 @@ npm install                     # also installs the Git hooks (Husky)
 npm run dev                     # http://localhost:3000
 ```
 
-Phase 0 needs no environment variables. From Phase 1 on, the app also needs Docker and the Supabase CLI for a local database, plus a one-time Google OAuth setup; `docs/configuracion-inicial.md` covers every manual step.
+The app needs a Supabase database. Locally that means Docker and the Supabase CLI (`npx supabase start`, then copy the printed URL and publishable key into `.env.local`); Google sign-in, Google Calendar, and email reminders each need a one-time setup. [`docs/configuracion-inicial.md`](docs/configuracion-inicial.md) covers every step, and `.env.example` lists every variable.
 
 ### Scripts
 
@@ -309,7 +313,8 @@ Phase 0 needs no environment variables. From Phase 1 on, the app also needs Dock
 
 ```
 src/
-  app/(app)/           office routes (protected from Phase 1)
+  app/(app)/           office routes (require sign-in)
+  app/api/             route handlers: ID lookup, reminders, Calendar sync, CSV exports
   features/<module>/   components, server actions, Zod schemas, queries
   lib/                 shared utilities (deadlines, formatting, Supabase clients)
   i18n/                next-intl configuration

@@ -19,7 +19,12 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:tipos": "supabase gen types typescript --local > src/lib/supabase/database.types.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
