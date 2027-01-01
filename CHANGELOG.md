@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Phases 1–6 are implemented on `main` and pass lint, type check, unit tests (85), end-to-end tests for public pages, and the production build. They have **not** yet been verified against a running Supabase database (migrations, row-level security tests, and signed-in flows), so no version tag has been created for them.
+Phases 1–6 are implemented on `main` and pass lint, type check, unit tests (119), end-to-end tests for public pages, and the production build. The migrations run on a hosted Supabase development project, where sign-up, office creation, and the first client and case file have been tried. The pgTAP row-level security tests, Google sign-in, Google Calendar, and email reminders have **not** been verified yet, so no version tag has been created.
 
 ### Added
 
