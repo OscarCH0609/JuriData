@@ -9,6 +9,7 @@ import {
 } from "@/features/configuracion/acciones";
 import { FormularioAccion } from "@/features/configuracion/FormularioAccion";
 import { requerirAdmin } from "@/features/cuentas/contexto";
+import { googleDisponible } from "@/features/cuentas/proveedores";
 import { MODULOS } from "@/features/modulos/modulos";
 import type { Invitacion, Membresia, Perfil } from "@/lib/tipos";
 
@@ -54,6 +55,7 @@ export default async function PaginaEquipo() {
   const t = await getTranslations("configuracion.equipo");
   const formato = await getFormatter();
   const { supabase, despachoId, usuario } = await requerirAdmin();
+  const conGoogle = await googleDisponible();
 
   const [{ data: miembros }, { data: invitaciones }] = await Promise.all([
     supabase
@@ -126,7 +128,7 @@ export default async function PaginaEquipo() {
         <h2 id="invitar" className="text-lg font-semibold">
           {t("invitar")}
         </h2>
-        <p className="text-tenue mt-1">{t("invitarAyuda")}</p>
+        <p className="text-tenue mt-1">{t(conGoogle ? "invitarAyuda" : "invitarSinGoogle")}</p>
         <FormularioAccion
           accion={invitarAsistente}
           textoBoton={t("enviarInvitacion")}

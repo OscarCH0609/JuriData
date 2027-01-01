@@ -140,30 +140,7 @@
       "aviso": "Solo pedimos tu nombre, correo y foto de perfil. Nunca publicamos nada en tu nombre.",
       "error": "No pudimos iniciar sesión. Intentá de nuevo.",
       "queEs": "Expedientes, plazos en días hábiles, agenda, cobros y protocolo notarial para despachos de Costa Rica.",
-      "muestra": {
-        "etiqueta": "Ejemplo de un expediente en JuriData",
-        "rotulo": "Ejemplo con datos ficticios. Cada etapa es un folio con su fecha y su plazo, calculado con los feriados de Costa Rica.",
-        "numero": "EXP-2026-014",
-        "titulo": "Diferencias salariales por carrera profesional",
-        "partes": "Docente de primaria contra el Ministerio de Educación Pública",
-        "folio": "F. {numero}",
-        "e1": {
-          "nombre": "Reclamo administrativo",
-          "estado": "Completada el 12 de octubre"
-        },
-        "e2": {
-          "nombre": "Agotamiento de la vía administrativa",
-          "estado": "Completada el 3 de diciembre"
-        },
-        "e3": {
-          "nombre": "Presentación de la demanda",
-          "estado": "Vence el 22 de enero, en 3 días hábiles"
-        },
-        "e4": {
-          "nombre": "Audiencia preliminar",
-          "estado": "Se programa al completar la etapa anterior"
-        }
-      }
+      "descripcionSinGoogle": "Con tu correo y contraseña."
     },
     "bienvenida": {
       "titulo": "Bienvenida",
@@ -216,7 +193,8 @@
       },
       "sinContrasenaAun": "Si antes entraste con Google o con un enlace por correo, tu cuenta todavía no tiene contraseña. Usá «¿Olvidaste tu contraseña?» para crear una.",
       "yaExiste": "Ese correo ya tiene una cuenta. Si nunca le pusiste contraseña (entraste con Google o con un enlace), creá una con el enlace de recuperación.",
-      "crearContrasena": "Crear o recuperar la contraseña"
+      "crearContrasena": "Crear o recuperar la contraseña",
+      "descripcionRegistroSinGoogle": "Al crearla, configurás tu despacho."
     }
   },
   "configuracion": {
@@ -285,7 +263,8 @@
       "enviarInvitacion": "Guardar invitación",
       "pendientes": "Invitaciones pendientes",
       "expira": "Vence el {fecha}",
-      "anular": "Anular invitación"
+      "anular": "Anular invitación",
+      "invitarSinGoogle": "Podés preparar la invitación desde ya, pero esa persona solo puede aceptarla ingresando con Google, y ese ingreso todavía no está activo en este proyecto de Supabase."
     },
     "integraciones": {
       "calendar": "Google Calendar",

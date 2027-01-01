@@ -140,30 +140,7 @@
       "aviso": "We only ask for your name, email and profile picture. We never post anything on your behalf.",
       "error": "We couldn't sign you in. Try again.",
       "queEs": "Case files, business-day deadlines, calendar, billing and notarial protocol for law offices in Costa Rica.",
-      "muestra": {
-        "etiqueta": "Example of a case file in JuriData",
-        "rotulo": "Example with fictional data. Each stage is a folio with its date and deadline, calculated with Costa Rica's holidays.",
-        "numero": "EXP-2026-014",
-        "titulo": "Professional career salary differences",
-        "partes": "Primary school teacher v. the Ministry of Public Education",
-        "folio": "F. {numero}",
-        "e1": {
-          "nombre": "Administrative claim",
-          "estado": "Completed October 12"
-        },
-        "e2": {
-          "nombre": "Exhaustion of administrative remedies",
-          "estado": "Completed December 3"
-        },
-        "e3": {
-          "nombre": "Filing the complaint",
-          "estado": "Due January 22, in 3 business days"
-        },
-        "e4": {
-          "nombre": "Preliminary hearing",
-          "estado": "Scheduled when the previous stage is completed"
-        }
-      }
+      "descripcionSinGoogle": "With your email and password."
     },
     "bienvenida": {
       "titulo": "Welcome",
@@ -216,7 +193,8 @@
       },
       "sinContrasenaAun": "If you signed in before with Google or an email link, your account has no password yet. Use “Forgot your password?” to create one.",
       "yaExiste": "That email already has an account. If you never set a password (you signed in with Google or a link), create one with the recovery link.",
-      "crearContrasena": "Create or recover the password"
+      "crearContrasena": "Create or recover the password",
+      "descripcionRegistroSinGoogle": "Once it is created, you set up your law office."
     }
   },
   "configuracion": {
@@ -285,7 +263,8 @@
       "enviarInvitacion": "Save invitation",
       "pendientes": "Pending invitations",
       "expira": "Expires {fecha}",
-      "anular": "Cancel invitation"
+      "anular": "Cancel invitation",
+      "invitarSinGoogle": "You can prepare the invitation now, but that person can only accept it by signing in with Google, and that sign-in isn't active in this Supabase project yet."
     },
     "integraciones": {
       "calendar": "Google Calendar",
