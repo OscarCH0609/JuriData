@@ -39,6 +39,11 @@ jobs:
     name: Pruebas end-to-end (Playwright)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Valores de relleno (no son secretos): las pruebas e2e cubren las pantallas
+    # públicas y la redirección al login, que no necesitan un Supabase real.
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_relleno
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

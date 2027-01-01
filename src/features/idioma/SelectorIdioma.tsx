@@ -5,17 +5,14 @@ import { useTransition } from "react";
 import { IDIOMAS, type Idioma } from "@/i18n/config";
 import { cambiarIdioma } from "./acciones";
 
-/**
- * Selector temporal de idioma. En la fase 1 se muda a
- * Configuración → Preferencias y también guarda la preferencia en el perfil.
- */
+/** Selector de idioma de Configuración → Preferencias. */
 export function SelectorIdioma() {
   const t = useTranslations("idioma");
   const idiomaActual = useLocale() as Idioma;
   const [pendiente, iniciarTransicion] = useTransition();
 
   return (
-    <div role="group" aria-label={t("etiqueta")} className="flex items-center justify-between">
+    <div role="group" aria-label={t("etiqueta")} className="flex items-center gap-4">
       <span className="text-tenue text-sm">{t("etiqueta")}</span>
       <div className="bg-tinta/6 rounded-control flex p-0.5">
         {IDIOMAS.map((idioma) => {

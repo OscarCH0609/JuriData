@@ -14,35 +14,60 @@ const TOKENS = [
   "alerta",
   "peligro",
   "regla",
-  "laboral",
-  "contencioso",
-  "amparo",
-  "notarial",
+  "azul",
+  "turquesa",
+  "rosa",
+  "ocre",
+  "oliva",
+  "pizarra",
 ] as const;
 
 // Días hábiles de marzo de 2027 y plazos ficticios para mostrar la línea.
 const DIAS_EJEMPLO = [10, 11, 12, 15, 16, 17, 18, 19, 22];
 const EJEMPLOS = [
-  { clave: "prueba", titular: "Quesada Mora", area: "amparo", inicio: 0, fin: 2 },
-  { clave: "prevencion", titular: "Rojas Méndez", area: "laboral", inicio: 2, fin: 4 },
+  { clave: "prueba", titular: "Quesada Mora", color: "rosa", inicio: 0, fin: 2, estado: "vencido" },
+  {
+    clave: "prevencion",
+    titular: "Rojas Méndez",
+    color: "azul",
+    inicio: 2,
+    fin: 4,
+    estado: "hoy",
+  },
   {
     clave: "audiencia",
     titular: "Vargas Solís",
-    area: "contencioso",
+    color: "turquesa",
     inicio: 5,
     fin: 5,
-    hora: "9:00",
+    estado: "pendiente",
+    cita: { momento: "09:00", tipo: "audiencia" },
   },
-  { clave: "apelacion", titular: "Chaves Urbina", area: "laboral", inicio: 2, fin: 6 },
+  {
+    clave: "apelacion",
+    titular: "Chaves Urbina",
+    color: "azul",
+    inicio: 2,
+    fin: 6,
+    estado: "pendiente",
+  },
   {
     clave: "firma",
     titular: "Inversiones Tres Ríos",
-    area: "notarial",
+    color: "ocre",
     inicio: 7,
     fin: 7,
-    hora: "14:00",
+    estado: "pendiente",
+    cita: { momento: "14:00", tipo: "firma" },
   },
-  { clave: "indice", titular: "Archivo Notarial", area: "notarial", inicio: 4, fin: 8 },
+  {
+    clave: "indice",
+    titular: "Archivo Notarial",
+    color: "ocre",
+    inicio: 4,
+    fin: 8,
+    estado: "pendiente",
+  },
 ] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -77,10 +102,14 @@ export default async function PaginaDiseno() {
         <LineaDePlazos
           dias={dias}
           hoy={4}
-          plazos={EJEMPLOS.map(({ clave, ...plazo }) => ({
-            ...plazo,
+          filas={EJEMPLOS.map(({ clave, ...fila }) => ({
+            ...fila,
             id: clave,
             actuacion: t(`ejemplos.${clave}`),
+            fecha:
+              fila.inicio === fila.fin
+                ? dias[fila.fin]!
+                : `${dias[fila.inicio]} – ${dias[fila.fin]}`,
           }))}
         />
       </section>

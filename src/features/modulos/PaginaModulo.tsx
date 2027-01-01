@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { requerirModulo } from "@/features/cuentas/contexto";
 import { ICONOS_MODULO } from "./iconos";
 import { buscarModulo, type IdModulo } from "./modulos";
 
@@ -13,12 +14,13 @@ export function metadatosDeModulo(id: IdModulo) {
 
 /** Página vacía de un módulo que todavía no está implementado. */
 export async function PaginaModulo({ id }: { id: IdModulo }) {
+  await requerirModulo(id);
   const t = await getTranslations();
   const { fase } = buscarModulo(id);
   const Icono = ICONOS_MODULO[id];
 
   return (
-    <article className="px-4 py-6 md:px-8 md:py-7">
+    <article>
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">{t(`modulos.${id}.titulo`)}</h1>
         <p className="text-tenue mt-1.5 max-w-prose">{t(`modulos.${id}.descripcion`)}</p>

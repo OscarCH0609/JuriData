@@ -1,0 +1,30 @@
+# Trae los cambios de Google Calendar de las cuentas conectadas cada 15 minutos.
+# Las notificaciones push de Google requieren un dominio verificado; con el
+# subdominio gratuito de Netlify se usa este sondeo periódico.
+# Requiere los secretos APP_URL y CRON_SECRET; sin ellos el job no hace nada.
+name: Sincronizar Google Calendar
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sincronizar calendarios
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Faltan APP_URL o CRON_SECRET; no se sincroniza."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 120 \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/google/sincronizar"

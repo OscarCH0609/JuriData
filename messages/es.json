@@ -68,12 +68,9 @@
     "descripcion": "Puede que la dirección esté mal escrita o que la página ya no exista.",
     "volver": "Ir al escritorio"
   },
-  "plazos": {
+  "lineaPlazos": {
     "encabezado": "Plazos en días hábiles",
-    "hoy": "Hoy",
-    "vencido": "Vencido",
-    "rango": "del {inicio} al {fin}",
-    "cita": "{dia}, {hora}"
+    "vencido": "Vencido"
   },
   "diseno": {
     "titulo": "Sistema de diseño",
@@ -101,13 +98,15 @@
       "alerta": "Alerta",
       "peligro": "Peligro",
       "regla": "Borde",
-      "laboral": "Laboral",
-      "contencioso": "Contencioso",
-      "amparo": "Amparo",
-      "notarial": "Notarial"
+      "azul": "Azul",
+      "turquesa": "Turquesa",
+      "rosa": "Rosa",
+      "ocre": "Ocre",
+      "oliva": "Oliva",
+      "pizarra": "Pizarra"
     },
     "lineaPlazos": "Línea de plazos",
-    "lineaPlazosNota": "Datos ficticios. Se conectará a los expedientes cuando exista la agenda.",
+    "lineaPlazosNota": "Datos ficticios. El escritorio usa el mismo componente con los plazos reales.",
     "ejemplos": {
       "prueba": "Aportar prueba documental",
       "prevencion": "Responder prevención",
@@ -116,5 +115,1047 @@
       "firma": "Firma de compraventa",
       "indice": "Enviar índice notarial"
     }
+  },
+  "comun": {
+    "guardando": "Guardando…",
+    "guardado": "Cambios guardados.",
+    "cancelar": "Cancelar",
+    "eliminar": "Eliminar",
+    "editar": "Editar",
+    "buscar": "Buscar",
+    "volver": "Volver",
+    "sinDatos": "—",
+    "errores": {
+      "validacion": "Revisá los datos marcados e intentá de nuevo.",
+      "servidor": "No pudimos guardar los cambios. Intentá de nuevo en un momento.",
+      "permiso": "No tenés permiso para hacer este cambio."
+    }
+  },
+  "cuentas": {
+    "salir": "Cerrar sesión",
+    "ingresar": {
+      "titulo": "Ingresá a tu despacho",
+      "descripcion": "Con tu correo y contraseña, o con tu cuenta de Google.",
+      "continuarConGoogle": "Continuar con Google",
+      "aviso": "Solo pedimos tu nombre, correo y foto de perfil. Nunca publicamos nada en tu nombre.",
+      "error": "No pudimos iniciar sesión. Intentá de nuevo.",
+      "queEs": "Expedientes, plazos en días hábiles, agenda, cobros y protocolo notarial para despachos de Costa Rica.",
+      "muestra": {
+        "etiqueta": "Ejemplo de un expediente en JuriData",
+        "rotulo": "Ejemplo con datos ficticios. Cada etapa es un folio con su fecha y su plazo, calculado con los feriados de Costa Rica.",
+        "numero": "EXP-2026-014",
+        "titulo": "Diferencias salariales por carrera profesional",
+        "partes": "Docente de primaria contra el Ministerio de Educación Pública",
+        "folio": "F. {numero}",
+        "e1": {
+          "nombre": "Reclamo administrativo",
+          "estado": "Completada el 12 de octubre"
+        },
+        "e2": {
+          "nombre": "Agotamiento de la vía administrativa",
+          "estado": "Completada el 3 de diciembre"
+        },
+        "e3": {
+          "nombre": "Presentación de la demanda",
+          "estado": "Vence el 22 de enero, en 3 días hábiles"
+        },
+        "e4": {
+          "nombre": "Audiencia preliminar",
+          "estado": "Se programa al completar la etapa anterior"
+        }
+      }
+    },
+    "bienvenida": {
+      "titulo": "Bienvenida",
+      "saludo": "Bienvenido a JuriData",
+      "saludoNombre": "Hola, {nombre}",
+      "descripcion": "Para empezar, contanos cómo se llama tu despacho. Vas a quedar como abogado administrador y te dejamos plantillas de proceso de ejemplo para que no empecés de cero.",
+      "nombreDespacho": "Nombre del despacho",
+      "nombreAyuda": "Por ejemplo, el nombre con que firmás tus escritos. Lo podés cambiar después.",
+      "idiomaPlantillas": "Idioma de las plantillas de ejemplo",
+      "idiomaAyuda": "Las plantillas son tuyas: después las editás como querás.",
+      "crear": "Crear mi despacho",
+      "errorNombre": "Escribí un nombre de al menos 2 caracteres.",
+      "errorServidor": "No pudimos crear el despacho. Intentá de nuevo."
+    },
+    "acceso": {
+      "correo": "Correo",
+      "contrasena": "Contraseña",
+      "nombre": "Nombre completo",
+      "ingresar": "Ingresar",
+      "ingresando": "Ingresando…",
+      "olvide": "¿Olvidaste tu contraseña?",
+      "o": "o",
+      "sinCuenta": "¿Todavía no tenés cuenta?",
+      "conCuenta": "¿Ya tenés cuenta?",
+      "crearCuenta": "Crear una cuenta",
+      "creando": "Creando la cuenta…",
+      "tituloRegistro": "Creá tu cuenta",
+      "descripcionRegistro": "Al crearla, configurás tu despacho. Si te invitaron a un despacho, ingresá con Google usando el correo de la invitación.",
+      "reglaContrasena": "Al menos 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.",
+      "confirmaCorreo": "Te enviamos un correo para confirmar la cuenta. Abrí el enlace y después ingresá con tu correo y contraseña.",
+      "tituloRecuperar": "Recuperá tu contraseña",
+      "descripcionRecuperar": "Te enviamos un enlace para elegir una contraseña nueva.",
+      "enviarRecuperacion": "Enviar enlace",
+      "recuperacionEnviada": "Si hay una cuenta con ese correo, te llegará un enlace en unos minutos. Al abrirlo, elegí la contraseña nueva en tu perfil.",
+      "volverIngresar": "Volver a ingresar",
+      "tituloContrasena": "Contraseña",
+      "descripcionContrasena": "Elegí una contraseña para ingresar con tu correo, aunque hayas entrado con Google o con un enlace.",
+      "contrasenaNueva": "Contraseña nueva",
+      "confirmarContrasena": "Repetí la contraseña",
+      "guardarContrasena": "Guardar contraseña",
+      "contrasenaGuardada": "Listo. Ya podés ingresar con tu correo y esta contraseña.",
+      "errores": {
+        "datos": "Revisá el correo y la contraseña.",
+        "credenciales": "El correo o la contraseña no coinciden.",
+        "sinConfirmar": "Todavía no confirmaste tu correo. Buscá el mensaje de confirmación en tu bandeja.",
+        "contrasena": "La contraseña necesita al menos 10 caracteres.",
+        "distintas": "Las contraseñas no coinciden.",
+        "servidor": "No pudimos completar la operación. Intentá de nuevo en unos minutos.",
+        "limite": "Se enviaron demasiados correos en poco tiempo. Esperá unos minutos e intentá de nuevo."
+      },
+      "sinContrasenaAun": "Si antes entraste con Google o con un enlace por correo, tu cuenta todavía no tiene contraseña. Usá «¿Olvidaste tu contraseña?» para crear una.",
+      "yaExiste": "Ese correo ya tiene una cuenta. Si nunca le pusiste contraseña (entraste con Google o con un enlace), creá una con el enlace de recuperación.",
+      "crearContrasena": "Crear o recuperar la contraseña"
+    }
+  },
+  "configuracion": {
+    "secciones": {
+      "etiqueta": "Secciones de configuración",
+      "preferencias": "Preferencias",
+      "perfil": "Perfil",
+      "despacho": "Despacho",
+      "equipo": "Equipo",
+      "areas": "Áreas de práctica",
+      "diasInhabiles": "Días inhábiles",
+      "integraciones": "Integraciones",
+      "tarifas": "Tarifas"
+    },
+    "preferencias": {
+      "idioma": "Idioma",
+      "idiomaAyuda": "Cambia toda la interfaz al instante y se guarda en tu perfil.",
+      "formatoHora": "Formato de hora",
+      "hora12": "12 horas (2:30 p. m.)",
+      "hora24": "24 horas (14:30)",
+      "tema": "Por ahora la app usa el tema claro. El tema oscuro llega más adelante.",
+      "guardar": "Guardar preferencias"
+    },
+    "perfil": {
+      "correo": "Correo",
+      "correoAyuda": "Es el correo con el que ingresás. No se puede cambiar aquí.",
+      "nombre": "Nombre completo",
+      "carne": "Carné del Colegio de Abogados",
+      "carneAyuda": "Aparece en los estados de cuenta y en el protocolo.",
+      "notario": "También ejerzo como notario",
+      "notarioAyuda": "Activa el módulo de protocolo notarial.",
+      "guardar": "Guardar perfil"
+    },
+    "despacho": {
+      "nombre": "Nombre del despacho",
+      "cedulaJuridica": "Cédula jurídica o física",
+      "cedulaJuridicaAyuda": "La que usás para facturar.",
+      "direccion": "Dirección",
+      "telefono": "Teléfono",
+      "correo": "Correo del despacho",
+      "guardar": "Guardar datos del despacho",
+      "prefijo": "Prefijo de expedientes",
+      "prefijoAyuda": "Los números quedan así: EXP-2026-001.",
+      "diasRecordatorio": "Días de aviso",
+      "diasRecordatorioAyuda": "Cuántos días antes llega el recordatorio por correo.",
+      "tasaIva": "IVA de honorarios (%)",
+      "tasaIvaAyuda": "Se aplica a los cargos nuevos. Los anteriores conservan su tasa."
+    },
+    "equipo": {
+      "miembros": "Miembros",
+      "tu": "(vos)",
+      "administrador": "Abogado administrador",
+      "rol": {
+        "abogado": "Abogado",
+        "asistente": "Asistente",
+        "cliente": "Cliente"
+      },
+      "inactivo": "sin acceso",
+      "editarAcceso": "Editar acceso",
+      "permisos": "Módulos a los que tiene acceso",
+      "accesoActivo": "Puede entrar al despacho",
+      "guardarAcceso": "Guardar acceso",
+      "invitar": "Invitar a un asistente",
+      "invitarAyuda": "Cuando esa persona entre con Google usando este correo, queda unida a tu despacho automáticamente. Avisale vos: por ahora la app no envía el correo.",
+      "correo": "Correo de Google del asistente",
+      "enviarInvitacion": "Guardar invitación",
+      "pendientes": "Invitaciones pendientes",
+      "expira": "Vence el {fecha}",
+      "anular": "Anular invitación"
+    },
+    "integraciones": {
+      "calendar": "Google Calendar",
+      "calendarDescripcion": "Tus audiencias, citas y vencimientos aparecen en tu Google Calendar, y lo que cambiés allá vuelve a la agenda de JuriData.",
+      "conectar": "Conectar Google Calendar",
+      "permisos": "Google te va a pedir permiso para crear un calendario llamado JuriData y administrar sus eventos. No leemos tus otros calendarios.",
+      "noConfigurado": "La integración todavía no está configurada en este servidor. Seguí los pasos de la guía de configuración inicial.",
+      "conectadoOk": "Google Calendar quedó conectado.",
+      "cuenta": "Cuenta de Google",
+      "cuentaDesconocida": "Cuenta conectada",
+      "calendario": "Calendario",
+      "calendarioDedicado": "JuriData (calendario propio)",
+      "calendarioPrincipal": "Calendario principal",
+      "ultimaSincronizacion": "Última sincronización",
+      "nunca": "Todavía no",
+      "sincronizar": "Sincronizar ahora",
+      "desconectar": "Desconectar",
+      "comoFunciona": "Los cambios de JuriData se envían al instante. Los cambios hechos en Google llegan cada 15 minutos o cuando tocás Sincronizar ahora. Al desconectar, revocamos el permiso y borramos las credenciales; los eventos ya copiados se quedan en ambos lados.",
+      "errorSincronizacion": "La última sincronización falló. Probá de nuevo; si sigue fallando, desconectá y volvé a conectar.",
+      "errores": {
+        "estado": "La solicitud expiró o no es válida. Intentá conectar de nuevo.",
+        "cancelado": "Cancelaste el permiso en Google. No se conectó nada.",
+        "sinRefresh": "Google no entregó un permiso permanente. Quitá JuriData de los permisos de tu cuenta de Google e intentá de nuevo.",
+        "alcance": "No se concedió el permiso de calendario. Marcá la casilla de Google Calendar al conectar.",
+        "servidor": "No pudimos guardar la conexión. Intentá de nuevo.",
+        "google": "Google no respondió como esperábamos. Intentá de nuevo en unos minutos.",
+        "configuracion": "La integración todavía no está configurada en este servidor."
+      }
+    },
+    "areas": {
+      "ayuda": "Las áreas agrupan tus plantillas de proceso. Ocultar un área no borra sus plantillas.",
+      "ocultar": "Ocultar",
+      "mostrar": "Mostrar",
+      "nueva": "Nueva área de práctica",
+      "agregar": "Agregar área"
+    },
+    "diasInhabiles": {
+      "ayuda": "Los plazos en días hábiles se saltan fines de semana, feriados de ley y los días que agregués aquí: vacaciones colectivas del Poder Judicial, cierres del despacho o feriados trasladados por ley.",
+      "desde": "Desde",
+      "hasta": "Hasta",
+      "hastaAyuda": "Dejalo vacío si es un solo día.",
+      "descripcion": "Motivo",
+      "descripcionEjemplo": "Vacaciones colectivas del Poder Judicial",
+      "agregar": "Agregar días inhábiles",
+      "delDespacho": "Días inhábiles del despacho",
+      "ninguno": "Todavía no agregaste días inhábiles.",
+      "quitar": "Quitar",
+      "feriados": "Feriados de ley {anio}",
+      "feriadosAyuda": "Se calculan solos cada año, incluida Semana Santa. Si una ley traslada un feriado, agregá el día trasladado arriba."
+    },
+    "tarifas": {
+      "ayuda": "Cargá las tablas de honorarios y timbres vigentes para usarlas en la calculadora. JuriData no trae aranceles fijos: revisá la fuente oficial y actualizalas cuando cambien.",
+      "nombre": "Nombre",
+      "tipo": "Tipo",
+      "tipos": {
+        "honorarios": "Honorarios",
+        "timbres": "Timbres"
+      },
+      "minimo": "Monto mínimo (₡)",
+      "tramos": "Tramos",
+      "tramosAyuda": "Un tramo por línea: desde; hasta; porcentaje; monto fijo. Usá * en hasta para el último tramo sin tope.",
+      "tramosEjemplo": "0; 1000000; 10; 0\n1000000; *; 5; 0",
+      "fuente": "Fuente y vigencia",
+      "fuenteAyuda": "Por ejemplo: decreto, fecha de publicación en La Gaceta.",
+      "guardar": "Guardar tabla",
+      "eliminar": "Eliminar tabla",
+      "nueva": "Nueva tabla",
+      "crear": "Crear tabla"
+    }
+  },
+  "clientes": {
+    "importar": "Importar desde CSV",
+    "nuevoCliente": "Nuevo cliente",
+    "nuevaContraparte": "Nueva contraparte",
+    "vistas": "Clientes o contrapartes",
+    "pestanas": {
+      "cliente": "Clientes",
+      "contraparte": "Contrapartes"
+    },
+    "buscar": "Buscar",
+    "buscarPlaceholder": "Nombre o número de identificación",
+    "filtroTipo": "Tipo de persona",
+    "todos": "Todas",
+    "fisicas": "Personas físicas",
+    "juridicas": "Personas jurídicas",
+    "sinResultados": "No hay resultados para esa búsqueda.",
+    "vacio": {
+      "cliente": "Todavía no hay clientes. Agregá el primero o importalos desde un CSV.",
+      "contraparte": "Todavía no hay contrapartes. Por ejemplo: el MEP, una municipalidad o la parte contraria de un juicio."
+    },
+    "columnas": {
+      "nombre": "Nombre",
+      "identificacion": "Identificación",
+      "telefono": "Teléfono",
+      "canton": "Cantón"
+    },
+    "tipoCorto": {
+      "fisica": "Persona física",
+      "juridica": "Persona jurídica"
+    },
+    "editar": "Editar datos",
+    "editarNombre": "Editar a {nombre}",
+    "sinDato": "—",
+    "registrado": "Registrado",
+    "eliminar": "Eliminar persona",
+    "eliminarAyuda": "Solo el administrador puede eliminar. No se puede deshacer.",
+    "formulario": {
+      "identificacion": "Identificación",
+      "relacion": "Es",
+      "relaciones": {
+        "cliente": "Cliente",
+        "contraparte": "Contraparte"
+      },
+      "tipo": "Tipo de persona",
+      "tipos": {
+        "fisica": "Persona física",
+        "juridica": "Persona jurídica"
+      },
+      "tipoIdentificacion": "Tipo de identificación",
+      "sinIdentificacion": "Sin identificación",
+      "tiposIdentificacion": {
+        "cedula_fisica": "Cédula física",
+        "cedula_juridica": "Cédula jurídica",
+        "dimex": "DIMEX",
+        "nite": "NITE",
+        "pasaporte": "Pasaporte",
+        "institucion": "Institución pública"
+      },
+      "numero": "Número",
+      "consulta": {
+        "inactiva": "Al escribir la cédula completa, buscamos el nombre en Hacienda.",
+        "buscando": "Buscando el nombre…",
+        "encontrada": "Nombre según el registro de contribuyentes de Hacienda. Revisalo.",
+        "sin-resultado": "Hacienda no tiene ese número. Escribí el nombre a mano."
+      },
+      "nombre": "Nombre completo o razón social",
+      "conflictos": {
+        "titulo": "Posible conflicto de interés: ya existe alguien con ese nombre o identificación.",
+        "detalle": " · {relacion} · {identificacion}"
+      },
+      "contacto": "Contacto y dirección",
+      "telefono": "Teléfono",
+      "correo": "Correo",
+      "provincia": "Provincia",
+      "canton": "Cantón",
+      "distrito": "Distrito",
+      "ubicacion": "Ubicación",
+      "direccion": "Otras señas",
+      "ocupacion": "Ocupación",
+      "notas": "Notas internas",
+      "notasAyuda": "Solo las ve el equipo del despacho.",
+      "guardar": "Guardar",
+      "guardarDeTodasFormas": "Guardar de todas formas",
+      "errores": {
+        "nombre": "Escribí el nombre.",
+        "identificacion": "El número no tiene el formato de ese tipo de identificación.",
+        "correo": "Revisá el correo.",
+        "relacion": "Elegí una opción.",
+        "tipo": "Elegí una opción.",
+        "tipo_identificacion": "Elegí una opción.",
+        "telefono": "Revisá el teléfono.",
+        "provincia": "Revisá la provincia.",
+        "canton": "Revisá el cantón.",
+        "distrito": "Revisá el distrito.",
+        "direccion": "Es demasiado largo.",
+        "ocupacion": "Es demasiado largo.",
+        "notas": "Es demasiado largo."
+      },
+      "idioma": "Idioma de los documentos",
+      "idiomaAyuda": "Estados de cuenta y correos salen en este idioma.",
+      "idiomas": {
+        "es": "Español",
+        "en": "Inglés"
+      }
+    },
+    "importacion": {
+      "instrucciones": "Subí un archivo CSV (separado por comas o punto y coma) con una fila de encabezados. Antes de importar vas a ver una vista previa.",
+      "columnas": "nombre, identificacion, relacion (cliente o contraparte), tipo (fisica o juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "archivo": "Archivo CSV",
+      "resumen": "{total} filas leídas, {validas} listas para importar.",
+      "vistaPrevia": "Vista previa de la importación",
+      "estado": "Estado",
+      "nombre": "Nombre",
+      "identificacion": "Identificación",
+      "relacion": "Relación",
+      "valida": "Lista",
+      "invalida": "Con errores",
+      "importar": "Importar {total} filas",
+      "volver": "Volver a clientes",
+      "resultado": "Se importaron {importadas} filas. {rechazadas} se descartaron por errores."
+    },
+    "expedientes": "Expedientes",
+    "nuevoExpediente": "Abrir expediente",
+    "sinExpedientes": "Todavía no tiene expedientes.",
+    "idioma": "Idioma de los documentos",
+    "idiomaAyuda": "El estado de cuenta sale en este idioma.",
+    "idiomas": {
+      "es": "Español",
+      "en": "Inglés"
+    },
+    "noEliminable": "No se puede eliminar porque tiene expedientes. Cerrá o archivá sus expedientes; la ficha se conserva como respaldo.",
+    "errorEliminar": "No pudimos eliminarlo. Intentá de nuevo."
+  },
+  "procesos": {
+    "nueva": "Nueva plantilla",
+    "nuevaAyuda": "Definí las etapas en el orden en que ocurren. Cada expediente creado con esta plantilla las va a seguir.",
+    "editar": "Editar plantilla",
+    "editarNombre": "Editar {nombre}",
+    "sinArea": "Sin área",
+    "verArchivadas": "Ver plantillas archivadas",
+    "verVigentes": "Ver plantillas en uso",
+    "vacio": "Todavía no hay plantillas. Creá la primera.",
+    "vacioArchivadas": "No hay plantillas archivadas.",
+    "resumen": "{etapas, plural, one {# etapa} other {# etapas}} · versión {version}",
+    "duplicar": "Duplicar",
+    "versionActual": "Versión {version}",
+    "versionAnterior": "versión anterior, solo lectura",
+    "honorarios": "honorarios sugeridos {monto}",
+    "folio": "F. {numero}",
+    "plazoHabiles": "Plazo: {dias, plural, one {# día hábil} other {# días hábiles}}",
+    "plazoNaturales": "Plazo: {dias, plural, one {# día natural} other {# días naturales}}",
+    "sinPlazo": "Sin plazo fijo",
+    "camposTitulo": "Campos personalizados",
+    "historial": "Historial de versiones",
+    "versionN": "Versión {version}",
+    "archivar": "Archivar plantilla",
+    "restaurar": "Volver a usar",
+    "archivarAyuda": "Una plantilla archivada no se ofrece para expedientes nuevos. Los existentes no cambian.",
+    "tiposCampo": {
+      "texto": "Texto",
+      "numero": "Número",
+      "fecha": "Fecha",
+      "lista": "Lista de opciones"
+    },
+    "editor": {
+      "datos": "Datos generales",
+      "nombre": "Nombre de la plantilla",
+      "errorNombre": "Escribí un nombre.",
+      "descripcion": "Descripción",
+      "area": "Área de práctica",
+      "sinArea": "Sin área",
+      "honorarios": "Honorarios sugeridos (₡)",
+      "honorariosAyuda": "Opcional. Se propone al crear el expediente.",
+      "etapas": "Etapas",
+      "etapasAyuda": "El plazo de cada etapa se cuenta desde que empieza. Si es en días hábiles, se saltan fines de semana, feriados y los días inhábiles del despacho.",
+      "errorEtapas": "La plantilla necesita al menos una etapa.",
+      "folio": "F. {numero}",
+      "etapaNombre": "Nombre de la etapa {numero}",
+      "errorNombreEtapa": "Escribí el nombre de la etapa.",
+      "plazo": "Plazo en días",
+      "tipoDias": "Tipo de días",
+      "diasHabiles": "Contar solo días hábiles",
+      "tareas": "Tareas",
+      "tareasAyuda": "Una por línea.",
+      "nota": "Nota para el equipo",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "quitarEtapa": "Quitar etapa",
+      "agregarEtapa": "Agregar etapa",
+      "campos": "Campos personalizados",
+      "camposAyuda": "Datos extra que pide cada expediente de este tipo. Por ejemplo: número de finca o puesto del docente.",
+      "campoEtiqueta": "Nombre del campo",
+      "campoTipo": "Tipo",
+      "campoOpciones": "Opciones",
+      "campoOpcionesAyuda": "Solo para listas. Una por línea.",
+      "campoRequerido": "Obligatorio",
+      "quitarCampo": "Quitar campo",
+      "agregarCampo": "Agregar campo",
+      "guardar": "Guardar plantilla",
+      "avisoVersion": "Se guarda como versión nueva. Los expedientes existentes conservan la suya."
+    }
+  },
+  "plazos": {
+    "vencido": "Venció el {fecha} (hace {dias, plural, one {# día} other {# días}})",
+    "porVencer": "Vence el {fecha} ({dias, plural, =0 {es hoy} one {en # día} other {en # días}})",
+    "aTiempo": "Vence el {fecha}",
+    "feriados": {
+      "anioNuevo": "Año Nuevo",
+      "juevesSanto": "Jueves Santo",
+      "viernesSanto": "Viernes Santo",
+      "juanSantamaria": "Día de Juan Santamaría",
+      "trabajador": "Día del Trabajador",
+      "anexionNicoya": "Anexión del Partido de Nicoya",
+      "virgenAngeles": "Virgen de los Ángeles",
+      "diaMadre": "Día de la Madre",
+      "personaNegra": "Día de la Persona Negra",
+      "independencia": "Independencia",
+      "abolicionEjercito": "Abolición del Ejército",
+      "navidad": "Navidad"
+    }
+  },
+  "recordatorios": {
+    "asunto": "Recordatorio: {titulo} ({fecha})",
+    "cuerpo": "Hola:\n\nTe recordamos este compromiso de la agenda de {despacho}:\n\n{titulo}\nFecha: {fecha}\n\nRevisá los detalles en JuriData.\n\nEste correo se envía automáticamente."
+  },
+  "expedientes": {
+    "buscar": "Buscar",
+    "buscarPlaceholder": "Título, número interno o número judicial",
+    "estado": "Estado",
+    "estados": {
+      "activo": "Activo",
+      "suspendido": "Suspendido",
+      "cerrado": "Cerrado",
+      "archivado": "Archivado"
+    },
+    "sinResultados": "No hay expedientes que coincidan.",
+    "vacio": "No hay expedientes en este estado.",
+    "etapaActual": "Etapa: {etapa}",
+    "sinDato": "—",
+    "legajo": "Legajo",
+    "folio": "F. {numero}",
+    "completadaEl": "Completada el {fecha}",
+    "iniciada": "Iniciada el {fecha}",
+    "sinPlazo": "Sin plazo fijo",
+    "pendiente": "Pendiente",
+    "plazoHabiles": "Plazo de {dias, plural, one {# día hábil} other {# días hábiles}}",
+    "plazoNaturales": "Plazo de {dias, plural, one {# día natural} other {# días naturales}}",
+    "completarEtapa": "Completar etapa",
+    "reabrir": "Reabrir esta etapa",
+    "cliente": "Cliente",
+    "contraparte": "Contraparte",
+    "oficina": "Oficina",
+    "responsable": "Responsable",
+    "apertura": "Apertura",
+    "honorarios": "Honorarios pactados",
+    "plantilla": "Plantilla",
+    "plantillaVersion": "{nombre} (v{version})",
+    "cambiar": "Cambiar",
+    "editarDatos": "Editar datos del expediente",
+    "guardarDatos": "Guardar datos",
+    "tituloCampo": "Título",
+    "numeroJudicial": "Número judicial",
+    "bitacora": {
+      "titulo": "Bitácora de actuaciones",
+      "nueva": "Nueva actuación",
+      "placeholder": "Qué pasó: escrito presentado, resolución notificada, llamada con el cliente…",
+      "agregar": "Agregar a la bitácora",
+      "interna": "Nota interna (nunca la verá el cliente)",
+      "notaInterna": "Nota interna"
+    },
+    "nuevo": {
+      "encabezado": "Nuevo expediente",
+      "descripcion": "Elegí el cliente y la plantilla. Las etapas se copian al expediente y el plazo de la primera empieza a correr desde la fecha de apertura.",
+      "titulo": "Título",
+      "tituloAyuda": "Por ejemplo: Diferencias por carrera profesional.",
+      "cliente": "Cliente",
+      "contraparte": "Contraparte",
+      "sinContraparte": "Sin contraparte",
+      "plantilla": "Plantilla de proceso",
+      "responsable": "Responsable",
+      "numeroJudicial": "Número judicial",
+      "numeroJudicialAyuda": "Opcional. Lo podés agregar después.",
+      "oficina": "Oficina",
+      "oficinaAyuda": "Juzgado, tribunal o institución.",
+      "apertura": "Fecha de apertura",
+      "aperturaAyuda": "Desde aquí corre el plazo de la primera etapa.",
+      "honorarios": "Honorarios pactados (₡)",
+      "camposPlantilla": "Datos de la plantilla",
+      "crear": "Crear expediente",
+      "errorCampo": "Revisá este dato.",
+      "faltanClientes": "Para abrir un expediente primero necesitás al menos un cliente.",
+      "faltanPlantillas": "Para abrir un expediente primero necesitás al menos una plantilla de proceso.",
+      "crearCliente": "Agregar cliente",
+      "crearPlantilla": "Crear plantilla"
+    },
+    "cobros": "Cobros",
+    "acuerdoHonorarios": "Acuerdo de honorarios",
+    "estadoCuenta": "Estado de cuenta",
+    "registrarCargo": "Registrar cargo"
+  },
+  "agenda": {
+    "calculadora": "Calculadora de plazos",
+    "nuevoEvento": "Nuevo evento",
+    "editarEvento": "Editar evento",
+    "eliminarEvento": "Eliminar evento",
+    "eventoDeEtapa": "Este vencimiento lo creó una etapa de expediente.",
+    "verExpediente": "Ver expediente",
+    "anterior": "Período anterior",
+    "siguiente": "Período siguiente",
+    "anteriorCorto": "Anterior",
+    "siguienteCorto": "Siguiente",
+    "hoy": "Hoy",
+    "vistas": "Vista de la agenda",
+    "vista": {
+      "mes": "Mes",
+      "semana": "Semana",
+      "lista": "Lista"
+    },
+    "inhabil": "Inhábil",
+    "masEventos": "{total} más",
+    "todoElDia": "Todo el día",
+    "sinEventos": "No hay eventos en los próximos 60 días.",
+    "tipos": {
+      "audiencia": "Audiencia",
+      "vencimiento": "Vencimiento",
+      "cita": "Cita",
+      "firma": "Firma",
+      "otro": "Otro"
+    },
+    "formulario": {
+      "titulo": "Título",
+      "tipo": "Tipo",
+      "fecha": "Fecha",
+      "todoElDia": "Todo el día",
+      "horaInicio": "Hora de inicio",
+      "horaFin": "Hora de fin",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "lugar": "Lugar",
+      "notas": "Notas",
+      "guardar": "Guardar evento"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Calculá cuándo vence un plazo. Usa los feriados de Costa Rica y los días inhábiles de tu despacho. El día de inicio no cuenta.",
+      "desde": "Fecha de notificación o inicio",
+      "desdeAyuda": "El plazo empieza a correr al día siguiente.",
+      "dias": "Días de plazo",
+      "tipo": "Tipo de días",
+      "habiles": "Hábiles",
+      "naturales": "Naturales",
+      "calcular": "Calcular vencimiento",
+      "vence": "El plazo vence el",
+      "error": "Revisá la fecha y la cantidad de días."
+    }
+  },
+  "cobros": {
+    "registrarCargo": "Registrar cargo",
+    "registrarPago": "Registrar pago",
+    "guardarCargo": "Guardar cargo",
+    "guardarPago": "Guardar pago",
+    "cargoDescripcion": "Honorarios (con IVA) o gastos reembolsables que le cobrás al cliente.",
+    "pagoDescripcion": "Registrá un pago completo o un abono parcial.",
+    "calculadora": "Calculadora de honorarios y timbres",
+    "porCobrar": "Por cobrar en {moneda}",
+    "saldosPorCliente": "Saldos por cliente",
+    "verTodos": "Ver también los saldos en cero",
+    "soloPendientes": "Ver solo saldos pendientes",
+    "sinSaldos": "No hay saldos pendientes.",
+    "cliente": "Cliente",
+    "clienteDesconocido": "Cliente sin nombre",
+    "cargado": "Cargado",
+    "pagado": "Pagado",
+    "saldo": "Saldo",
+    "tipos": {
+      "honorario": "Honorarios",
+      "gasto": "Gasto reembolsable"
+    },
+    "metodos": {
+      "sinpe": "SINPE Móvil",
+      "transferencia": "Transferencia",
+      "efectivo": "Efectivo",
+      "tarjeta": "Tarjeta",
+      "otro": "Otro"
+    },
+    "formulario": {
+      "tipo": "Tipo de cargo",
+      "descripcion": "Concepto",
+      "descripcionEjemplo": "Honorarios por contestación de demanda",
+      "cliente": "Cliente",
+      "elegirCliente": "Elegí un cliente",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "fecha": "Fecha",
+      "moneda": "Moneda",
+      "monedas": {
+        "CRC": "Colones (₡)",
+        "USD": "Dólares ($)"
+      },
+      "monto": "Monto",
+      "aplicaIva": "Sumar IVA del {tasa} %",
+      "ivaAyuda": "Solo aplica a honorarios. El monto que digitás es la base sin IVA.",
+      "metodo": "Forma de pago",
+      "referencia": "Referencia",
+      "referenciaAyuda": "Número de comprobante SINPE o de transferencia.",
+      "notas": "Notas"
+    },
+    "acuerdo": {
+      "titulo": "Acuerdo de honorarios",
+      "volverExpediente": "Volver al expediente",
+      "verEstadoCuenta": "Ver estado de cuenta",
+      "tipo": "Tipo de acuerdo",
+      "tipos": {
+        "fijo": "Monto fijo",
+        "por_etapa": "Por etapa",
+        "cuota_litis": "Cuota litis"
+      },
+      "tiposAyuda": {
+        "fijo": "Un monto total por el proceso completo.",
+        "por_etapa": "Un monto por cada etapa; anotá el detalle en las notas.",
+        "cuota_litis": "Un porcentaje de lo que se obtenga en el proceso."
+      },
+      "monto": "Monto",
+      "montoAyuda": "Para monto fijo o por etapa.",
+      "porcentaje": "Porcentaje",
+      "porcentajeAyuda": "Para cuota litis.",
+      "notas": "Condiciones",
+      "notasAyuda": "Forma de pago, adelantos, qué incluye y qué no.",
+      "guardar": "Guardar acuerdo"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Calculá honorarios y timbres con las tablas que configuró tu despacho.",
+      "sinTablas": "Todavía no hay tablas de tarifas.",
+      "configurarTablas": "Configurar tablas",
+      "monto": "Cuantía o monto base (₡)",
+      "montoAyuda": "El valor del negocio o de la pretensión.",
+      "tablas": "Tablas que se aplican",
+      "tipos": {
+        "honorarios": "Honorarios",
+        "timbres": "Timbres"
+      },
+      "calcular": "Calcular",
+      "error": "Revisá el monto y elegí al menos una tabla.",
+      "detalle": "Detalle por tramo",
+      "tramo": "Tramo",
+      "base": "Base",
+      "porcentaje": "Porcentaje",
+      "resultado": "Resultado",
+      "rango": "De {desde} a {hasta}",
+      "desdeSinTope": "Más de {desde}",
+      "minimoAplicado": "Se aplicó el monto mínimo de la tabla.",
+      "total": "Total",
+      "advertencia": "Resultado orientativo según las tablas cargadas en Configuración. Verificá que estén vigentes."
+    }
+  },
+  "estadoCuenta": {
+    "titulo": "Estado de cuenta",
+    "imprimir": "Imprimir o guardar PDF",
+    "imprimirOGuardar": "Imprimir o guardar como PDF",
+    "volver": "Volver",
+    "filtrarExpediente": "Filtrar por expediente",
+    "todosLosExpedientes": "Todos",
+    "sinMovimientos": "Todavía no hay movimientos.",
+    "saldoActual": "Saldo",
+    "saldoPendiente": "Saldo pendiente",
+    "saldoAFavor": "Saldo a favor del cliente",
+    "moneda": {
+      "CRC": "Colones",
+      "USD": "Dólares"
+    },
+    "fecha": "Fecha",
+    "concepto": "Concepto",
+    "cargo": "Cargo",
+    "abono": "Abono",
+    "saldo": "Saldo",
+    "acciones": "Acciones",
+    "anular": "Anular",
+    "incluyeIva": "Incluye IVA de {iva}",
+    "gastoReembolsable": "Gasto reembolsable",
+    "pago": {
+      "sinpe": "Pago por SINPE Móvil",
+      "transferencia": "Pago por transferencia",
+      "efectivo": "Pago en efectivo",
+      "tarjeta": "Pago con tarjeta",
+      "otro": "Pago"
+    },
+    "emitido": "Emitido el {fecha}",
+    "cliente": "Cliente",
+    "identificacion": "Identificación",
+    "expediente": "Expediente",
+    "pie": "Este estado de cuenta no es un comprobante electrónico. Si tenés dudas sobre algún movimiento, comunicate con el despacho."
+  },
+  "reportes": {
+    "advertencia": "Reporte de apoyo. Verificá con tu contador antes de declarar.",
+    "gastosDelDespacho": "Gastos del despacho",
+    "anio": "Año",
+    "ivaMensual": "Resumen mensual de IVA en {moneda}",
+    "dolaresAyuda": "Hacienda recibe las declaraciones en colones: convertí estos montos con el tipo de cambio de referencia del Banco Central.",
+    "exportarCsv": "Exportar a CSV (Excel)",
+    "exportarAnual": "Exportar resumen anual a CSV (Excel)",
+    "mes": "Mes",
+    "moneda": "Moneda",
+    "total": "Total",
+    "renta": "Resumen anual para el impuesto sobre la renta",
+    "rentaAyuda": "Ingresos por honorarios, montos cobrados y gastos del despacho del año, como base para la declaración D-101.",
+    "columnasExplicadas": "Qué significa cada columna",
+    "columnas": {
+      "honorarios": "Honorarios",
+      "ivaCobrado": "IVA cobrado",
+      "reembolsables": "Reembolsables",
+      "cobrado": "Cobrado",
+      "gastos": "Gastos",
+      "ivaSoportado": "IVA soportado",
+      "ivaNeto": "IVA neto"
+    },
+    "explicacion": {
+      "honorarios": "Base sin IVA de los honorarios cargados en el mes.",
+      "ivaCobrado": "IVA de esos honorarios (débito fiscal).",
+      "reembolsables": "Gastos cobrados al cliente que no llevan IVA del despacho.",
+      "cobrado": "Pagos recibidos en el mes, de cualquier cargo.",
+      "gastos": "Gastos del despacho, sin IVA.",
+      "ivaSoportado": "IVA pagado en esos gastos (crédito fiscal).",
+      "ivaNeto": "IVA cobrado menos IVA soportado: la base aproximada del formulario D-150."
+    },
+    "gastos": {
+      "descripcionPagina": "Alquiler, servicios, papelería y demás gastos del despacho, con el IVA que pagaste.",
+      "volver": "Volver a reportes",
+      "nuevo": "Registrar gasto",
+      "guardar": "Guardar gasto",
+      "fecha": "Fecha",
+      "proveedor": "Proveedor",
+      "descripcion": "Descripción",
+      "categoria": "Categoría",
+      "categorias": {
+        "general": "General",
+        "alquiler": "Alquiler",
+        "servicios": "Servicios públicos",
+        "papeleria": "Papelería",
+        "timbres": "Timbres y especies fiscales",
+        "transporte": "Transporte",
+        "tecnologia": "Tecnología"
+      },
+      "moneda": "Moneda",
+      "monto": "Monto sin IVA",
+      "montoAyuda": "Según la factura electrónica.",
+      "iva": "IVA pagado",
+      "comprobante": "N.º de comprobante",
+      "delAnio": "Gastos de {anio}",
+      "vacio": "No hay gastos registrados en este año.",
+      "acciones": "Acciones",
+      "eliminar": "Eliminar"
+    }
+  },
+  "legal": {
+    "etiqueta": "Documentos legales",
+    "volver": "Volver",
+    "actualizado": "Última actualización: {fecha}",
+    "contacto": "Para consultas sobre estos documentos o sobre tus datos, escribí a",
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "fecha": "30 de diciembre de 2026",
+      "secciones": [
+        {
+          "titulo": "Qué es JuriData",
+          "parrafos": [
+            "JuriData es una aplicación web para despachos de abogados y notarios en Costa Rica. Cada despacho administra sus propios clientes, expedientes, agenda, cobros y protocolo notarial."
+          ]
+        },
+        {
+          "titulo": "Quién responde por cada dato",
+          "parrafos": [
+            "Los datos de los clientes y expedientes los ingresa cada despacho, que es el responsable de esa base de datos según la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales. JuriData los almacena y procesa por cuenta del despacho y solo para prestarle el servicio.",
+            "Los datos de tu propia cuenta (nombre, correo y foto de Google) los trata JuriData para que puedas ingresar y trabajar en tu despacho."
+          ]
+        },
+        {
+          "titulo": "Qué datos recogemos",
+          "parrafos": [
+            "De tu cuenta de Google: nombre, correo electrónico y foto de perfil, que Google nos entrega cuando iniciás sesión.",
+            "Lo que vos o tu despacho ingresan: clientes, contrapartes, expedientes, actuaciones, eventos, cobros, gastos y escrituras.",
+            "Si conectás Google Calendar: los eventos del calendario JuriData que la app crea en tu cuenta y los cambios que hagás en ellos.",
+            "Cookies estrictamente necesarias: la sesión y el idioma elegido. No usamos cookies de publicidad ni de analítica."
+          ]
+        },
+        {
+          "titulo": "Para qué los usamos",
+          "parrafos": [
+            "Para prestar el servicio: mostrar y guardar la información de tu despacho, calcular plazos, enviar recordatorios y sincronizar tu agenda.",
+            "No vendemos datos, no los usamos para publicidad y no los compartimos con terceros salvo con los proveedores de infraestructura necesarios para operar la app."
+          ]
+        },
+        {
+          "titulo": "Uso de los datos de Google",
+          "parrafos": [
+            "El uso que JuriData hace de la información recibida de las API de Google cumple la Política de Datos de Usuario de los Servicios de API de Google, incluidos los requisitos de uso limitado.",
+            "El permiso de Google Calendar es opcional y aparte del inicio de sesión. JuriData solo crea y administra eventos en un calendario propio llamado JuriData; no lee tus otros calendarios. Podés desconectarlo en Configuración → Integraciones, y en ese momento revocamos el permiso y borramos las credenciales."
+          ]
+        },
+        {
+          "titulo": "Dónde se guardan y cómo se protegen",
+          "parrafos": [
+            "La información se guarda en servidores de Supabase (base de datos y autenticación) y la aplicación se sirve desde Netlify. Estos proveedores pueden estar fuera de Costa Rica.",
+            "Cada despacho solo puede ver sus propios datos: la base de datos aplica reglas de acceso por fila. Las credenciales de Google se guardan cifradas y nunca se envían al navegador. Toda la comunicación viaja cifrada por HTTPS."
+          ]
+        },
+        {
+          "titulo": "Cuánto tiempo los conservamos",
+          "parrafos": [
+            "Mientras el despacho tenga su cuenta activa. Si el despacho pide cerrarla, borramos sus datos dentro de los 30 días siguientes, salvo lo que la ley obligue a conservar."
+          ]
+        },
+        {
+          "titulo": "Tus derechos",
+          "parrafos": [
+            "Podés pedir acceso, rectificación, actualización o eliminación de tus datos personales. Si sos cliente de un despacho que usa JuriData, dirigí tu solicitud a ese despacho, que es el responsable de tus datos."
+          ]
+        },
+        {
+          "titulo": "Cambios a esta política",
+          "parrafos": [
+            "Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización."
+          ]
+        }
+      ]
+    },
+    "terminos": {
+      "titulo": "Términos de uso",
+      "fecha": "30 de diciembre de 2026",
+      "secciones": [
+        {
+          "titulo": "Aceptación",
+          "parrafos": [
+            "Al crear una cuenta o usar JuriData aceptás estos términos. Si los aceptás en nombre de un despacho, declarás que tenés autoridad para hacerlo."
+          ]
+        },
+        {
+          "titulo": "El servicio",
+          "parrafos": [
+            "JuriData ofrece herramientas para gestionar clientes, expedientes, plazos, agenda, cobros, reportes de apoyo y protocolo notarial. Las funciones pueden cambiar con el tiempo."
+          ]
+        },
+        {
+          "titulo": "Responsabilidad profesional",
+          "parrafos": [
+            "JuriData es una herramienta de apoyo. El cálculo de plazos, los recordatorios, las calculadoras de honorarios y timbres, los reportes para Hacienda y el índice notarial no sustituyen el criterio profesional ni la revisión de la normativa vigente. Verificá siempre los plazos y montos antes de actuar o declarar.",
+            "Los reportes para Hacienda son de apoyo: las declaraciones se presentan en los sistemas oficiales del Ministerio de Hacienda y conviene revisarlas con un contador."
+          ]
+        },
+        {
+          "titulo": "Tu cuenta y tus datos",
+          "parrafos": [
+            "Sos responsable de lo que se ingresa en tu despacho, de tener base legal para tratar los datos de tus clientes y de dar acceso solo a las personas autorizadas.",
+            "Los datos de tu despacho son tuyos. Podés pedir una copia completa o su eliminación en cualquier momento."
+          ]
+        },
+        {
+          "titulo": "Uso aceptable",
+          "parrafos": [
+            "No uses JuriData para actividades ilícitas, para intentar acceder a datos de otros despachos ni para interferir con el funcionamiento del servicio."
+          ]
+        },
+        {
+          "titulo": "Disponibilidad",
+          "parrafos": [
+            "Hacemos lo posible por mantener el servicio disponible y respaldado, pero se ofrece tal como está, sin garantía de funcionamiento ininterrumpido."
+          ]
+        },
+        {
+          "titulo": "Propiedad intelectual",
+          "parrafos": [
+            "El código y el diseño de JuriData son propiedad de su autor, con todos los derechos reservados. El uso de la app no otorga licencia sobre el código."
+          ]
+        },
+        {
+          "titulo": "Cambios y ley aplicable",
+          "parrafos": [
+            "Podemos actualizar estos términos; la versión vigente es la publicada en esta página. Se rigen por las leyes de la República de Costa Rica."
+          ]
+        }
+      ]
+    }
+  },
+  "protocolo": {
+    "nuevaEscritura": "Asentar escritura",
+    "enTomo": "Tomo {tomo} · {folios} folios",
+    "sinTomoAbierto": "No tenés un tomo abierto. Abrí uno para asentar escrituras.",
+    "recientes": "Escrituras recientes",
+    "sinEscrituras": "Todavía no hay escrituras.",
+    "numeroCorto": "N.º {numero}",
+    "ubicacion": "{fecha} · tomo {tomo}, folios {desde} a {hasta}",
+    "tomoFolio": "T. {tomo}, f. {desde}–{hasta}",
+    "noPaso": "No pasó",
+    "marcarNoPaso": "Marcar como no pasó",
+    "tomos": "Tomos",
+    "tomo": "Tomo {numero}",
+    "cerrado": "Cerrado",
+    "cerrarTomo": "Cerrar tomo",
+    "abrirTomo": "Abrir tomo",
+    "numeroTomo": "Número de tomo",
+    "fechaApertura": "Fecha de apertura",
+    "totalFolios": "Folios del tomo",
+    "escritura": {
+      "numero": "Escritura número {numero}",
+      "fecha": "Fecha",
+      "hora": "Hora",
+      "folioInicio": "Folio inicial",
+      "folioFin": "Folio final",
+      "acto": "Acto o contrato",
+      "actoEjemplo": "Compraventa de inmueble",
+      "otorgantes": "Otorgantes",
+      "otorgantesAyuda": "Nombres y calidades, separados por punto y coma.",
+      "cliente": "Cliente",
+      "sinCliente": "Sin cliente",
+      "expediente": "Expediente",
+      "sinExpediente": "Sin expediente",
+      "cuantia": "Cuantía",
+      "honorarios": "Honorarios",
+      "timbres": "Timbres",
+      "notas": "Notas",
+      "asentar": "Asentar escritura",
+      "asentada": "Escritura asentada.",
+      "reglas": {
+        "consecutivo": "Otra escritura ocupó ese número. Recargá la página para ver el siguiente.",
+        "folio": "El folio inicial no puede ser anterior al folio final de la escritura previa.",
+        "fecha": "La fecha no puede ser anterior a la de la escritura previa.",
+        "cerrado": "El tomo está cerrado. Abrí uno nuevo.",
+        "excede": "El folio final supera los folios del tomo."
+      }
+    },
+    "indice": {
+      "titulo": "Índice notarial",
+      "ayuda": "Se presenta en la plataforma INDEX del Archivo Nacional dentro de los cinco días hábiles siguientes al 15 y al último día de cada mes.",
+      "alDia": "Todos los índices recientes constan como presentados.",
+      "primeraDe": "1.ª quincena de {mes}",
+      "segundaDe": "2.ª quincena de {mes}",
+      "venceEl": "Vence el {fecha}",
+      "vencioEl": "Venció el {fecha}",
+      "periodo": "Del {desde} al {hasta}",
+      "navegar": "Cambiar de quincena",
+      "volver": "Volver al protocolo",
+      "anterior": "Quincena anterior",
+      "siguiente": "Quincena siguiente",
+      "presentadoEl": "Presentado el {fecha}",
+      "exportar": "Exportar a CSV",
+      "comprobante": "N.º de comprobante",
+      "marcarPresentado": "Marcar como presentado",
+      "desmarcar": "Desmarcar",
+      "ayudaPresentacion": "El CSV es un borrador de trabajo. Verificá en la plataforma INDEX el formato vigente antes de presentar. Si no autorizaste escrituras en la quincena, igual corresponde presentar el índice en blanco.",
+      "sinEscrituras": "No hay escrituras en esta quincena.",
+      "sinCuantia": "Sin cuantía",
+      "columnas": {
+        "numero": "Número",
+        "fecha": "Fecha",
+        "hora": "Hora",
+        "tomo": "Tomo",
+        "tomoFolio": "Tomo y folios",
+        "folioInicio": "Folio inicial",
+        "folioFin": "Folio final",
+        "acto": "Acto o contrato",
+        "otorgantes": "Otorgantes",
+        "moneda": "Moneda",
+        "cuantia": "Cuantía",
+        "estado": "Estado"
+      },
+      "estados": {
+        "autorizada": "Autorizada",
+        "no_paso": "No pasó"
+      }
+    }
+  },
+  "escritorio": {
+    "saludo": "Buen día, {nombre}",
+    "saludoSinNombre": "Buen día",
+    "nuevoEvento": "Nuevo evento",
+    "nuevoExpediente": "Nuevo expediente",
+    "verAgenda": "Ver agenda",
+    "porCobrar": "Por cobrar",
+    "sinSaldos": "No hay saldos pendientes.",
+    "verCobros": "Ver cobros",
+    "indices": "Índices notariales pendientes",
+    "verProtocolo": "Ver protocolo",
+    "sinExpedientes": "No hay expedientes activos.",
+    "sinEtapa": "Sin etapa pendiente",
+    "plazos": "Plazos y citas",
+    "sinPlazos": "No hay plazos ni citas en los próximos días hábiles.",
+    "masPlazos": "{n, plural, one {Hay # plazo más que no cabe aquí.} other {Hay # plazos más que no caben aquí.}}",
+    "verVencidos": "{n, plural, one {# plazo vencido} other {# plazos vencidos}}",
+    "todoAlDia": "Sin plazos vencidos",
+    "venceHoy": "{n, plural, one {# vence hoy} other {# vencen hoy}}",
+    "rango": "del {inicio} al {fin}",
+    "cuando": "{dia}, {hora}",
+    "recientes": "Expedientes con actividad",
+    "verTodos": "{n, plural, one {Ver el expediente} other {Ver los # expedientes}}",
+    "cliente": "Cliente",
+    "area": "Área",
+    "avance": "Avance",
+    "etapa": "Etapa",
+    "responsable": "Responsable",
+    "avanceDe": "{hechas} de {total} etapas",
+    "clientesConSaldo": "{n, plural, one {# cliente con saldo} other {# clientes con saldo}}",
+    "cobradoPorMes": "Cobrado por mes, en colones",
+    "sinTitular": "Despacho"
   }
 }

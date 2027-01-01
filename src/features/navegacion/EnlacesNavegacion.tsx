@@ -39,13 +39,19 @@ function Enlace({
 }
 
 /** Lista de módulos de la barra lateral. Se usa en escritorio y en el menú móvil. */
-export function EnlacesNavegacion({ alNavegar }: { alNavegar?: () => void }) {
+export function EnlacesNavegacion({
+  modulos,
+  alNavegar,
+}: {
+  modulos: string[];
+  alNavegar?: () => void;
+}) {
   const t = useTranslations("modulos");
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-8">
       <ul className="space-y-0.5">
-        {MODULOS.map((modulo) => (
+        {MODULOS.filter((m) => modulos.includes(m.id)).map((modulo) => (
           <li key={modulo.id}>
             <Enlace
               ruta={modulo.ruta}
