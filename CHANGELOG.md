@@ -21,6 +21,7 @@ Phases 1–6 are implemented on `main` and pass lint, type check, unit tests (85
 
 ### Fixed
 
+- Stage deadlines never reached the calendar because the database rejected the save without any notice. A migration fixes it and adds the missing ones.
 - Opening an email link twice no longer shows an error when the first visit already signed the person in, and an expired link now explains what to do.
 - Creating a client or a workflow template failed when any optional field was left blank, and a blank stage deadline could have been saved as 0 days.
 - Opening a protocol volume and creating a fee table always failed with a validation error.

@@ -57,7 +57,7 @@ async function programarEtapa(
   await supabase.from("etapas_expediente").update({ inicio, vencimiento }).eq("id", etapa.id);
   if (vencimiento) {
     // Todo el día en Costa Rica: de 00:00 a 23:59 en UTC−6.
-    await supabase
+    const { data, error } = await supabase
       .from("eventos")
       .upsert(
         {
@@ -74,10 +74,10 @@ async function programarEtapa(
         { onConflict: "etapa_id" },
       )
       .select("id")
-      .single()
-      .then(async ({ data }) => {
-        if (data) await empujarEvento(data.id as string);
-      });
+      .single();
+    // El expediente ya quedó guardado: no se interrumpe, pero la falla se registra.
+    if (error) console.error("No se pudo agendar el vencimiento:", error.code, error.message);
+    if (data) await empujarEvento(data.id as string);
   }
 }
 
