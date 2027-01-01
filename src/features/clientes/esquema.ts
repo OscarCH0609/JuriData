@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { esIdentificacionValida, TIPOS_IDENTIFICACION } from "@/lib/identificacion";
 
+// Aceptan null porque el formulario valida primero y envía al servidor el
+// resultado ya transformado: validar dos veces tiene que dar lo mismo.
 const opcional = (max: number) =>
   z
     .string()
     .trim()
     .max(max)
-    .optional()
+    .nullish()
     .transform((v) => (v ? v : null));
 
 /** Esquema compartido por el formulario (cliente) y el server action (servidor). */
@@ -20,7 +22,7 @@ export const esquemaPersona = z
     telefono: opcional(30),
     correo: z
       .union([z.literal(""), z.email()])
-      .optional()
+      .nullish()
       .transform((v) => (v ? v : null)),
     provincia: opcional(50),
     canton: opcional(80),

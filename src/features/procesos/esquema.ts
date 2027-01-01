@@ -1,10 +1,14 @@
 import { z } from "zod";
 
+// El formulario valida primero y envía al servidor el resultado ya transformado,
+// así que los vacíos llegan como null. Hay que aceptarlo antes de `z.coerce`,
+// que convertiría null en 0 (un plazo vacío pasaría a ser de 0 días).
+
 export const esquemaEtapa = z.object({
   nombre: z.string().trim().min(1).max(200),
   descripcion: z.string().trim().max(1000).optional().default(""),
   plazo_dias: z
-    .union([z.literal(""), z.coerce.number().int().min(0).max(3650)])
+    .union([z.literal(""), z.null(), z.coerce.number().int().min(0).max(3650)])
     .optional()
     .transform((v) => (v === "" || v === undefined ? null : v)),
   dias_habiles: z.boolean().default(true),
@@ -40,11 +44,11 @@ export const esquemaPlantilla = z.object({
   descripcion: z.string().trim().max(2000).optional().default(""),
   area_id: z
     .string()
-    .optional()
+    .nullish()
     .transform((v) => (v ? v : null))
     .pipe(z.uuid().nullable()),
   honorarios_sugeridos: z
-    .union([z.literal(""), z.coerce.number().min(0).max(999_999_999_999)])
+    .union([z.literal(""), z.null(), z.coerce.number().min(0).max(999_999_999_999)])
     .optional()
     .transform((v) => (v === "" || v === undefined ? null : v)),
   etapas: z.array(esquemaEtapa).min(1).max(40),

@@ -10,7 +10,11 @@ export type ReglaProtocolo = "consecutivo" | "folio" | "fecha" | "cerrado" | "ex
 export type EstadoEscritura = EstadoFormulario & { regla?: ReglaProtocolo };
 
 const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const uuidOpcional = z.union([z.literal(""), z.uuid()]).transform((v) => v || null);
+// `optional()`: un campo que el formulario no incluye llega como undefined.
+const uuidOpcional = z
+  .union([z.literal(""), z.uuid()])
+  .optional()
+  .transform((v) => v || null);
 const montoOpcional = z
   .union([z.literal(""), z.coerce.number().min(0).max(999_999_999_999)])
   .transform((v) => (v === "" ? null : v));
@@ -19,6 +23,7 @@ const textoOpcional = (max: number) =>
     .string()
     .trim()
     .max(max)
+    .optional()
     .transform((v) => v || null);
 
 async function contextoProtocolo() {

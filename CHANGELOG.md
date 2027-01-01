@@ -19,8 +19,14 @@ Phases 1–6 are implemented on `main` and pass lint, type check, unit tests (85
 - `LineaDePlazos` component: deadlines drawn as bars over business days, collapsing to a dated list on small screens. The dashboard draws real deadlines; `/diseno` shows fictional data.
 - Module icons (Phosphor) in the navigation and empty module pages.
 
+### Fixed
+
+- Creating a client or a workflow template failed when any optional field was left blank, and a blank stage deadline could have been saved as 0 days.
+- Opening a protocol volume and creating a fee table always failed with a validation error.
+
 ### Changed
 
+- The sign-in pages no longer show a sample case file, and Google sign-in is offered only when it is enabled in the Supabase project.
 - The dashboard now shows deadlines and appointments on one business-day timeline, recently active case files with their progress, and payments collected per month. It replaces the separate overdue, upcoming, and by-stage lists.
 - Amounts use the currency symbol (₡, $) instead of the currency code.
 - New "deadline timeline" design system (ADR 0006) replaces "sober editorial": layered light surfaces, Onest typeface, one blue accent, and a color per practice area.

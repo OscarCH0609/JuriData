@@ -9,12 +9,17 @@ import { MONEDAS } from "@/lib/dinero";
 import { calcularPorTramos, leerTramos, type DetalleTramo, type Tramo } from "@/lib/tarifas";
 
 const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const uuidOpcional = z.union([z.literal(""), z.uuid()]).transform((v) => v || null);
+// `optional()`: un campo que el formulario no incluye llega como undefined.
+const uuidOpcional = z
+  .union([z.literal(""), z.uuid()])
+  .optional()
+  .transform((v) => v || null);
 const textoOpcional = (max: number) =>
   z
     .string()
     .trim()
     .max(max)
+    .optional()
     .transform((v) => v || null);
 const monto = z.coerce.number().positive().max(999_999_999_999);
 
