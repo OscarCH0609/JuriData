@@ -11,11 +11,21 @@ export async function GET(request: NextRequest) {
   const siguienteCrudo = searchParams.get("siguiente") ?? "/escritorio";
   const siguiente = /^\/(?!\/)/.test(siguienteCrudo) ? siguienteCrudo : "/escritorio";
 
-  if (!codigo) return NextResponse.redirect(`${origin}/ingresar?error=codigo`);
-
   const supabase = await crearClienteServidor();
+
+  // Los enlaces del correo sirven una sola vez. Si se abre dos veces (doble clic
+  // o un antivirus que lo revisa), la segunda falla aunque la primera ya haya
+  // iniciado la sesión: en ese caso se sigue adelante en lugar de dar error.
+  const sinCodigo = async () => {
+    const { data } = await supabase.auth.getUser();
+    return NextResponse.redirect(
+      data.user ? `${origin}${siguiente}` : `${origin}/ingresar?error=codigo`,
+    );
+  };
+  if (!codigo) return sinCodigo();
+
   const { data, error } = await supabase.auth.exchangeCodeForSession(codigo);
-  if (error || !data.user) return NextResponse.redirect(`${origin}/ingresar?error=codigo`);
+  if (error || !data.user) return sinCodigo();
 
   // Une al usuario a los despachos que lo invitaron (si ya tenía cuenta).
   await supabase.rpc("aceptar_invitaciones_pendientes");

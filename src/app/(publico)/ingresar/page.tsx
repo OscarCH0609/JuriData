@@ -50,7 +50,7 @@ export default async function PaginaIngresar({
       ) : null}
       {error ? (
         <div className="mt-4">
-          <Mensaje tipo="error" texto={t("error")} />
+          <Mensaje tipo="error" texto={t(error === "codigo" ? "errorEnlace" : "error")} />
         </div>
       ) : null}
       <p className="mt-8">

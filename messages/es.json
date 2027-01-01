@@ -140,7 +140,8 @@
       "aviso": "Solo pedimos tu nombre, correo y foto de perfil. Nunca publicamos nada en tu nombre.",
       "error": "No pudimos iniciar sesión. Intentá de nuevo.",
       "queEs": "Expedientes, plazos en días hábiles, agenda, cobros y protocolo notarial para despachos de Costa Rica.",
-      "descripcionSinGoogle": "Con tu correo y contraseña."
+      "descripcionSinGoogle": "Con tu correo y contraseña.",
+      "errorEnlace": "Ese enlace ya se usó o venció. Si acabás de crear tu cuenta, tu correo puede estar ya confirmado: probá ingresar con tu contraseña."
     },
     "bienvenida": {
       "titulo": "Bienvenida",

@@ -140,7 +140,8 @@
       "aviso": "We only ask for your name, email and profile picture. We never post anything on your behalf.",
       "error": "We couldn't sign you in. Try again.",
       "queEs": "Case files, business-day deadlines, calendar, billing and notarial protocol for law offices in Costa Rica.",
-      "descripcionSinGoogle": "With your email and password."
+      "descripcionSinGoogle": "With your email and password.",
+      "errorEnlace": "That link was already used or has expired. If you just created your account, your email may already be confirmed: try signing in with your password."
     },
     "bienvenida": {
       "titulo": "Welcome",
