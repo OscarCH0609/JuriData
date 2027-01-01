@@ -1,0 +1,1141 @@
+{
+  "app": {
+    "nombre": "JuriData",
+    "descripcion": "Practice management for law and notary offices in Costa Rica."
+  },
+  "navegacion": {
+    "marca": "JuriData",
+    "principal": "Main navigation",
+    "menu": "Menu",
+    "cerrarMenu": "Close menu",
+    "saltarAlContenido": "Skip to content"
+  },
+  "idioma": {
+    "etiqueta": "Language",
+    "nombre": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "corto": {
+      "es": "ES",
+      "en": "EN"
+    }
+  },
+  "modulos": {
+    "escritorio": {
+      "titulo": "Dashboard",
+      "descripcion": "Your day at a glance: today's and this week's deadlines, upcoming hearings, overdue tasks, and balances due."
+    },
+    "clientes": {
+      "titulo": "Clients",
+      "descripcion": "Individuals and companies, with ID validation and conflict-of-interest checks."
+    },
+    "procesos": {
+      "titulo": "Workflows",
+      "descripcion": "Your office's process templates: stages, tasks, and deadlines in business or calendar days, designed your way."
+    },
+    "expedientes": {
+      "titulo": "Case files",
+      "descripcion": "Each case file as a foliated file: numbered stages, deadlines, due dates, and an activity log."
+    },
+    "agenda": {
+      "titulo": "Calendar",
+      "descripcion": "Hearings, deadlines, meetings, and signings, with deadlines calculated using Costa Rican public holidays."
+    },
+    "cobros": {
+      "titulo": "Billing",
+      "descripcion": "Fees, expenses, payments, and statements by client and by case file."
+    },
+    "reportes": {
+      "titulo": "Reports",
+      "descripcion": "Summaries that support your TRIBU-CR filings: monthly VAT, expenses, and annual income."
+    },
+    "protocolo": {
+      "titulo": "Notarial protocol",
+      "descripcion": "Public deeds, volumes, and folios, with the fortnightly notarial index and its filing reminder."
+    },
+    "configuracion": {
+      "titulo": "Settings",
+      "descripcion": "Preferences, profile, office details, team and permissions, and integrations."
+    }
+  },
+  "pagina": {
+    "disponibleEnFase": "This module arrives in phase {fase} of the roadmap."
+  },
+  "noEncontrado": {
+    "codigo": "404",
+    "titulo": "We couldn't find this page",
+    "descripcion": "The address may be misspelled, or the page may no longer exist.",
+    "volver": "Go to the dashboard"
+  },
+  "lineaPlazos": {
+    "encabezado": "Deadlines in business days",
+    "vencido": "Overdue"
+  },
+  "diseno": {
+    "titulo": "Design system",
+    "descripcion": "Internal page to review the design tokens. Only available in development.",
+    "colores": "Colors",
+    "tipografia": "Typography",
+    "titular": "Case file 0042-2026 · Labor claim",
+    "parrafo": "Onest for the whole interface: headings, forms, and tables. Amounts and dates use tabular figures.",
+    "cifras": "₡1,250,000.00 · 12/15/2026",
+    "controles": "Controls",
+    "botonPrimario": "Save client",
+    "botonSecundario": "Cancel",
+    "enlace": "View case file",
+    "estados": "Statuses",
+    "pagado": "Paid",
+    "porVencer": "Due soon",
+    "vencido": "Overdue",
+    "token": {
+      "fondo": "Background",
+      "superficie": "Surface",
+      "tinta": "Ink",
+      "tenue": "Secondary text",
+      "acento": "Accent",
+      "exito": "Success",
+      "alerta": "Warning",
+      "peligro": "Danger",
+      "regla": "Border",
+      "azul": "Blue",
+      "turquesa": "Teal",
+      "rosa": "Rose",
+      "ocre": "Ochre",
+      "oliva": "Olive",
+      "pizarra": "Slate"
+    },
+    "lineaPlazos": "Deadline timeline",
+    "lineaPlazosNota": "Fictional data. The dashboard uses the same component with real deadlines.",
+    "ejemplos": {
+      "prueba": "Submit documentary evidence",
+      "prevencion": "Answer court order",
+      "audiencia": "Preliminary hearing",
+      "apelacion": "File appeal",
+      "firma": "Sale deed signing",
+      "indice": "Send notarial index"
+    }
+  },
+  "comun": {
+    "guardando": "Saving…",
+    "guardado": "Changes saved.",
+    "cancelar": "Cancel",
+    "eliminar": "Delete",
+    "editar": "Edit",
+    "buscar": "Search",
+    "volver": "Back",
+    "sinDatos": "—",
+    "errores": {
+      "validacion": "Check the highlighted fields and try again.",
+      "servidor": "We couldn't save your changes. Try again in a moment.",
+      "permiso": "You don't have permission to make this change."
+    }
+  },
+  "cuentas": {
+    "salir": "Sign out",
+    "ingresar": {
+      "titulo": "Sign in to your law office",
+      "descripcion": "With your email and password, or with your Google account.",
+      "continuarConGoogle": "Continue with Google",
+      "aviso": "We only ask for your name, email and profile picture. We never post anything on your behalf.",
+      "error": "We couldn't sign you in. Try again.",
+      "queEs": "Case files, business-day deadlines, calendar, billing and notarial protocol for law offices in Costa Rica.",
+      "descripcionSinGoogle": "With your email and password.",
+      "errorEnlace": "That link was already used or has expired. If you just created your account, your email may already be confirmed: try signing in with your password."
+    },
+    "bienvenida": {
+      "titulo": "Welcome",
+      "saludo": "Welcome to JuriData",
+      "saludoNombre": "Hi, {nombre}",
+      "descripcion": "To get started, tell us your law office's name. You'll be its administrating lawyer, and we'll add sample workflow templates so you don't start from scratch.",
+      "nombreDespacho": "Law office name",
+      "nombreAyuda": "For example, the name you sign your filings with. You can change it later.",
+      "idiomaPlantillas": "Language of the sample templates",
+      "idiomaAyuda": "The templates are yours: edit them however you like.",
+      "crear": "Create my law office",
+      "errorNombre": "Enter a name with at least 2 characters.",
+      "errorServidor": "We couldn't create the law office. Try again."
+    },
+    "acceso": {
+      "correo": "Email",
+      "contrasena": "Password",
+      "nombre": "Full name",
+      "ingresar": "Sign in",
+      "ingresando": "Signing in…",
+      "olvide": "Forgot your password?",
+      "o": "or",
+      "sinCuenta": "Don't have an account yet?",
+      "conCuenta": "Already have an account?",
+      "crearCuenta": "Create an account",
+      "creando": "Creating the account…",
+      "tituloRegistro": "Create your account",
+      "descripcionRegistro": "Once it is created, you set up your law office. If you were invited to an office, sign in with Google using the invited email.",
+      "reglaContrasena": "At least 10 characters. A phrase of several words is easy to remember and hard to guess.",
+      "confirmaCorreo": "We sent you an email to confirm the account. Open the link, then sign in with your email and password.",
+      "tituloRecuperar": "Recover your password",
+      "descripcionRecuperar": "We'll send you a link to choose a new password.",
+      "enviarRecuperacion": "Send link",
+      "recuperacionEnviada": "If there is an account with that email, a link will arrive in a few minutes. After opening it, choose the new password in your profile.",
+      "volverIngresar": "Back to sign in",
+      "tituloContrasena": "Password",
+      "descripcionContrasena": "Choose a password to sign in with your email, even if you signed in with Google or a link.",
+      "contrasenaNueva": "New password",
+      "confirmarContrasena": "Repeat the password",
+      "guardarContrasena": "Save password",
+      "contrasenaGuardada": "Done. You can now sign in with your email and this password.",
+      "errores": {
+        "datos": "Check the email and password.",
+        "credenciales": "The email or password doesn't match.",
+        "sinConfirmar": "You haven't confirmed your email yet. Look for the confirmation message in your inbox.",
+        "contrasena": "The password needs at least 10 characters.",
+        "distintas": "The passwords don't match.",
+        "servidor": "We couldn't complete that. Try again in a few minutes.",
+        "limite": "Too many emails were sent in a short time. Wait a few minutes and try again."
+      },
+      "sinContrasenaAun": "If you signed in before with Google or an email link, your account has no password yet. Use “Forgot your password?” to create one.",
+      "yaExiste": "That email already has an account. If you never set a password (you signed in with Google or a link), create one with the recovery link.",
+      "crearContrasena": "Create or recover the password",
+      "descripcionRegistroSinGoogle": "Once it is created, you set up your law office."
+    }
+  },
+  "configuracion": {
+    "secciones": {
+      "etiqueta": "Settings sections",
+      "preferencias": "Preferences",
+      "perfil": "Profile",
+      "despacho": "Law office",
+      "equipo": "Team",
+      "areas": "Practice areas",
+      "diasInhabiles": "Non-working days",
+      "integraciones": "Integrations",
+      "tarifas": "Rates"
+    },
+    "preferencias": {
+      "idioma": "Language",
+      "idiomaAyuda": "Switches the whole interface instantly and is saved to your profile.",
+      "formatoHora": "Time format",
+      "hora12": "12-hour (2:30 PM)",
+      "hora24": "24-hour (14:30)",
+      "tema": "For now the app uses the light theme. A dark theme comes later.",
+      "guardar": "Save preferences"
+    },
+    "perfil": {
+      "correo": "Email",
+      "correoAyuda": "This is the email you sign in with. It can't be changed here.",
+      "nombre": "Full name",
+      "carne": "Bar Association ID",
+      "carneAyuda": "Shown on statements of account and in the notarial protocol.",
+      "notario": "I also practice as a notary",
+      "notarioAyuda": "Turns on the notarial protocol module.",
+      "guardar": "Save profile"
+    },
+    "despacho": {
+      "nombre": "Law office name",
+      "cedulaJuridica": "Corporate or personal ID number",
+      "cedulaJuridicaAyuda": "The one you invoice with.",
+      "direccion": "Address",
+      "telefono": "Phone",
+      "correo": "Law office email",
+      "guardar": "Save law office details",
+      "prefijo": "Case file prefix",
+      "prefijoAyuda": "Numbers look like this: EXP-2026-001.",
+      "diasRecordatorio": "Reminder days",
+      "diasRecordatorioAyuda": "How many days ahead the email reminder arrives.",
+      "tasaIva": "VAT on fees (%)",
+      "tasaIvaAyuda": "Applies to new charges. Earlier charges keep their rate."
+    },
+    "equipo": {
+      "miembros": "Members",
+      "tu": "(you)",
+      "administrador": "Administrating lawyer",
+      "rol": {
+        "abogado": "Lawyer",
+        "asistente": "Assistant",
+        "cliente": "Client"
+      },
+      "inactivo": "no access",
+      "editarAcceso": "Edit access",
+      "permisos": "Modules they can access",
+      "accesoActivo": "Can sign in to the law office",
+      "guardarAcceso": "Save access",
+      "invitar": "Invite an assistant",
+      "invitarAyuda": "When that person signs in with Google using this email, they join your law office automatically. Let them know yourself: the app doesn't send the email yet.",
+      "correo": "Assistant's Google email",
+      "enviarInvitacion": "Save invitation",
+      "pendientes": "Pending invitations",
+      "expira": "Expires {fecha}",
+      "anular": "Cancel invitation",
+      "invitarSinGoogle": "You can prepare the invitation now, but that person can only accept it by signing in with Google, and that sign-in isn't active in this Supabase project yet."
+    },
+    "integraciones": {
+      "calendar": "Google Calendar",
+      "calendarDescripcion": "Your hearings, appointments and deadlines show up in your Google Calendar, and what you change there comes back to the JuriData calendar.",
+      "conectar": "Connect Google Calendar",
+      "permisos": "Google will ask for permission to create a calendar named JuriData and manage its events. We don't read your other calendars.",
+      "noConfigurado": "The integration isn't configured on this server yet. Follow the steps in the initial setup guide.",
+      "conectadoOk": "Google Calendar is connected.",
+      "cuenta": "Google account",
+      "cuentaDesconocida": "Connected account",
+      "calendario": "Calendar",
+      "calendarioDedicado": "JuriData (its own calendar)",
+      "calendarioPrincipal": "Primary calendar",
+      "ultimaSincronizacion": "Last sync",
+      "nunca": "Not yet",
+      "sincronizar": "Sync now",
+      "desconectar": "Disconnect",
+      "comoFunciona": "Changes in JuriData are sent right away. Changes made in Google arrive every 15 minutes or when you press Sync now. Disconnecting revokes the permission and deletes the credentials; events already copied stay on both sides.",
+      "errorSincronizacion": "The last sync failed. Try again; if it keeps failing, disconnect and connect again.",
+      "errores": {
+        "estado": "The request expired or isn't valid. Try connecting again.",
+        "cancelado": "You cancelled the permission in Google. Nothing was connected.",
+        "sinRefresh": "Google didn't grant a lasting permission. Remove JuriData from your Google account's permissions and try again.",
+        "alcance": "The calendar permission wasn't granted. Tick the Google Calendar box when connecting.",
+        "servidor": "We couldn't save the connection. Try again.",
+        "google": "Google didn't respond as expected. Try again in a few minutes.",
+        "configuracion": "The integration isn't configured on this server yet."
+      }
+    },
+    "areas": {
+      "ayuda": "Practice areas group your workflow templates. Hiding an area doesn't delete its templates.",
+      "ocultar": "Hide",
+      "mostrar": "Show",
+      "nueva": "New practice area",
+      "agregar": "Add area"
+    },
+    "diasInhabiles": {
+      "ayuda": "Deadlines in business days skip weekends, statutory holidays and the days you add here: the Judiciary's collective vacation, office closures or holidays moved by law.",
+      "desde": "From",
+      "hasta": "To",
+      "hastaAyuda": "Leave it empty for a single day.",
+      "descripcion": "Reason",
+      "descripcionEjemplo": "Judiciary collective vacation",
+      "agregar": "Add non-working days",
+      "delDespacho": "Law office non-working days",
+      "ninguno": "You haven't added any non-working days yet.",
+      "quitar": "Remove",
+      "feriados": "Statutory holidays {anio}",
+      "feriadosAyuda": "Calculated automatically every year, including Holy Week. If a law moves a holiday, add the moved day above."
+    },
+    "tarifas": {
+      "ayuda": "Load the current fee and stamp tables to use them in the calculator. JuriData doesn't ship fixed tariffs: check the official source and update them when they change.",
+      "nombre": "Name",
+      "tipo": "Type",
+      "tipos": {
+        "honorarios": "Fees",
+        "timbres": "Stamps"
+      },
+      "minimo": "Minimum amount (₡)",
+      "tramos": "Brackets",
+      "tramosAyuda": "One bracket per line: from; to; percentage; fixed amount. Use * as the upper limit of the last bracket.",
+      "tramosEjemplo": "0; 1000000; 10; 0\n1000000; *; 5; 0",
+      "fuente": "Source and validity",
+      "fuenteAyuda": "For example: decree, publication date in La Gaceta.",
+      "guardar": "Save table",
+      "eliminar": "Delete table",
+      "nueva": "New table",
+      "crear": "Create table"
+    }
+  },
+  "clientes": {
+    "importar": "Import from CSV",
+    "nuevoCliente": "New client",
+    "nuevaContraparte": "New opposing party",
+    "vistas": "Clients or opposing parties",
+    "pestanas": {
+      "cliente": "Clients",
+      "contraparte": "Opposing parties"
+    },
+    "buscar": "Search",
+    "buscarPlaceholder": "Name or ID number",
+    "filtroTipo": "Type of person",
+    "todos": "All",
+    "fisicas": "Individuals",
+    "juridicas": "Legal entities",
+    "sinResultados": "No results for that search.",
+    "vacio": {
+      "cliente": "No clients yet. Add the first one or import them from a CSV.",
+      "contraparte": "No opposing parties yet. For example: the MEP, a municipality or the other side in a lawsuit."
+    },
+    "columnas": {
+      "nombre": "Name",
+      "identificacion": "ID",
+      "telefono": "Phone",
+      "canton": "Canton"
+    },
+    "tipoCorto": {
+      "fisica": "Individual",
+      "juridica": "Legal entity"
+    },
+    "editar": "Edit details",
+    "editarNombre": "Edit {nombre}",
+    "sinDato": "—",
+    "registrado": "Added",
+    "eliminar": "Delete person",
+    "eliminarAyuda": "Only the administrator can delete. This can't be undone.",
+    "formulario": {
+      "identificacion": "Identification",
+      "relacion": "This person is a",
+      "relaciones": {
+        "cliente": "Client",
+        "contraparte": "Opposing party"
+      },
+      "tipo": "Type of person",
+      "tipos": {
+        "fisica": "Individual",
+        "juridica": "Legal entity"
+      },
+      "tipoIdentificacion": "ID type",
+      "sinIdentificacion": "No ID",
+      "tiposIdentificacion": {
+        "cedula_fisica": "National ID (cédula)",
+        "cedula_juridica": "Corporate ID (cédula jurídica)",
+        "dimex": "DIMEX (resident ID)",
+        "nite": "NITE",
+        "pasaporte": "Passport",
+        "institucion": "Public institution"
+      },
+      "numero": "Number",
+      "consulta": {
+        "inactiva": "Once you type the full ID number, we look up the name with the Ministry of Finance.",
+        "buscando": "Looking up the name…",
+        "encontrada": "Name from the Ministry of Finance taxpayer registry. Please check it.",
+        "sin-resultado": "The Ministry of Finance doesn't have that number. Type the name yourself."
+      },
+      "nombre": "Full name or company name",
+      "conflictos": {
+        "titulo": "Possible conflict of interest: someone with that name or ID already exists.",
+        "detalle": " · {relacion} · {identificacion}"
+      },
+      "contacto": "Contact and address",
+      "telefono": "Phone",
+      "correo": "Email",
+      "provincia": "Province",
+      "canton": "Canton",
+      "distrito": "District",
+      "ubicacion": "Location",
+      "direccion": "Address details",
+      "ocupacion": "Occupation",
+      "notas": "Internal notes",
+      "notasAyuda": "Only the law office team can see them.",
+      "guardar": "Save",
+      "guardarDeTodasFormas": "Save anyway",
+      "errores": {
+        "nombre": "Enter the name.",
+        "identificacion": "The number doesn't match that ID type's format.",
+        "correo": "Check the email.",
+        "relacion": "Choose an option.",
+        "tipo": "Choose an option.",
+        "tipo_identificacion": "Choose an option.",
+        "telefono": "Check the phone number.",
+        "provincia": "Check the province.",
+        "canton": "Check the canton.",
+        "distrito": "Check the district.",
+        "direccion": "It's too long.",
+        "ocupacion": "It's too long.",
+        "notas": "It's too long."
+      },
+      "idioma": "Document language",
+      "idiomaAyuda": "Statements and emails are sent in this language.",
+      "idiomas": {
+        "es": "Spanish",
+        "en": "English"
+      }
+    },
+    "importacion": {
+      "instrucciones": "Upload a CSV file (comma or semicolon separated) with a header row. You'll see a preview before importing.",
+      "columnas": "nombre, identificacion, relacion (cliente or contraparte), tipo (fisica or juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "archivo": "CSV file",
+      "resumen": "{total} rows read, {validas} ready to import.",
+      "vistaPrevia": "Import preview",
+      "estado": "Status",
+      "nombre": "Name",
+      "identificacion": "ID",
+      "relacion": "Relationship",
+      "valida": "Ready",
+      "invalida": "Has errors",
+      "importar": "Import {total} rows",
+      "volver": "Back to clients",
+      "resultado": "{importadas} rows imported. {rechazadas} were skipped because of errors."
+    },
+    "expedientes": "Case files",
+    "nuevoExpediente": "Open case file",
+    "sinExpedientes": "No case files yet.",
+    "idioma": "Document language",
+    "idiomaAyuda": "The statement of account is issued in this language.",
+    "idiomas": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "noEliminable": "This person can't be deleted because they have case files. Close or archive the case files; the record is kept for reference.",
+    "errorEliminar": "We couldn't delete it. Try again."
+  },
+  "procesos": {
+    "nueva": "New template",
+    "nuevaAyuda": "Define the stages in the order they happen. Every case file created from this template follows them.",
+    "editar": "Edit template",
+    "editarNombre": "Edit {nombre}",
+    "sinArea": "No area",
+    "verArchivadas": "Show archived templates",
+    "verVigentes": "Show templates in use",
+    "vacio": "No templates yet. Create the first one.",
+    "vacioArchivadas": "No archived templates.",
+    "resumen": "{etapas, plural, one {# stage} other {# stages}} · version {version}",
+    "duplicar": "Duplicate",
+    "versionActual": "Version {version}",
+    "versionAnterior": "earlier version, read only",
+    "honorarios": "suggested fees {monto}",
+    "folio": "F. {numero}",
+    "plazoHabiles": "Deadline: {dias, plural, one {# business day} other {# business days}}",
+    "plazoNaturales": "Deadline: {dias, plural, one {# calendar day} other {# calendar days}}",
+    "sinPlazo": "No fixed deadline",
+    "camposTitulo": "Custom fields",
+    "historial": "Version history",
+    "versionN": "Version {version}",
+    "archivar": "Archive template",
+    "restaurar": "Use again",
+    "archivarAyuda": "An archived template isn't offered for new case files. Existing ones don't change.",
+    "tiposCampo": {
+      "texto": "Text",
+      "numero": "Number",
+      "fecha": "Date",
+      "lista": "List of options"
+    },
+    "editor": {
+      "datos": "General details",
+      "nombre": "Template name",
+      "errorNombre": "Enter a name.",
+      "descripcion": "Description",
+      "area": "Practice area",
+      "sinArea": "No area",
+      "honorarios": "Suggested fees (₡)",
+      "honorariosAyuda": "Optional. Proposed when creating the case file.",
+      "etapas": "Stages",
+      "etapasAyuda": "Each stage's deadline counts from when it starts. In business days, weekends, holidays and the office's non-working days are skipped.",
+      "errorEtapas": "The template needs at least one stage.",
+      "folio": "F. {numero}",
+      "etapaNombre": "Name of stage {numero}",
+      "errorNombreEtapa": "Enter the stage name.",
+      "plazo": "Deadline in days",
+      "tipoDias": "Type of days",
+      "diasHabiles": "Count business days only",
+      "tareas": "Tasks",
+      "tareasAyuda": "One per line.",
+      "nota": "Note for the team",
+      "subir": "Move up",
+      "bajar": "Move down",
+      "quitarEtapa": "Remove stage",
+      "agregarEtapa": "Add stage",
+      "campos": "Custom fields",
+      "camposAyuda": "Extra details each case file of this type asks for. For example: property number or the teacher's position.",
+      "campoEtiqueta": "Field name",
+      "campoTipo": "Type",
+      "campoOpciones": "Options",
+      "campoOpcionesAyuda": "Lists only. One per line.",
+      "campoRequerido": "Required",
+      "quitarCampo": "Remove field",
+      "agregarCampo": "Add field",
+      "guardar": "Save template",
+      "avisoVersion": "Saved as a new version. Existing case files keep theirs."
+    }
+  },
+  "plazos": {
+    "vencido": "Was due {fecha} ({dias, plural, one {# day} other {# days}} ago)",
+    "porVencer": "Due {fecha} ({dias, plural, =0 {that is today} one {in # day} other {in # days}})",
+    "aTiempo": "Due {fecha}",
+    "feriados": {
+      "anioNuevo": "New Year's Day",
+      "juevesSanto": "Holy Thursday",
+      "viernesSanto": "Good Friday",
+      "juanSantamaria": "Juan Santamaría Day",
+      "trabajador": "Labor Day",
+      "anexionNicoya": "Annexation of Nicoya",
+      "virgenAngeles": "Our Lady of the Angels",
+      "diaMadre": "Mother's Day",
+      "personaNegra": "Black Person's Day",
+      "independencia": "Independence Day",
+      "abolicionEjercito": "Army Abolition Day",
+      "navidad": "Christmas Day"
+    }
+  },
+  "recordatorios": {
+    "asunto": "Reminder: {titulo} ({fecha})",
+    "cuerpo": "Hello,\n\nThis is a reminder of this item on the {despacho} calendar:\n\n{titulo}\nDate: {fecha}\n\nSee the details in JuriData.\n\nThis email is sent automatically."
+  },
+  "expedientes": {
+    "buscar": "Search",
+    "buscarPlaceholder": "Title, internal number or court number",
+    "estado": "Status",
+    "estados": {
+      "activo": "Active",
+      "suspendido": "Suspended",
+      "cerrado": "Closed",
+      "archivado": "Archived"
+    },
+    "sinResultados": "No case files match.",
+    "vacio": "No case files with this status.",
+    "etapaActual": "Stage: {etapa}",
+    "sinDato": "—",
+    "legajo": "Dossier",
+    "folio": "F. {numero}",
+    "completadaEl": "Completed {fecha}",
+    "iniciada": "Started {fecha}",
+    "sinPlazo": "No fixed deadline",
+    "pendiente": "Pending",
+    "plazoHabiles": "{dias, plural, one {# business day} other {# business days}} deadline",
+    "plazoNaturales": "{dias, plural, one {# calendar day} other {# calendar days}} deadline",
+    "completarEtapa": "Complete stage",
+    "reabrir": "Reopen this stage",
+    "cliente": "Client",
+    "contraparte": "Opposing party",
+    "oficina": "Office",
+    "responsable": "Lawyer in charge",
+    "apertura": "Opened",
+    "honorarios": "Agreed fees",
+    "plantilla": "Template",
+    "plantillaVersion": "{nombre} (v{version})",
+    "cambiar": "Change",
+    "editarDatos": "Edit case file details",
+    "guardarDatos": "Save details",
+    "tituloCampo": "Title",
+    "numeroJudicial": "Court number",
+    "bitacora": {
+      "titulo": "Activity log",
+      "nueva": "New entry",
+      "placeholder": "What happened: filing submitted, ruling served, call with the client…",
+      "agregar": "Add to the log",
+      "interna": "Internal note (the client will never see it)",
+      "notaInterna": "Internal note"
+    },
+    "nuevo": {
+      "encabezado": "New case file",
+      "descripcion": "Choose the client and the template. The stages are copied into the case file and the first deadline starts running from the opening date.",
+      "titulo": "Title",
+      "tituloAyuda": "For example: Professional career salary differences.",
+      "cliente": "Client",
+      "contraparte": "Opposing party",
+      "sinContraparte": "No opposing party",
+      "plantilla": "Workflow template",
+      "responsable": "Lawyer in charge",
+      "numeroJudicial": "Court number",
+      "numeroJudicialAyuda": "Optional. You can add it later.",
+      "oficina": "Office",
+      "oficinaAyuda": "Court, tribunal or institution.",
+      "apertura": "Opening date",
+      "aperturaAyuda": "The first stage's deadline runs from here.",
+      "honorarios": "Agreed fees (₡)",
+      "camposPlantilla": "Template details",
+      "crear": "Create case file",
+      "errorCampo": "Check this field.",
+      "faltanClientes": "To open a case file you first need at least one client.",
+      "faltanPlantillas": "To open a case file you first need at least one workflow template.",
+      "crearCliente": "Add client",
+      "crearPlantilla": "Create template"
+    },
+    "cobros": "Billing",
+    "acuerdoHonorarios": "Fee agreement",
+    "estadoCuenta": "Statement of account",
+    "registrarCargo": "Add charge"
+  },
+  "agenda": {
+    "calculadora": "Deadline calculator",
+    "nuevoEvento": "New event",
+    "editarEvento": "Edit event",
+    "eliminarEvento": "Delete event",
+    "eventoDeEtapa": "This deadline was created by a case file stage.",
+    "verExpediente": "View case file",
+    "anterior": "Previous period",
+    "siguiente": "Next period",
+    "anteriorCorto": "Previous",
+    "siguienteCorto": "Next",
+    "hoy": "Today",
+    "vistas": "Calendar view",
+    "vista": {
+      "mes": "Month",
+      "semana": "Week",
+      "lista": "List"
+    },
+    "inhabil": "Non-working",
+    "masEventos": "{total} more",
+    "todoElDia": "All day",
+    "sinEventos": "No events in the next 60 days.",
+    "tipos": {
+      "audiencia": "Hearing",
+      "vencimiento": "Deadline",
+      "cita": "Appointment",
+      "firma": "Signing",
+      "otro": "Other"
+    },
+    "formulario": {
+      "titulo": "Title",
+      "tipo": "Type",
+      "fecha": "Date",
+      "todoElDia": "All day",
+      "horaInicio": "Start time",
+      "horaFin": "End time",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "lugar": "Location",
+      "notas": "Notes",
+      "guardar": "Save event"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Work out when a deadline expires. It uses Costa Rica's holidays and your office's non-working days. The start day doesn't count.",
+      "desde": "Service or start date",
+      "desdeAyuda": "The deadline starts running the next day.",
+      "dias": "Days",
+      "tipo": "Type of days",
+      "habiles": "Business",
+      "naturales": "Calendar",
+      "calcular": "Calculate due date",
+      "vence": "The deadline expires on",
+      "error": "Check the date and the number of days."
+    }
+  },
+  "cobros": {
+    "registrarCargo": "Add charge",
+    "registrarPago": "Record payment",
+    "guardarCargo": "Save charge",
+    "guardarPago": "Save payment",
+    "cargoDescripcion": "Fees (with VAT) or reimbursable expenses you bill to the client.",
+    "pagoDescripcion": "Record a full payment or a partial one.",
+    "calculadora": "Fee and stamp calculator",
+    "porCobrar": "Receivable in {moneda}",
+    "saldosPorCliente": "Balances by client",
+    "verTodos": "Also show zero balances",
+    "soloPendientes": "Show only outstanding balances",
+    "sinSaldos": "No outstanding balances.",
+    "cliente": "Client",
+    "clienteDesconocido": "Unnamed client",
+    "cargado": "Charged",
+    "pagado": "Paid",
+    "saldo": "Balance",
+    "tipos": {
+      "honorario": "Fees",
+      "gasto": "Reimbursable expense"
+    },
+    "metodos": {
+      "sinpe": "SINPE Móvil",
+      "transferencia": "Bank transfer",
+      "efectivo": "Cash",
+      "tarjeta": "Card",
+      "otro": "Other"
+    },
+    "formulario": {
+      "tipo": "Charge type",
+      "descripcion": "Description",
+      "descripcionEjemplo": "Fees for answering the complaint",
+      "cliente": "Client",
+      "elegirCliente": "Choose a client",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "fecha": "Date",
+      "moneda": "Currency",
+      "monedas": {
+        "CRC": "Colones (₡)",
+        "USD": "US dollars ($)"
+      },
+      "monto": "Amount",
+      "aplicaIva": "Add {tasa}% VAT",
+      "ivaAyuda": "Fees only. The amount you enter is the base before VAT.",
+      "metodo": "Payment method",
+      "referencia": "Reference",
+      "referenciaAyuda": "SINPE or transfer receipt number.",
+      "notas": "Notes"
+    },
+    "acuerdo": {
+      "titulo": "Fee agreement",
+      "volverExpediente": "Back to the case file",
+      "verEstadoCuenta": "View statement of account",
+      "tipo": "Agreement type",
+      "tipos": {
+        "fijo": "Flat fee",
+        "por_etapa": "Per stage",
+        "cuota_litis": "Contingency fee"
+      },
+      "tiposAyuda": {
+        "fijo": "One total amount for the whole case.",
+        "por_etapa": "An amount for each stage; write the breakdown in the notes.",
+        "cuota_litis": "A percentage of what is recovered in the case."
+      },
+      "monto": "Amount",
+      "montoAyuda": "For flat or per-stage fees.",
+      "porcentaje": "Percentage",
+      "porcentajeAyuda": "For contingency fees.",
+      "notas": "Terms",
+      "notasAyuda": "Payment schedule, retainers, what's included and what isn't.",
+      "guardar": "Save agreement"
+    },
+    "calculadoraPagina": {
+      "descripcion": "Work out fees and stamps with the tables your office configured.",
+      "sinTablas": "There are no rate tables yet.",
+      "configurarTablas": "Set up tables",
+      "monto": "Amount in dispute or base amount (₡)",
+      "montoAyuda": "The value of the transaction or the claim.",
+      "tablas": "Tables to apply",
+      "tipos": {
+        "honorarios": "Fees",
+        "timbres": "Stamps"
+      },
+      "calcular": "Calculate",
+      "error": "Check the amount and choose at least one table.",
+      "detalle": "Breakdown by bracket",
+      "tramo": "Bracket",
+      "base": "Base",
+      "porcentaje": "Percentage",
+      "resultado": "Result",
+      "rango": "From {desde} to {hasta}",
+      "desdeSinTope": "Over {desde}",
+      "minimoAplicado": "The table's minimum amount was applied.",
+      "total": "Total",
+      "advertencia": "Estimate based on the tables loaded in Settings. Make sure they're current."
+    }
+  },
+  "estadoCuenta": {
+    "titulo": "Statement of account",
+    "imprimir": "Print or save PDF",
+    "imprimirOGuardar": "Print or save as PDF",
+    "volver": "Back",
+    "filtrarExpediente": "Filter by case file",
+    "todosLosExpedientes": "All",
+    "sinMovimientos": "No transactions yet.",
+    "saldoActual": "Balance",
+    "saldoPendiente": "Balance due",
+    "saldoAFavor": "Credit in the client's favor",
+    "moneda": {
+      "CRC": "Colones",
+      "USD": "US dollars"
+    },
+    "fecha": "Date",
+    "concepto": "Description",
+    "cargo": "Charge",
+    "abono": "Payment",
+    "saldo": "Balance",
+    "acciones": "Actions",
+    "anular": "Void",
+    "incluyeIva": "Includes {iva} VAT",
+    "gastoReembolsable": "Reimbursable expense",
+    "pago": {
+      "sinpe": "SINPE Móvil payment",
+      "transferencia": "Bank transfer payment",
+      "efectivo": "Cash payment",
+      "tarjeta": "Card payment",
+      "otro": "Payment"
+    },
+    "emitido": "Issued {fecha}",
+    "cliente": "Client",
+    "identificacion": "ID number",
+    "expediente": "Case file",
+    "pie": "This statement is not an electronic invoice. If you have questions about any item, please contact the office."
+  },
+  "reportes": {
+    "advertencia": "Support report. Check with your accountant before filing.",
+    "gastosDelDespacho": "Office expenses",
+    "anio": "Year",
+    "ivaMensual": "Monthly VAT summary in {moneda}",
+    "dolaresAyuda": "The tax authority takes returns in colones: convert these amounts with the Central Bank's reference exchange rate.",
+    "exportarCsv": "Export to CSV (Excel)",
+    "exportarAnual": "Export annual summary to CSV (Excel)",
+    "mes": "Month",
+    "moneda": "Currency",
+    "total": "Total",
+    "renta": "Annual summary for income tax",
+    "rentaAyuda": "Fee income, amounts collected and office expenses for the year, as a basis for the D-101 return.",
+    "columnasExplicadas": "What each column means",
+    "columnas": {
+      "honorarios": "Fees",
+      "ivaCobrado": "VAT charged",
+      "reembolsables": "Reimbursables",
+      "cobrado": "Collected",
+      "gastos": "Expenses",
+      "ivaSoportado": "VAT paid",
+      "ivaNeto": "Net VAT"
+    },
+    "explicacion": {
+      "honorarios": "Pre-VAT base of the fees charged in the month.",
+      "ivaCobrado": "VAT on those fees (output tax).",
+      "reembolsables": "Expenses billed to the client that carry no office VAT.",
+      "cobrado": "Payments received in the month, for any charge.",
+      "gastos": "Office expenses, before VAT.",
+      "ivaSoportado": "VAT paid on those expenses (input tax).",
+      "ivaNeto": "VAT charged minus VAT paid: the approximate basis for form D-150."
+    },
+    "gastos": {
+      "descripcionPagina": "Rent, utilities, stationery and other office expenses, with the VAT you paid.",
+      "volver": "Back to reports",
+      "nuevo": "Add expense",
+      "guardar": "Save expense",
+      "fecha": "Date",
+      "proveedor": "Supplier",
+      "descripcion": "Description",
+      "categoria": "Category",
+      "categorias": {
+        "general": "General",
+        "alquiler": "Rent",
+        "servicios": "Utilities",
+        "papeleria": "Stationery",
+        "timbres": "Stamps and fiscal duties",
+        "transporte": "Transport",
+        "tecnologia": "Technology"
+      },
+      "moneda": "Currency",
+      "monto": "Amount before VAT",
+      "montoAyuda": "As shown on the electronic invoice.",
+      "iva": "VAT paid",
+      "comprobante": "Receipt no.",
+      "delAnio": "Expenses in {anio}",
+      "vacio": "No expenses recorded this year.",
+      "acciones": "Actions",
+      "eliminar": "Delete"
+    }
+  },
+  "legal": {
+    "etiqueta": "Legal documents",
+    "volver": "Back",
+    "actualizado": "Last updated: {fecha}",
+    "contacto": "For questions about these documents or your data, write to",
+    "privacidad": {
+      "titulo": "Privacy policy",
+      "fecha": "December 30, 2026",
+      "secciones": [
+        {
+          "titulo": "What JuriData is",
+          "parrafos": [
+            "JuriData is a web application for law and notary offices in Costa Rica. Each office manages its own clients, case files, calendar, billing and notarial protocol."
+          ]
+        },
+        {
+          "titulo": "Who is responsible for each piece of data",
+          "parrafos": [
+            "Client and case file data is entered by each office, which is the controller of that database under Costa Rica's Law 8968 on the Protection of Personal Data. JuriData stores and processes it on the office's behalf and only to provide the service.",
+            "Your own account data (your Google name, email and photo) is processed by JuriData so you can sign in and work in your office."
+          ]
+        },
+        {
+          "titulo": "What data we collect",
+          "parrafos": [
+            "From your Google account: name, email address and profile photo, which Google provides when you sign in.",
+            "What you or your office enter: clients, opposing parties, case files, log entries, events, charges, expenses and deeds.",
+            "If you connect Google Calendar: the events in the JuriData calendar the app creates in your account, and the changes you make to them.",
+            "Strictly necessary cookies: the session and your chosen language. We don't use advertising or analytics cookies."
+          ]
+        },
+        {
+          "titulo": "How we use it",
+          "parrafos": [
+            "To provide the service: show and store your office's information, calculate deadlines, send reminders and sync your calendar.",
+            "We don't sell data, use it for advertising or share it with third parties, except the infrastructure providers needed to run the app."
+          ]
+        },
+        {
+          "titulo": "Use of Google data",
+          "parrafos": [
+            "JuriData's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
+            "The Google Calendar permission is optional and separate from sign-in. JuriData only creates and manages events in its own calendar named JuriData; it doesn't read your other calendars. You can disconnect it in Settings → Integrations, at which point we revoke the permission and delete the credentials."
+          ]
+        },
+        {
+          "titulo": "Where it is stored and how it is protected",
+          "parrafos": [
+            "Information is stored on Supabase servers (database and authentication) and the application is served from Netlify. These providers may be located outside Costa Rica.",
+            "Each office can only see its own data: the database enforces row-level access rules. Google credentials are stored encrypted and never sent to the browser. All traffic is encrypted over HTTPS."
+          ]
+        },
+        {
+          "titulo": "How long we keep it",
+          "parrafos": [
+            "For as long as the office keeps its account active. If the office asks to close it, we delete its data within 30 days, except what the law requires us to keep."
+          ]
+        },
+        {
+          "titulo": "Your rights",
+          "parrafos": [
+            "You can request access to, correction, update or deletion of your personal data. If you are a client of an office that uses JuriData, send your request to that office, which is the controller of your data."
+          ]
+        },
+        {
+          "titulo": "Changes to this policy",
+          "parrafos": [
+            "If we change this policy, we'll publish the new version on this page with its update date."
+          ]
+        }
+      ]
+    },
+    "terminos": {
+      "titulo": "Terms of use",
+      "fecha": "December 30, 2026",
+      "secciones": [
+        {
+          "titulo": "Acceptance",
+          "parrafos": [
+            "By creating an account or using JuriData you accept these terms. If you accept them on behalf of an office, you state that you have the authority to do so."
+          ]
+        },
+        {
+          "titulo": "The service",
+          "parrafos": [
+            "JuriData offers tools to manage clients, case files, deadlines, calendar, billing, support reports and the notarial protocol. Features may change over time."
+          ]
+        },
+        {
+          "titulo": "Professional responsibility",
+          "parrafos": [
+            "JuriData is a support tool. Deadline calculations, reminders, fee and stamp calculators, tax reports and the notarial index don't replace professional judgment or review of current law. Always check deadlines and amounts before acting or filing.",
+            "Tax reports are for support only: returns are filed in the Ministry of Finance's official systems and should be reviewed with an accountant."
+          ]
+        },
+        {
+          "titulo": "Your account and your data",
+          "parrafos": [
+            "You're responsible for what is entered in your office, for having a legal basis to process your clients' data and for giving access only to authorized people.",
+            "Your office's data belongs to you. You can ask for a full copy or its deletion at any time."
+          ]
+        },
+        {
+          "titulo": "Acceptable use",
+          "parrafos": [
+            "Don't use JuriData for unlawful activities, to try to access other offices' data or to interfere with the service."
+          ]
+        },
+        {
+          "titulo": "Availability",
+          "parrafos": [
+            "We do our best to keep the service available and backed up, but it is provided as is, without a guarantee of uninterrupted operation."
+          ]
+        },
+        {
+          "titulo": "Intellectual property",
+          "parrafos": [
+            "JuriData's code and design belong to its author, all rights reserved. Using the app grants no license to the code."
+          ]
+        },
+        {
+          "titulo": "Changes and governing law",
+          "parrafos": [
+            "We may update these terms; the current version is the one published on this page. They are governed by the laws of the Republic of Costa Rica."
+          ]
+        }
+      ]
+    }
+  },
+  "protocolo": {
+    "nuevaEscritura": "Record deed",
+    "enTomo": "Volume {tomo} · {folios} folios",
+    "sinTomoAbierto": "You don't have an open volume. Open one to record deeds.",
+    "recientes": "Recent deeds",
+    "sinEscrituras": "No deeds yet.",
+    "numeroCorto": "No. {numero}",
+    "ubicacion": "{fecha} · volume {tomo}, folios {desde} to {hasta}",
+    "tomoFolio": "Vol. {tomo}, f. {desde}–{hasta}",
+    "noPaso": "Not executed",
+    "marcarNoPaso": "Mark as not executed",
+    "tomos": "Volumes",
+    "tomo": "Volume {numero}",
+    "cerrado": "Closed",
+    "cerrarTomo": "Close volume",
+    "abrirTomo": "Open volume",
+    "numeroTomo": "Volume number",
+    "fechaApertura": "Opening date",
+    "totalFolios": "Folios in the volume",
+    "escritura": {
+      "numero": "Deed number {numero}",
+      "fecha": "Date",
+      "hora": "Time",
+      "folioInicio": "First folio",
+      "folioFin": "Last folio",
+      "acto": "Act or contract",
+      "actoEjemplo": "Real estate sale",
+      "otorgantes": "Grantors",
+      "otorgantesAyuda": "Names and particulars, separated by semicolons.",
+      "cliente": "Client",
+      "sinCliente": "No client",
+      "expediente": "Case file",
+      "sinExpediente": "No case file",
+      "cuantia": "Value",
+      "honorarios": "Fees",
+      "timbres": "Stamps",
+      "notas": "Notes",
+      "asentar": "Record deed",
+      "asentada": "Deed recorded.",
+      "reglas": {
+        "consecutivo": "Another deed took that number. Reload the page to see the next one.",
+        "folio": "The first folio can't come before the previous deed's last folio.",
+        "fecha": "The date can't be earlier than the previous deed's.",
+        "cerrado": "The volume is closed. Open a new one.",
+        "excede": "The last folio exceeds the volume's folios."
+      }
+    },
+    "indice": {
+      "titulo": "Notarial index",
+      "ayuda": "Filed on the National Archive's INDEX platform within five business days after the 15th and the last day of each month.",
+      "alDia": "All recent indexes are marked as filed.",
+      "primeraDe": "1st half of {mes}",
+      "segundaDe": "2nd half of {mes}",
+      "venceEl": "Due {fecha}",
+      "vencioEl": "Was due {fecha}",
+      "periodo": "From {desde} to {hasta}",
+      "navegar": "Change period",
+      "volver": "Back to the protocol",
+      "anterior": "Previous period",
+      "siguiente": "Next period",
+      "presentadoEl": "Filed {fecha}",
+      "exportar": "Export to CSV",
+      "comprobante": "Receipt no.",
+      "marcarPresentado": "Mark as filed",
+      "desmarcar": "Unmark",
+      "ayudaPresentacion": "The CSV is a working draft. Check the current format on the INDEX platform before filing. If you executed no deeds in the period, a blank index must still be filed.",
+      "sinEscrituras": "No deeds in this period.",
+      "sinCuantia": "No value",
+      "columnas": {
+        "numero": "Number",
+        "fecha": "Date",
+        "hora": "Time",
+        "tomo": "Volume",
+        "tomoFolio": "Volume and folios",
+        "folioInicio": "First folio",
+        "folioFin": "Last folio",
+        "acto": "Act or contract",
+        "otorgantes": "Grantors",
+        "moneda": "Currency",
+        "cuantia": "Value",
+        "estado": "Status"
+      },
+      "estados": {
+        "autorizada": "Executed",
+        "no_paso": "Not executed"
+      }
+    }
+  },
+  "escritorio": {
+    "saludo": "Good day, {nombre}",
+    "saludoSinNombre": "Good day",
+    "nuevoEvento": "New event",
+    "nuevoExpediente": "New case file",
+    "verAgenda": "View calendar",
+    "porCobrar": "Receivable",
+    "sinSaldos": "No outstanding balances.",
+    "verCobros": "View billing",
+    "indices": "Pending notarial indexes",
+    "verProtocolo": "View protocol",
+    "sinExpedientes": "No active case files.",
+    "sinEtapa": "No pending stage",
+    "plazos": "Deadlines and appointments",
+    "sinPlazos": "No deadlines or appointments in the coming business days.",
+    "masPlazos": "{n, plural, one {# more deadline does not fit here.} other {# more deadlines do not fit here.}}",
+    "verVencidos": "{n, plural, one {# overdue deadline} other {# overdue deadlines}}",
+    "todoAlDia": "No overdue deadlines",
+    "venceHoy": "{n, plural, one {# due today} other {# due today}}",
+    "rango": "from {inicio} to {fin}",
+    "cuando": "{dia}, {hora}",
+    "recientes": "Recently active case files",
+    "verTodos": "{n, plural, one {View the case file} other {View all # case files}}",
+    "cliente": "Client",
+    "area": "Area",
+    "avance": "Progress",
+    "etapa": "Stage",
+    "responsable": "Lead",
+    "avanceDe": "{hechas} of {total} stages",
+    "clientesConSaldo": "{n, plural, one {# client with a balance} other {# clients with a balance}}",
+    "cobradoPorMes": "Collected per month, in colones",
+    "sinTitular": "Office"
+  }
+}

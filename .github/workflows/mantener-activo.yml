@@ -1,0 +1,32 @@
+# El plan gratuito de Supabase pausa un proyecto tras 7 días sin actividad.
+# Este workflow hace una consulta liviana cada 3 días para mantenerlo activo.
+# Requiere los secretos SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY (valores
+# públicos, los mismos de NEXT_PUBLIC_*). Sin ellos, el job no hace nada.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "17 9 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Consultar la API de Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Faltan SUPABASE_URL o SUPABASE_PUBLISHABLE_KEY; no se hace nada."
+            exit 0
+          fi
+          # latido() es una función sin datos (migración de la fase 6) que solo devuelve la hora.
+          curl --fail --silent --show-error --max-time 30 -X POST \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Content-Type: application/json" \
+            "$SUPABASE_URL/rest/v1/rpc/latido" > /dev/null
+          echo "Supabase respondió."
