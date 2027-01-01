@@ -68,19 +68,19 @@ Design goals:
 1. **The lawyer models the work, not the developer.** Workflows are data, not code. Each office builds and versions its own process templates.
 2. **Zero manual database work.** Anyone with a Google account can sign up and set up an office from the UI. All schema changes ship as versioned migrations.
 3. **Confidentiality first.** Client data is protected by row-level security, encrypted tokens, and strict secret hygiene in a public repository.
-4. **Professional, not generic.** An editorial design system inspired by legal paper and notarial ink, instead of a stock dashboard template.
+4. **Professional, not generic.** A design system built around a timeline of business-day deadlines, instead of a stock dashboard template.
 
 ## Features
 
 ### Foundations
 
-| Feature                                                                                                            | Status  |
-| ------------------------------------------------------------------------------------------------------------------ | ------- |
-| Spanish and English interface, switchable instantly without a page reload                                          | ✅ Done |
-| "Sober editorial" design system: legal-paper palette, Spectral and Public Sans, WCAG AA contrast verified by tests | ✅ Done |
-| Responsive layout with a "spine" sidebar, mobile menu, skip link, and keyboard navigation                          | ✅ Done |
-| Secret scanning in a pre-commit hook and in CI; security headers                                                   | ✅ Done |
-| CI on every pull request: format, lint, type check, unit and end-to-end tests, build                               | ✅ Done |
+| Feature                                                                                                                    | Status  |
+| -------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Spanish and English interface, switchable instantly without a page reload                                                  | ✅ Done |
+| "Deadline timeline" design system: layered light surfaces, Onest, practice-area colors, WCAG AA contrast verified by tests | ✅ Done |
+| Responsive layout with a "spine" sidebar, mobile menu, skip link, and keyboard navigation                                  | ✅ Done |
+| Secret scanning in a pre-commit hook and in CI; security headers                                                           | ✅ Done |
+| CI on every pull request: format, lint, type check, unit and end-to-end tests, build                                       | ✅ Done |
 
 > The module pages exist as empty placeholders that say which phase delivers them.
 
@@ -210,17 +210,17 @@ Key decisions (recorded as ADRs in [`docs/adr/`](docs/adr/) as they are made; so
 
 ## Tech stack
 
-| Layer                | Technology                                                                    |
-| -------------------- | ----------------------------------------------------------------------------- |
-| Framework            | Next.js 16 (App Router), React 19, TypeScript (strict)                        |
-| Styling              | Tailwind CSS v4 with custom design tokens; Spectral and Public Sans typefaces |
-| Data and auth        | Supabase: Postgres, Row Level Security, Auth (Google), Storage                |
-| Forms and validation | React Hook Form, Zod                                                          |
-| Internationalization | next-intl                                                                     |
-| Dates                | date-fns                                                                      |
-| Testing              | Vitest (unit; RLS from Phase 1), Playwright (end-to-end)                      |
-| CI/CD                | GitHub Actions, gitleaks, Dependabot                                          |
-| Hosting              | Netlify (free tier)                                                           |
+| Layer                | Technology                                                                   |
+| -------------------- | ---------------------------------------------------------------------------- |
+| Framework            | Next.js 16 (App Router), React 19, TypeScript (strict)                       |
+| Styling              | Tailwind CSS v4 with custom design tokens; Onest typeface and Phosphor icons |
+| Data and auth        | Supabase: Postgres, Row Level Security, Auth (Google), Storage               |
+| Forms and validation | React Hook Form, Zod                                                         |
+| Internationalization | next-intl                                                                    |
+| Dates                | date-fns                                                                     |
+| Testing              | Vitest (unit; RLS from Phase 1), Playwright (end-to-end)                     |
+| CI/CD                | GitHub Actions, gitleaks, Dependabot                                         |
+| Hosting              | Netlify (free tier)                                                          |
 
 The project runs entirely on free tiers.
 
@@ -330,13 +330,13 @@ docs/                  roadmap, phase specs, ADRs, glossary, setup guide
 
 > All screenshots use fictional data. Module screens are added as each phase ships.
 
-| Base layout (Spanish)                                                              | Same page in English                                                |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![JuriData base layout in Spanish, with the spine sidebar](docs/img/layout-es.png) | ![The same page after switching to English](docs/img/layout-en.png) |
+| Base layout (Spanish)                                                             | Same page in English                                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![JuriData base layout in Spanish, with the icon sidebar](docs/img/layout-es.png) | ![The same page after switching to English](docs/img/layout-en.png) |
 
-| Design system tokens                                                     | Mobile menu                                        |
-| ------------------------------------------------------------------------ | -------------------------------------------------- |
-| ![Color tokens, typography, controls, and statuses](docs/img/diseno.png) | ![Mobile navigation menu](docs/img/menu-movil.png) |
+| Design system tokens                                                                        | Mobile menu                                        |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| ![Deadline timeline, color tokens, typography, controls, and statuses](docs/img/diseno.png) | ![Mobile navigation menu](docs/img/menu-movil.png) |
 
 ## License
 

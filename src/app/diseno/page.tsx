@@ -1,18 +1,48 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { LineaDePlazos } from "@/features/plazos/LineaDePlazos";
 
 // Página interna para revisar el sistema de diseño. En producción responde 404.
 const TOKENS = [
-  "papel",
-  "lomo",
+  "fondo",
+  "superficie",
   "tinta",
+  "tenue",
   "acento",
-  "sepia",
   "exito",
   "alerta",
   "peligro",
   "regla",
+  "laboral",
+  "contencioso",
+  "amparo",
+  "notarial",
+] as const;
+
+// Días hábiles de marzo de 2027 y plazos ficticios para mostrar la línea.
+const DIAS_EJEMPLO = [10, 11, 12, 15, 16, 17, 18, 19, 22];
+const EJEMPLOS = [
+  { clave: "prueba", titular: "Quesada Mora", area: "amparo", inicio: 0, fin: 2 },
+  { clave: "prevencion", titular: "Rojas Méndez", area: "laboral", inicio: 2, fin: 4 },
+  {
+    clave: "audiencia",
+    titular: "Vargas Solís",
+    area: "contencioso",
+    inicio: 5,
+    fin: 5,
+    hora: "9:00",
+  },
+  { clave: "apelacion", titular: "Chaves Urbina", area: "laboral", inicio: 2, fin: 6 },
+  {
+    clave: "firma",
+    titular: "Inversiones Tres Ríos",
+    area: "notarial",
+    inicio: 7,
+    fin: 7,
+    hora: "14:00",
+  },
+  { clave: "indice", titular: "Archivo Notarial", area: "notarial", inicio: 4, fin: 8 },
 ] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,16 +53,40 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PaginaDiseno() {
   if (process.env.NODE_ENV === "production") notFound();
   const t = await getTranslations("diseno");
+  const formato = await getFormatter();
+  const dias = DIAS_EJEMPLO.map((dia) =>
+    formato.dateTime(new Date(Date.UTC(2027, 2, dia)), {
+      weekday: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }),
+  );
 
   return (
-    <main className="mx-auto max-w-4xl space-y-12 px-6 py-12">
+    <main className="bg-superficie mx-auto min-h-dvh max-w-6xl space-y-12 px-4 py-10 md:px-8">
       <header className="border-regla border-b pb-6">
-        <h1 className="font-serif text-4xl font-medium">{t("titulo")}</h1>
-        <p className="text-sepia mt-3">{t("descripcion")}</p>
+        <h1 className="text-3xl font-semibold tracking-tight">{t("titulo")}</h1>
+        <p className="text-tenue mt-3">{t("descripcion")}</p>
       </header>
 
+      <section aria-labelledby="linea-plazos">
+        <h2 id="linea-plazos" className="text-lg font-semibold">
+          {t("lineaPlazos")}
+        </h2>
+        <p className="text-tenue mt-1 mb-4">{t("lineaPlazosNota")}</p>
+        <LineaDePlazos
+          dias={dias}
+          hoy={4}
+          plazos={EJEMPLOS.map(({ clave, ...plazo }) => ({
+            ...plazo,
+            id: clave,
+            actuacion: t(`ejemplos.${clave}`),
+          }))}
+        />
+      </section>
+
       <section aria-labelledby="colores">
-        <h2 id="colores" className="font-serif text-2xl font-medium">
+        <h2 id="colores" className="text-lg font-semibold">
           {t("colores")}
         </h2>
         <ul className="divide-regla mt-4 divide-y">
@@ -46,7 +100,7 @@ export default async function PaginaDiseno() {
                   style={{ backgroundColor: `var(${variable})` }}
                 />
                 <span className="flex-1">{t(`token.${token}`)}</span>
-                <code className="text-sepia text-sm">{variable}</code>
+                <code className="text-tenue text-sm">{variable}</code>
               </li>
             );
           })}
@@ -54,28 +108,28 @@ export default async function PaginaDiseno() {
       </section>
 
       <section aria-labelledby="tipografia" className="space-y-3">
-        <h2 id="tipografia" className="font-serif text-2xl font-medium">
+        <h2 id="tipografia" className="text-lg font-semibold">
           {t("tipografia")}
         </h2>
-        <p className="font-serif text-3xl">{t("titular")}</p>
+        <p className="text-2xl font-semibold tracking-tight">{t("titular")}</p>
         <p className="max-w-prose">{t("parrafo")}</p>
-        <p className="font-serif text-2xl tabular-nums">{t("cifras")}</p>
+        <p className="text-2xl font-semibold tabular-nums">{t("cifras")}</p>
       </section>
 
       <section aria-labelledby="controles" className="space-y-4">
-        <h2 id="controles" className="font-serif text-2xl font-medium">
+        <h2 id="controles" className="text-lg font-semibold">
           {t("controles")}
         </h2>
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
-            className="bg-acento text-papel rounded-control px-4 py-2 font-semibold"
+            className="bg-tinta text-superficie rounded-control min-h-11 px-4 font-medium"
           >
             {t("botonPrimario")}
           </button>
           <button
             type="button"
-            className="border-regla rounded-control border px-4 py-2 font-semibold"
+            className="bg-superficie rounded-control shadow-control min-h-11 px-4 font-medium"
           >
             {t("botonSecundario")}
           </button>
@@ -86,7 +140,7 @@ export default async function PaginaDiseno() {
       </section>
 
       <section aria-labelledby="estados" className="space-y-2">
-        <h2 id="estados" className="font-serif text-2xl font-medium">
+        <h2 id="estados" className="text-lg font-semibold">
           {t("estados")}
         </h2>
         <p className="text-exito font-semibold">{t("pagado")}</p>

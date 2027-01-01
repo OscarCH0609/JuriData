@@ -60,7 +60,6 @@
     }
   },
   "pagina": {
-    "folio": "Phase {fase}",
     "disponibleEnFase": "This module arrives in phase {fase} of the roadmap."
   },
   "noEncontrado": {
@@ -69,13 +68,20 @@
     "descripcion": "The address may be misspelled, or the page may no longer exist.",
     "volver": "Go to the dashboard"
   },
+  "plazos": {
+    "encabezado": "Deadlines in business days",
+    "hoy": "Today",
+    "vencido": "Overdue",
+    "rango": "from {inicio} to {fin}",
+    "cita": "{dia}, {hora}"
+  },
   "diseno": {
     "titulo": "Design system",
     "descripcion": "Internal page to review the design tokens. Only available in development.",
     "colores": "Colors",
     "tipografia": "Typography",
     "titular": "Case file 0042-2026 · Labor claim",
-    "parrafo": "Public Sans for the interface: text, forms, and tables. Amounts and dates use tabular figures.",
+    "parrafo": "Onest for the whole interface: headings, forms, and tables. Amounts and dates use tabular figures.",
     "cifras": "₡1,250,000.00 · 12/15/2026",
     "controles": "Controls",
     "botonPrimario": "Save client",
@@ -86,15 +92,29 @@
     "porVencer": "Due soon",
     "vencido": "Overdue",
     "token": {
-      "papel": "Bond paper",
-      "lomo": "Spine paper",
+      "fondo": "Background",
+      "superficie": "Surface",
       "tinta": "Ink",
-      "acento": "Notarial ink",
-      "sepia": "Sepia",
-      "exito": "Green",
-      "alerta": "Amber",
-      "peligro": "Brick red",
-      "regla": "Rule"
+      "tenue": "Secondary text",
+      "acento": "Accent",
+      "exito": "Success",
+      "alerta": "Warning",
+      "peligro": "Danger",
+      "regla": "Border",
+      "laboral": "Labor",
+      "contencioso": "Administrative",
+      "amparo": "Amparo",
+      "notarial": "Notarial"
+    },
+    "lineaPlazos": "Deadline timeline",
+    "lineaPlazosNota": "Fictional data. It will connect to case files once the calendar exists.",
+    "ejemplos": {
+      "prueba": "Submit documentary evidence",
+      "prevencion": "Answer court order",
+      "audiencia": "Preliminary hearing",
+      "apelacion": "File appeal",
+      "firma": "Sale deed signing",
+      "indice": "Send notarial index"
     }
   }
 }

@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   devIndicators: false,
+  experimental: { optimizePackageImports: ["@phosphor-icons/react"] },
   async headers() {
     return [{ source: "/:path*", headers: encabezadosDeSeguridad }];
   },

@@ -30,7 +30,7 @@ Alcance:
 - Husky + lint-staged + **gitleaks** en pre-commit. GitHub Actions en cada PR: lint, typecheck, test, build y gitleaks. Dependabot.
 - Explicale a Óscar cómo activar en GitHub: protección de la rama `main`, _secret scanning_ y _push protection_ (gratis en repos públicos).
 - `next-intl` configurado sin prefijo en la URL, con `messages/es.json` y `messages/en.json`, el test de claves faltantes y `docs/glosario.md`.
-- Tokens de diseño, fuentes Spectral y Public Sans, y layout base: barra lateral tipo lomo, páginas vacías por módulo y un selector de idioma temporal en la barra lateral (en la fase 1 se muda a Configuración).
+- Tokens de diseño, fuente Onest, iconos Phosphor y layout base (ver ADR 0006): barra lateral con iconos, páginas vacías por módulo y un selector de idioma temporal en la barra lateral (en la fase 1 se muda a Configuración).
 - Deploy en **Netlify** (plan gratuito) conectado al repo, con deploy previews por PR.
 - README en inglés a partir del borrador del kit, marcando qué está implementado y qué está planeado.
 

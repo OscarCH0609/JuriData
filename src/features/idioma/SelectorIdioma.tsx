@@ -15,31 +15,33 @@ export function SelectorIdioma() {
   const [pendiente, iniciarTransicion] = useTransition();
 
   return (
-    <div role="group" aria-label={t("etiqueta")} className="flex items-center gap-1">
-      <span className="text-sepia mr-2 text-sm">{t("etiqueta")}</span>
-      {IDIOMAS.map((idioma) => {
-        const activo = idioma === idiomaActual;
-        return (
-          <button
-            key={idioma}
-            type="button"
-            lang={idioma}
-            aria-pressed={activo}
-            aria-label={t(`nombre.${idioma}`)}
-            disabled={pendiente}
-            onClick={() => {
-              if (!activo) iniciarTransicion(() => cambiarIdioma(idioma));
-            }}
-            className={
-              activo
-                ? "bg-acento text-papel rounded-control px-2 py-1 text-xs font-semibold"
-                : "text-tinta hover:bg-papel rounded-control px-2 py-1 text-xs font-semibold disabled:opacity-60"
-            }
-          >
-            {t(`corto.${idioma}`)}
-          </button>
-        );
-      })}
+    <div role="group" aria-label={t("etiqueta")} className="flex items-center justify-between">
+      <span className="text-tenue text-sm">{t("etiqueta")}</span>
+      <div className="bg-tinta/6 rounded-control flex p-0.5">
+        {IDIOMAS.map((idioma) => {
+          const activo = idioma === idiomaActual;
+          return (
+            <button
+              key={idioma}
+              type="button"
+              lang={idioma}
+              aria-pressed={activo}
+              aria-label={t(`nombre.${idioma}`)}
+              disabled={pendiente}
+              onClick={() => {
+                if (!activo) iniciarTransicion(() => cambiarIdioma(idioma));
+              }}
+              className={
+                activo
+                  ? "bg-superficie text-tinta shadow-control rounded-md px-2.5 py-1 text-xs font-semibold"
+                  : "text-tenue hover:text-tinta rounded-md px-2.5 py-1 text-xs font-semibold disabled:opacity-60"
+              }
+            >
+              {t(`corto.${idioma}`)}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -60,7 +60,6 @@
     }
   },
   "pagina": {
-    "folio": "Fase {fase}",
     "disponibleEnFase": "Este módulo llega en la fase {fase} de la hoja de ruta."
   },
   "noEncontrado": {
@@ -69,13 +68,20 @@
     "descripcion": "Puede que la dirección esté mal escrita o que la página ya no exista.",
     "volver": "Ir al escritorio"
   },
+  "plazos": {
+    "encabezado": "Plazos en días hábiles",
+    "hoy": "Hoy",
+    "vencido": "Vencido",
+    "rango": "del {inicio} al {fin}",
+    "cita": "{dia}, {hora}"
+  },
   "diseno": {
     "titulo": "Sistema de diseño",
     "descripcion": "Página interna para revisar los tokens. Solo existe en desarrollo.",
     "colores": "Colores",
     "tipografia": "Tipografía",
     "titular": "Expediente 0042-2026 · Reclamo laboral",
-    "parrafo": "Public Sans para la interfaz: textos, formularios y tablas. Los montos y las fechas usan cifras tabulares.",
+    "parrafo": "Onest para toda la interfaz: títulos, formularios y tablas. Los montos y las fechas usan cifras tabulares.",
     "cifras": "₡1 250 000,00 · 15/12/2026",
     "controles": "Controles",
     "botonPrimario": "Guardar cliente",
@@ -86,15 +92,29 @@
     "porVencer": "Por vencer",
     "vencido": "Vencido",
     "token": {
-      "papel": "Papel bond",
-      "lomo": "Papel de lomo",
+      "fondo": "Fondo",
+      "superficie": "Superficie",
       "tinta": "Tinta",
-      "acento": "Tinta notarial",
-      "sepia": "Sepia",
-      "exito": "Verde",
-      "alerta": "Ámbar",
-      "peligro": "Rojo ladrillo",
-      "regla": "Regla"
+      "tenue": "Texto secundario",
+      "acento": "Acento",
+      "exito": "Éxito",
+      "alerta": "Alerta",
+      "peligro": "Peligro",
+      "regla": "Borde",
+      "laboral": "Laboral",
+      "contencioso": "Contencioso",
+      "amparo": "Amparo",
+      "notarial": "Notarial"
+    },
+    "lineaPlazos": "Línea de plazos",
+    "lineaPlazosNota": "Datos ficticios. Se conectará a los expedientes cuando exista la agenda.",
+    "ejemplos": {
+      "prueba": "Aportar prueba documental",
+      "prevencion": "Responder prevención",
+      "audiencia": "Audiencia preliminar",
+      "apelacion": "Presentar apelación",
+      "firma": "Firma de compraventa",
+      "indice": "Enviar índice notarial"
     }
   }
 }

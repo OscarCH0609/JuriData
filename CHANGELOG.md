@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `LineaDePlazos` component: deadlines drawn as bars over business days, collapsing to a dated list on small screens. Shown with fictional data on `/diseno` until real deadlines exist.
+- Module icons (Phosphor) in the navigation and empty module pages.
+
+### Changed
+
+- New "deadline timeline" design system (ADR 0006) replaces "sober editorial": layered light surfaces, Onest typeface, one blue accent, and a fixed color per practice area.
+
 ## [0.1.0] - Phase 0: Foundations
 
 ### Added

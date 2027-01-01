@@ -1,17 +1,21 @@
 "use client";
 
+import type { Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ICONOS_MODULO } from "@/features/modulos/iconos";
 import { CONFIGURACION, MODULOS } from "@/features/modulos/modulos";
 
 function Enlace({
   ruta,
   texto,
+  icono: Icono,
   alNavegar,
 }: {
   ruta: string;
   texto: string;
+  icono: Icon;
   alNavegar?: () => void;
 }) {
   const rutaActual = usePathname();
@@ -24,10 +28,11 @@ function Enlace({
       aria-current={activo ? "page" : undefined}
       className={
         activo
-          ? "border-acento text-acento block border-l-2 py-1.5 pl-4 font-semibold"
-          : "text-tinta hover:border-sepia block border-l-2 border-transparent py-1.5 pl-4"
+          ? "bg-superficie text-tinta rounded-control shadow-control flex min-h-11 items-center gap-2.5 px-2.5 text-sm font-medium md:min-h-9"
+          : "text-tinta/85 hover:bg-tinta/5 rounded-control flex min-h-11 items-center gap-2.5 px-2.5 text-sm font-medium transition-colors md:min-h-9"
       }
     >
+      <Icono size={18} aria-hidden className={activo ? "text-acento" : "text-tenue"} />
       {texto}
     </Link>
   );
@@ -42,15 +47,21 @@ export function EnlacesNavegacion({ alNavegar }: { alNavegar?: () => void }) {
       <ul className="space-y-0.5">
         {MODULOS.map((modulo) => (
           <li key={modulo.id}>
-            <Enlace ruta={modulo.ruta} texto={t(`${modulo.id}.titulo`)} alNavegar={alNavegar} />
+            <Enlace
+              ruta={modulo.ruta}
+              texto={t(`${modulo.id}.titulo`)}
+              icono={ICONOS_MODULO[modulo.id]}
+              alNavegar={alNavegar}
+            />
           </li>
         ))}
       </ul>
-      <ul className="border-regla border-t pt-4">
+      <ul>
         <li>
           <Enlace
             ruta={CONFIGURACION.ruta}
             texto={t(`${CONFIGURACION.id}.titulo`)}
+            icono={ICONOS_MODULO[CONFIGURACION.id]}
             alNavegar={alNavegar}
           />
         </li>

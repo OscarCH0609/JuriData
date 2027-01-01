@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ICONOS_MODULO } from "./iconos";
 import { buscarModulo, type IdModulo } from "./modulos";
 
 /** Metadatos de la página (título de la pestaña) en el idioma activo. */
@@ -14,19 +15,20 @@ export function metadatosDeModulo(id: IdModulo) {
 export async function PaginaModulo({ id }: { id: IdModulo }) {
   const t = await getTranslations();
   const { fase } = buscarModulo(id);
+  const Icono = ICONOS_MODULO[id];
 
   return (
-    <article className="max-w-3xl">
-      <header className="border-regla border-b pb-6">
-        <h1 className="font-serif text-4xl leading-tight font-medium">
-          {t(`modulos.${id}.titulo`)}
-        </h1>
-        <p className="text-sepia mt-3 max-w-prose text-lg">{t(`modulos.${id}.descripcion`)}</p>
+    <article className="px-4 py-6 md:px-8 md:py-7">
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight">{t(`modulos.${id}.titulo`)}</h1>
+        <p className="text-tenue mt-1.5 max-w-prose">{t(`modulos.${id}.descripcion`)}</p>
       </header>
 
-      <div className="mt-6 grid grid-cols-[5rem_1fr] gap-x-6 gap-y-1">
-        <p className="text-sepia font-serif text-sm tabular-nums">{t("pagina.folio", { fase })}</p>
-        <p className="text-tinta">{t("pagina.disponibleEnFase", { fase })}</p>
+      <div className="rounded-tarjeta ring-regla mt-6 flex min-h-80 flex-col items-center justify-center px-6 py-12 text-center ring-1 ring-inset">
+        <span className="bg-superficie rounded-tarjeta shadow-control text-acento grid size-12 place-items-center">
+          <Icono size={24} aria-hidden />
+        </span>
+        <p className="text-tenue mt-5">{t("pagina.disponibleEnFase", { fase })}</p>
       </div>
     </article>
   );

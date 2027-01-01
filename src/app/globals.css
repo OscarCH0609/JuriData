@@ -1,33 +1,43 @@
 @import "tailwindcss";
 
 /*
- * Sistema de diseño "editorial sobrio": papel legal y tinta notarial.
- * Estos tokens son la única fuente de colores, tipografías y radios.
+ * Sistema de diseño "línea de plazos": superficies claras en capas, un azul de
+ * acento y un color fijo por área del derecho.
+ * Estos tokens son la única fuente de colores, tipografía, radios y sombras.
+ * "static" conserva también los que solo se usan desde código (colores por área).
  * tests/contraste.test.ts los lee de aquí para verificar el contraste AA.
  */
-@theme {
+@theme static {
   --color-*: initial;
-  --color-papel: #f5f2ea; /* papel bond: fondo */
-  --color-lomo: #eae4d6; /* papel de lomo: barra lateral y superficies */
-  --color-tinta: #1b1e22; /* texto */
-  --color-acento: #22395c; /* tinta notarial azul: único acento */
-  --color-sepia: #6b6253; /* texto secundario */
-  --color-exito: #3f6b4e; /* pagado, completado */
-  --color-alerta: #885e1b; /* por vencer (el #9a6b1f original no cumplía AA) */
-  --color-peligro: #8e3b2f; /* vencido */
-  --color-regla: #d3cbb9; /* reglas finas decorativas (no lleva texto) */
+  --color-fondo: #f4f5f7; /* fondo de la app y barra lateral */
+  --color-superficie: #ffffff; /* panel principal, tarjetas y controles */
+  --color-tinta: #15181c; /* texto y botón primario */
+  --color-tenue: #5d6570; /* texto secundario */
+  --color-acento: #0f5bd0; /* selección, enlaces y "hoy" */
+  --color-exito: #187a4d; /* pagado, completado */
+  --color-alerta: #8f5200; /* por vencer */
+  --color-peligro: #c92a2a; /* vencido */
+  --color-regla: #e3e6ea; /* bordes decorativos (no lleva texto) */
+  --color-laboral: #0f5bd0;
+  --color-contencioso: #0b736e;
+  --color-amparo: #b4386b;
+  --color-notarial: #945200;
   --color-black: #000;
   --color-transparent: transparent;
 
-  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
-  --font-sans: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
+  --font-sans: "Onest Variable", "Onest", system-ui, sans-serif;
 
-  --radius-control: 5px;
+  --radius-control: 8px;
+  --radius-tarjeta: 12px;
+  --radius-panel: 14px;
+
+  --shadow-control: 0 0 0 1px rgb(21 24 28 / 0.1), 0 1px 2px rgb(21 24 28 / 0.07);
+  --shadow-panel: 0 0 0 1px rgb(21 24 28 / 0.07), 0 2px 8px rgb(21 24 28 / 0.05);
 }
 
 @layer base {
   html {
-    background-color: var(--color-papel);
+    background-color: var(--color-fondo);
     color: var(--color-tinta);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

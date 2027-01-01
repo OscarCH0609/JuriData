@@ -1,9 +1,11 @@
 "use client";
 
+import { List, X } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { SelectorIdioma } from "@/features/idioma/SelectorIdioma";
 import { EnlacesNavegacion } from "./EnlacesNavegacion";
+import { Marca } from "./Marca";
 
 /**
  * Menú para pantallas angostas. Usa <dialog> con showModal(): el navegador
@@ -20,31 +22,35 @@ export function MenuMovil() {
         type="button"
         onClick={() => dialogo.current?.showModal()}
         aria-haspopup="dialog"
-        className="border-regla rounded-control border px-3 py-1.5 text-sm font-semibold"
+        className="bg-superficie rounded-control shadow-control flex min-h-11 items-center gap-2 px-3.5 text-sm font-medium"
       >
+        <List size={18} aria-hidden />
         {t("menu")}
       </button>
 
       <dialog
         ref={dialogo}
         aria-label={t("principal")}
-        className="bg-lomo text-tinta m-0 h-dvh max-h-none w-72 max-w-[85vw] p-6 backdrop:bg-black/30"
+        className="bg-fondo text-tinta m-0 h-dvh max-h-none w-72 max-w-[85vw] px-3 py-4 backdrop:bg-black/30"
       >
         <div className="flex h-full flex-col gap-6">
           <div className="flex items-center justify-between">
-            <span className="font-serif text-2xl font-medium">{t("marca")}</span>
+            <Marca />
             <button
               type="button"
               onClick={cerrar}
-              className="border-regla rounded-control border px-3 py-1.5 text-sm font-semibold"
+              aria-label={t("cerrarMenu")}
+              className="rounded-control hover:bg-tinta/5 grid size-11 place-items-center"
             >
-              {t("cerrarMenu")}
+              <X size={18} aria-hidden />
             </button>
           </div>
           <nav aria-label={t("principal")} className="flex flex-1 flex-col">
             <EnlacesNavegacion alNavegar={cerrar} />
           </nav>
-          <SelectorIdioma />
+          <div className="px-2">
+            <SelectorIdioma />
+          </div>
         </div>
       </dialog>
     </>

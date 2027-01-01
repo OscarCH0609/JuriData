@@ -1,7 +1,4 @@
-import "@fontsource/spectral/400.css";
-import "@fontsource/spectral/500.css";
-import "@fontsource/spectral/600.css";
-import "@fontsource-variable/public-sans";
+import "@fontsource-variable/onest";
 import "./globals.css";
 
 import type { Metadata } from "next";
@@ -24,7 +21,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang={locale}>
-      <body className="bg-papel text-tinta min-h-dvh">
+      <body className="bg-fondo text-tinta min-h-dvh">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

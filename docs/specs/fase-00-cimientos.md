@@ -45,6 +45,8 @@ Las rutas viven en `src/app/(app)/`. El grupo `(publico)` (landing e ingreso) se
 
 ### 4.2 Layout base
 
+> **Actualización (2026-12-31):** el aspecto visual descrito en 4.2 y 4.4 (lomo, Spectral, Public Sans, radios) fue reemplazado por el [ADR 0006](../adr/0006-sistema-de-diseno-linea-de-plazos.md). La estructura, el comportamiento móvil y la accesibilidad siguen vigentes.
+
 ```
 ┌──────────────┬──────────────────────────────────────────────┐
 │ JuriData     │                                              │
