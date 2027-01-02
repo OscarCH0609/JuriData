@@ -40,9 +40,14 @@ export default async function PaginaDiasInhabiles() {
     <div className="space-y-10">
       <p className="text-tenue">{t("ayuda")}</p>
 
-      <FormularioAccion accion={agregarInhabil} textoBoton={t("agregar")} className="space-y-4">
+      <FormularioAccion
+        limpiar
+        accion={agregarInhabil}
+        textoBoton={t("agregar")}
+        className="space-y-4"
+      >
         <div className="grid gap-4 sm:grid-cols-2">
-          <Campo id="desde" etiqueta={t("desde")}>
+          <Campo requerido id="desde" etiqueta={t("desde")}>
             <input
               id="desde"
               name="desde"

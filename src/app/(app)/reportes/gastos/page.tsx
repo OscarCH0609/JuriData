@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Campo } from "@/components/ui/Campo";
 import { claseControl, claseEnlace } from "@/components/ui/clases";
@@ -55,10 +54,7 @@ export default async function PaginaGastos({
     <div className="max-w-5xl">
       <EncabezadoPagina titulo={t("gastosDelDespacho")} descripcion={g("descripcionPagina")} />
       <p className="mt-4">
-        <Link href={`/reportes?anio=${anio}`} className={claseEnlace}>
-          {g("volver")}
-        </Link>
-        <a href={`/api/reportes/gastos?anio=${anio}`} className={`${claseEnlace} ml-6`}>
+        <a href={`/api/reportes/gastos?anio=${anio}`} className={claseEnlace}>
           {t("exportarCsv")}
         </a>
       </p>
@@ -66,12 +62,13 @@ export default async function PaginaGastos({
       <section className="tarjeta mt-5">
         <h2 className="text-lg font-semibold">{g("nuevo")}</h2>
         <FormularioAccion
+          limpiar
           accion={registrarGasto}
           textoBoton={g("guardar")}
           className="mt-4 space-y-4"
         >
           <div className="grid gap-4 sm:grid-cols-3">
-            <Campo id="fecha" etiqueta={g("fecha")}>
+            <Campo requerido id="fecha" etiqueta={g("fecha")}>
               <input
                 id="fecha"
                 name="fecha"
@@ -81,7 +78,7 @@ export default async function PaginaGastos({
                 className={`${claseControl} tabular-nums`}
               />
             </Campo>
-            <Campo id="proveedor" etiqueta={g("proveedor")}>
+            <Campo requerido id="proveedor" etiqueta={g("proveedor")}>
               <input
                 id="proveedor"
                 name="proveedor"
@@ -90,7 +87,7 @@ export default async function PaginaGastos({
                 className={claseControl}
               />
             </Campo>
-            <Campo id="categoria" etiqueta={g("categoria")}>
+            <Campo requerido id="categoria" etiqueta={g("categoria")}>
               <input
                 id="categoria"
                 name="categoria"
@@ -118,13 +115,19 @@ export default async function PaginaGastos({
             </Campo>
           </div>
           <div className="grid gap-4 sm:grid-cols-4">
-            <Campo id="moneda" etiqueta={g("moneda")}>
-              <select id="moneda" name="moneda" defaultValue="CRC" className={claseControl}>
+            <Campo requerido id="moneda" etiqueta={g("moneda")}>
+              <select
+                id="moneda"
+                name="moneda"
+                required
+                defaultValue="CRC"
+                className={claseControl}
+              >
                 <option value="CRC">{tf("monedas.CRC")}</option>
                 <option value="USD">{tf("monedas.USD")}</option>
               </select>
             </Campo>
-            <Campo id="monto" etiqueta={g("monto")} ayuda={g("montoAyuda")}>
+            <Campo requerido id="monto" etiqueta={g("monto")} ayuda={g("montoAyuda")}>
               <input
                 id="monto"
                 name="monto"
@@ -135,10 +138,11 @@ export default async function PaginaGastos({
                 className={`${claseControl} tabular-nums`}
               />
             </Campo>
-            <Campo id="iva" etiqueta={g("iva")}>
+            <Campo requerido id="iva" etiqueta={g("iva")}>
               <input
                 id="iva"
                 name="iva"
+                required
                 type="number"
                 min={0}
                 step="0.01"

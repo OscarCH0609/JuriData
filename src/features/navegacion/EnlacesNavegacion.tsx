@@ -4,6 +4,7 @@ import type { Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { BuscarExpediente } from "./BuscarExpediente";
 import { ICONOS_MODULO } from "@/features/modulos/iconos";
 import { CONFIGURACION, MODULOS } from "@/features/modulos/modulos";
 
@@ -50,18 +51,21 @@ export function EnlacesNavegacion({
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-8">
-      <ul className="space-y-0.5">
-        {MODULOS.filter((m) => modulos.includes(m.id)).map((modulo) => (
-          <li key={modulo.id}>
-            <Enlace
-              ruta={modulo.ruta}
-              texto={t(`${modulo.id}.titulo`)}
-              icono={ICONOS_MODULO[modulo.id]}
-              alNavegar={alNavegar}
-            />
-          </li>
-        ))}
-      </ul>
+      <div>
+        {modulos.includes("expedientes") ? <BuscarExpediente alBuscar={alNavegar} /> : null}
+        <ul className="space-y-0.5">
+          {MODULOS.filter((m) => modulos.includes(m.id)).map((modulo) => (
+            <li key={modulo.id}>
+              <Enlace
+                ruta={modulo.ruta}
+                texto={t(`${modulo.id}.titulo`)}
+                icono={ICONOS_MODULO[modulo.id]}
+                alNavegar={alNavegar}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
       <ul>
         <li>
           <Enlace

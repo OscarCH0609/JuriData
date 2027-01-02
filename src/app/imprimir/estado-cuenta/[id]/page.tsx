@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { EnlaceVolver } from "@/components/ui/EnlaceVolver";
 import { BotonImprimir } from "@/features/cobros/BotonImprimir";
 import { obtenerEstadoCuenta } from "@/features/cobros/consultas";
 import { TablaEstadoCuenta } from "@/features/cobros/TablaEstadoCuenta";
@@ -64,9 +64,7 @@ export default async function PaginaImprimirEstadoCuenta({
       className="bg-superficie mx-auto min-h-dvh max-w-[52rem] px-5 py-10 sm:px-8 print:max-w-none print:p-0"
     >
       <div className="mb-8 flex items-center justify-between gap-4 print:hidden">
-        <Link href={`/cobros/clientes/${id}`} className="text-acento hover:underline">
-          {tApp("volver")}
-        </Link>
+        <EnlaceVolver href={`/cobros/clientes/${id}`} texto={tApp("volver")} />
         <BotonImprimir texto={tApp("imprimirOGuardar")} />
       </div>
 

@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -24,6 +25,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   devIndicators: false,
+  // Bootstrap 5 todavía usa @import y funciones de Sass en retiro: se silencian
+  // sus avisos, que no dependen de este código.
+  sassOptions: {
+    loadPaths: [path.join(process.cwd(), "node_modules/bootstrap/scss")],
+    quietDeps: true,
+    silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
+  },
   experimental: { optimizePackageImports: ["@phosphor-icons/react"] },
   async headers() {
     return [{ source: "/:path*", headers: encabezadosDeSeguridad }];

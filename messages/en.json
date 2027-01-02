@@ -8,7 +8,22 @@
     "principal": "Main navigation",
     "menu": "Menu",
     "cerrarMenu": "Close menu",
-    "saltarAlContenido": "Skip to content"
+    "saltarAlContenido": "Skip to content",
+    "volver": {
+      "escritorio": "Back to dashboard",
+      "clientes": "Back to clients",
+      "procesos": "Back to workflows",
+      "expedientes": "Back to case files",
+      "agenda": "Back to calendar",
+      "cobros": "Back to billing",
+      "reportes": "Back to reports",
+      "protocolo": "Back to protocol",
+      "configuracion": "Back to settings",
+      "ficha": "Back to client",
+      "proceso": "Back to workflow",
+      "expediente": "Back to case file"
+    },
+    "buscarExpediente": "Case file number"
   },
   "idioma": {
     "etiqueta": "Language",
@@ -128,7 +143,18 @@
     "errores": {
       "validacion": "Check the highlighted fields and try again.",
       "servidor": "We couldn't save your changes. Try again in a moment.",
-      "permiso": "You don't have permission to make this change."
+      "permiso": "You don't have permission to make this change.",
+      "numeroUsado": "That case file number is already used. Enter another one."
+    },
+    "obligatorios": {
+      "nota": "Fields marked with <marca>*</marca> are required.",
+      "falta": "This field is required.",
+      "correo": "Enter a valid email, for example name@email.com.",
+      "corto": "Enter at least {minimo} characters.",
+      "minimo": "The minimum value is {minimo}.",
+      "maximo": "The maximum value is {maximo}.",
+      "formato": "Check this field.",
+      "resumen": "Not saved. Complete or correct the fields marked in red."
     }
   },
   "cuentas": {
@@ -237,8 +263,6 @@
       "telefono": "Phone",
       "correo": "Law office email",
       "guardar": "Save law office details",
-      "prefijo": "Case file prefix",
-      "prefijoAyuda": "Numbers look like this: EXP-2026-001.",
       "diasRecordatorio": "Reminder days",
       "diasRecordatorioAyuda": "How many days ahead the email reminder arrives.",
       "tasaIva": "VAT on fees (%)",
@@ -432,18 +456,30 @@
         "distrito": "Check the district.",
         "direccion": "It's too long.",
         "ocupacion": "It's too long.",
-        "notas": "It's too long."
+        "notas": "It's too long.",
+        "estado_civil": "Choose an option.",
+        "idioma": "Choose an option."
       },
       "idioma": "Document language",
       "idiomaAyuda": "Statements and emails are sent in this language.",
       "idiomas": {
         "es": "Spanish",
         "en": "English"
+      },
+      "estadoCivil": "Marital status",
+      "sinEstadoCivil": "Choose an option",
+      "estadosCiviles": {
+        "soltero": "Single",
+        "casado": "Married",
+        "union_de_hecho": "Common-law union",
+        "separado": "Legally separated",
+        "divorciado": "Divorced",
+        "viudo": "Widowed"
       }
     },
     "importacion": {
       "instrucciones": "Upload a CSV file (comma or semicolon separated) with a header row. You'll see a preview before importing.",
-      "columnas": "nombre, identificacion, relacion (cliente or contraparte), tipo (fisica or juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "columnas": "nombre, identificacion, relacion (cliente or contraparte), tipo (fisica or juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, estado_civil, notas",
       "archivo": "CSV file",
       "resumen": "{total} rows read, {validas} ready to import.",
       "vistaPrevia": "Import preview",
@@ -467,7 +503,31 @@
       "en": "English"
     },
     "noEliminable": "This person can't be deleted because they have case files. Close or archive the case files; the record is kept for reference.",
-    "errorEliminar": "We couldn't delete it. Try again."
+    "errorEliminar": "We couldn't delete it. Try again.",
+    "fotos": {
+      "titulo": "Photos",
+      "descripcion": "Photos of the ID card or another document. Only office members with access to clients can see them.",
+      "opcional": "Optional. You can also add them later from the client’s page.",
+      "tipos": {
+        "frente": "ID card, front",
+        "dorso": "ID card, back",
+        "otra": "Other photo"
+      },
+      "agregar": "Add photo",
+      "agregarFoto": "Add photo: {foto}",
+      "subiendo": "One moment…",
+      "ver": "{foto}, open full size",
+      "eliminar": "Delete",
+      "eliminarFoto": "Delete photo: {foto}",
+      "confirmar": "Yes, delete",
+      "conservar": "Keep",
+      "errores": {
+        "formato": "We could not read that photo. Use a JPG or PNG image under 30 MB.",
+        "servidor": "We could not save the photo. Try again in a moment.",
+        "eliminar": "We could not delete the photo. Try again in a moment.",
+        "alCrear": "The details were saved, but a photo could not be uploaded. Add it here."
+      }
+    }
   },
   "procesos": {
     "nueva": "New template",
@@ -535,7 +595,8 @@
       "quitarCampo": "Remove field",
       "agregarCampo": "Add field",
       "guardar": "Save template",
-      "avisoVersion": "Saved as a new version. Existing case files keep theirs."
+      "avisoVersion": "Saved as a new version. Existing case files keep theirs.",
+      "errorOpciones": "A list needs at least one option."
     }
   },
   "plazos": {
@@ -563,7 +624,7 @@
   },
   "expedientes": {
     "buscar": "Search",
-    "buscarPlaceholder": "Title, internal number or court number",
+    "buscarPlaceholder": "Number, title, or client name",
     "estado": "Status",
     "estados": {
       "activo": "Active",
@@ -608,7 +669,7 @@
     },
     "nuevo": {
       "encabezado": "New case file",
-      "descripcion": "Choose the client and the template. The stages are copied into the case file and the first deadline starts running from the opening date.",
+      "descripcion": "Enter the number, then choose the client and the template. The stages are copied to the case file, and the first deadline starts on the opening date.",
       "titulo": "Title",
       "tituloAyuda": "For example: Professional career salary differences.",
       "cliente": "Client",
@@ -629,12 +690,22 @@
       "faltanClientes": "To open a case file you first need at least one client.",
       "faltanPlantillas": "To open a case file you first need at least one workflow template.",
       "crearCliente": "Add client",
-      "crearPlantilla": "Create template"
+      "crearPlantilla": "Create template",
+      "elegirCliente": "Choose a client"
     },
     "cobros": "Billing",
     "acuerdoHonorarios": "Fee agreement",
     "estadoCuenta": "Statement of account",
-    "registrarCargo": "Add charge"
+    "registrarCargo": "Add charge",
+    "numero": {
+      "etiqueta": "Case file number",
+      "ayuda": "The one your office uses. It cannot be repeated.",
+      "revisando": "Checking availability…",
+      "disponible": "This number is available.",
+      "usado": "Number {numero} is already used in “{titulo}”. Enter another one."
+    },
+    "todosLosEstados": "All statuses",
+    "vacioTodos": "There are no case files yet."
   },
   "agenda": {
     "calculadora": "Deadline calculator",
@@ -744,7 +815,6 @@
     },
     "acuerdo": {
       "titulo": "Fee agreement",
-      "volverExpediente": "Back to the case file",
       "verEstadoCuenta": "View statement of account",
       "tipo": "Agreement type",
       "tipos": {
@@ -758,9 +828,7 @@
         "cuota_litis": "A percentage of what is recovered in the case."
       },
       "monto": "Amount",
-      "montoAyuda": "For flat or per-stage fees.",
       "porcentaje": "Percentage",
-      "porcentajeAyuda": "For contingency fees.",
       "notas": "Terms",
       "notasAyuda": "Payment schedule, retainers, what's included and what isn't.",
       "guardar": "Save agreement"
@@ -861,7 +929,6 @@
     },
     "gastos": {
       "descripcionPagina": "Rent, utilities, stationery and other office expenses, with the VAT you paid.",
-      "volver": "Back to reports",
       "nuevo": "Add expense",
       "guardar": "Save expense",
       "fecha": "Date",
@@ -895,7 +962,7 @@
     "contacto": "For questions about these documents or your data, write to",
     "privacidad": {
       "titulo": "Privacy policy",
-      "fecha": "December 30, 2026",
+      "fecha": "January 1, 2027",
       "secciones": [
         {
           "titulo": "What JuriData is",
@@ -914,7 +981,7 @@
           "titulo": "What data we collect",
           "parrafos": [
             "From your Google account: name, email address and profile photo, which Google provides when you sign in.",
-            "What you or your office enter: clients, opposing parties, case files, log entries, events, charges, expenses and deeds.",
+            "What you or your office enter: clients (including their marital status and photos of their ID, if attached), opposing parties, case files, log entries, events, charges, expenses and deeds.",
             "If you connect Google Calendar: the events in the JuriData calendar the app creates in your account, and the changes you make to them.",
             "Strictly necessary cookies: the session and your chosen language. We don't use advertising or analytics cookies."
           ]
@@ -936,8 +1003,8 @@
         {
           "titulo": "Where it is stored and how it is protected",
           "parrafos": [
-            "Information is stored on Supabase servers (database and authentication) and the application is served from Netlify. These providers may be located outside Costa Rica.",
-            "Each office can only see its own data: the database enforces row-level access rules. Google credentials are stored encrypted and never sent to the browser. All traffic is encrypted over HTTPS."
+            "Information is stored on Supabase servers (database, files and authentication) and the application is served from Netlify. These providers may be located outside Costa Rica.",
+            "Each office can only see its own data: the database enforces row-level access rules. Client photos are kept in a private space and only open with temporary links. Google credentials are stored encrypted and never sent to the browser. All traffic is encrypted over HTTPS."
           ]
         },
         {
@@ -1074,7 +1141,6 @@
       "vencioEl": "Was due {fecha}",
       "periodo": "From {desde} to {hasta}",
       "navegar": "Change period",
-      "volver": "Back to the protocol",
       "anterior": "Previous period",
       "siguiente": "Next period",
       "presentadoEl": "Filed {fecha}",

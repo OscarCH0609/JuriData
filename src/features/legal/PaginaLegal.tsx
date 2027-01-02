@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { EnlaceVolver } from "@/components/ui/EnlaceVolver";
 
 interface Seccion {
   titulo: string;
@@ -15,9 +15,7 @@ export async function PaginaLegal({ documento }: { documento: "privacidad" | "te
 
   return (
     <main className="mx-auto max-w-prose px-6 py-12">
-      <Link href="/ingresar" className="text-acento text-sm hover:underline">
-        {tLegal("volver")}
-      </Link>
+      <EnlaceVolver href="/ingresar" texto={tLegal("volver")} />
       <h1 className="mt-6 text-2xl font-semibold tracking-tight text-balance break-words hyphens-auto">
         {t("titulo")}
       </h1>

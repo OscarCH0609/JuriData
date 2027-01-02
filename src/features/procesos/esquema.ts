@@ -24,20 +24,23 @@ export const esquemaEtapa = z.object({
     ),
 });
 
-export const esquemaCampo = z.object({
-  etiqueta: z.string().trim().min(1).max(100),
-  tipo: z.enum(["texto", "numero", "fecha", "lista"]),
-  opciones: z
-    .union([z.array(z.string()), z.string()])
-    .transform((v) => (Array.isArray(v) ? v : v.split("\n")))
-    .transform((v) =>
-      v
-        .map((x) => x.trim())
-        .filter(Boolean)
-        .slice(0, 50),
-    ),
-  requerido: z.boolean().default(false),
-});
+export const esquemaCampo = z
+  .object({
+    etiqueta: z.string().trim().min(1).max(100),
+    tipo: z.enum(["texto", "numero", "fecha", "lista"]),
+    opciones: z
+      .union([z.array(z.string()), z.string()])
+      .transform((v) => (Array.isArray(v) ? v : v.split("\n")))
+      .transform((v) =>
+        v
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .slice(0, 50),
+      ),
+    requerido: z.boolean().default(false),
+  })
+  // Una lista sin opciones no se podría llenar.
+  .refine((c) => c.tipo !== "lista" || c.opciones.length > 0, { path: ["opciones"] });
 
 export const esquemaPlantilla = z.object({
   nombre: z.string().trim().min(1).max(200),

@@ -6,6 +6,7 @@ import { MODULOS } from "@/features/modulos/modulos";
 import { EnlacesNavegacion } from "@/features/navegacion/EnlacesNavegacion";
 import { Marca } from "@/features/navegacion/Marca";
 import { MenuMovil } from "@/features/navegacion/MenuMovil";
+import { Volver } from "@/features/navegacion/Volver";
 
 export default async function LayoutApp({ children }: { children: ReactNode }) {
   const t = await getTranslations("navegacion");
@@ -50,6 +51,7 @@ export default async function LayoutApp({ children }: { children: ReactNode }) {
           tabIndex={-1}
           className="bg-superficie rounded-panel shadow-panel mx-1 mb-1 min-h-[calc(100dvh-4rem)] px-4 py-6 outline-none md:my-2 md:mr-2 md:ml-0 md:min-h-[calc(100dvh-1rem)] md:px-8 md:py-7"
         >
+          <Volver modulos={modulos} />
           {children}
         </main>
       </div>

@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseControl } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { calcularTarifas, type ResultadoCalculo } from "./acciones";
 
@@ -24,8 +25,8 @@ export function CalculadoraTarifas({
     (estado.resultados ?? []).reduce((a, r) => a + Math.round(r.total * 100), 0) / 100;
 
   return (
-    <form action={accion} className="space-y-6">
-      <Campo id="monto" etiqueta={t("monto")} ayuda={t("montoAyuda")}>
+    <Formulario accion={accion} className="space-y-6">
+      <Campo requerido id="monto" etiqueta={t("monto")} ayuda={t("montoAyuda")}>
         <input
           id="monto"
           name="monto"
@@ -122,6 +123,6 @@ export function CalculadoraTarifas({
           <p className="text-tenue text-sm">{t("advertencia")}</p>
         </div>
       ) : null}
-    </form>
+    </Formulario>
   );
 }

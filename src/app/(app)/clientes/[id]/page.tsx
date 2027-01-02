@@ -7,6 +7,7 @@ import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { eliminarPersona } from "@/features/clientes/acciones";
 import { obtenerPersona } from "@/features/clientes/consultas";
+import { SeccionFotos } from "@/features/clientes/SeccionFotos";
 import { requerirModulo } from "@/features/cuentas/contexto";
 import { formatearIdentificacion } from "@/lib/identificacion";
 
@@ -37,7 +38,7 @@ export default async function PaginaPersona({
 }) {
   const { id } = await params;
   const { error } = await searchParams;
-  const { esAdmin, supabase, membresia } = await requerirModulo("clientes");
+  const { esAdmin, supabase, membresia, despachoId } = await requerirModulo("clientes");
   const persona = await obtenerPersona(id);
   const t = await getTranslations("clientes");
   const tf = await getTranslations("clientes.formulario");
@@ -83,6 +84,11 @@ export default async function PaginaPersona({
               : vacio}
           </span>
         </Dato>
+        {persona.tipo === "fisica" ? (
+          <Dato etiqueta={tf("estadoCivil")}>
+            {persona.estado_civil ? tf(`estadosCiviles.${persona.estado_civil}`) : vacio}
+          </Dato>
+        ) : null}
         <Dato etiqueta={tf("telefono")}>
           {persona.telefono ? (
             <a
@@ -113,6 +119,13 @@ export default async function PaginaPersona({
           </span>
         </Dato>
       </dl>
+
+      {error === "fotos" ? (
+        <div className="mt-5">
+          <Mensaje tipo="error" texto={t("fotos.errores.alCrear")} />
+        </div>
+      ) : null}
+      <SeccionFotos despachoId={despachoId} personaId={persona.id} />
 
       {verExpedientes ? (
         <section className="tarjeta mt-5">
@@ -160,7 +173,7 @@ export default async function PaginaPersona({
             {t("eliminar")}
           </button>
           <p className="text-tenue mt-1 text-sm">{t("eliminarAyuda")}</p>
-          {error ? (
+          {error && error !== "fotos" ? (
             <div className="mt-4">
               <Mensaje
                 tipo="error"

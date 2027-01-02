@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { claseBotonPrimario, claseBotonSecundario, claseControl } from "@/components/ui/clases";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { csvAObjetos, leerCsv } from "@/lib/csv";
+import { leerEstadoCivil } from "@/lib/estadoCivil";
 import { deducirTipo } from "@/lib/identificacion";
 import { importarPersonas } from "./acciones";
 import { esquemaPersona } from "./esquema";
@@ -30,6 +31,7 @@ function aPersona(f: Record<string, string>) {
     distrito: f.distrito ?? "",
     direccion: f.direccion ?? "",
     ocupacion: f.ocupacion ?? "",
+    estado_civil: leerEstadoCivil(f.estado_civil ?? ""),
     notas: f.notas ?? "",
   };
 }

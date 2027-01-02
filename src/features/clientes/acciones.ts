@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { obtenerContexto } from "@/features/cuentas/contexto";
-import { esquemaPersona } from "./esquema";
+import { esquemaFicha, esquemaPersona } from "./esquema";
+import { CUBETA_FOTOS } from "./fotos";
 
 export interface Conflicto {
   id: string;
@@ -55,7 +56,7 @@ export async function guardarPersona(
   entrada: unknown,
   opciones: { id?: string; confirmarConflictos?: boolean } = {},
 ): Promise<ResultadoGuardar> {
-  const datos = esquemaPersona.safeParse(entrada);
+  const datos = esquemaFicha.safeParse(entrada);
   if (!datos.success) return { ok: false, error: "validacion" };
   const id = opciones.id ? z.uuid().parse(opciones.id) : undefined;
 
@@ -89,12 +90,21 @@ export async function guardarPersona(
 
 export async function eliminarPersona(formData: FormData) {
   const id = z.uuid().parse(formData.get("id"));
-  const { supabase } = await obtenerContexto();
+  const { supabase, despachoId } = await obtenerContexto();
   // Un cliente con expedientes no se puede borrar (la llave foránea lo impide):
   // se vuelve a su ficha con el aviso en lugar de fingir que se eliminó.
   const { error } = await supabase.from("personas").delete().eq("id", id);
   if (error)
     redirect(`/clientes/${id}?error=${error.code === "23503" ? "tieneExpedientes" : "servidor"}`);
+  // Sus fotos no se borran solas: son archivos aparte.
+  const carpeta = `${despachoId}/${id}`;
+  const { data: fotos } = await supabase.storage.from(CUBETA_FOTOS).list(carpeta);
+  if (fotos?.length) {
+    const { error: errorFotos } = await supabase.storage
+      .from(CUBETA_FOTOS)
+      .remove(fotos.map((f) => `${carpeta}/${f.name}`));
+    if (errorFotos) console.error("No se pudieron borrar las fotos de una persona eliminada.");
+  }
   revalidatePath("/clientes");
   redirect("/clientes");
 }

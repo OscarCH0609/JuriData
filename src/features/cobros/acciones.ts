@@ -110,13 +110,16 @@ export async function guardarAcuerdo(
     .object({
       expediente_id: z.uuid(),
       tipo: z.enum(["fijo", "por_etapa", "cuota_litis"]),
-      moneda: z.enum(MONEDAS),
+      // El formulario solo envía el valor que corresponde al tipo de acuerdo.
+      moneda: z.enum(MONEDAS).default("CRC"),
       monto: z
-        .union([z.literal(""), z.coerce.number().min(0)])
-        .transform((v) => (v === "" ? null : v)),
+        .union([z.literal(""), z.coerce.number().positive()])
+        .optional()
+        .transform((v) => (v === "" || v === undefined ? null : v)),
       porcentaje: z
-        .union([z.literal(""), z.coerce.number().min(0).max(100)])
-        .transform((v) => (v === "" ? null : v)),
+        .union([z.literal(""), z.coerce.number().positive().max(100)])
+        .optional()
+        .transform((v) => (v === "" || v === undefined ? null : v)),
       notas: textoOpcional(2000),
     })
     .refine((d) => (d.tipo === "cuota_litis" ? d.porcentaje !== null : d.monto !== null))

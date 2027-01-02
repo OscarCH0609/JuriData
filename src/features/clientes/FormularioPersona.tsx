@@ -13,6 +13,7 @@ import {
   claseControl,
   claseEnlace,
 } from "@/components/ui/clases";
+import { NotaObligatorios } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import {
   admiteConsulta,
@@ -22,15 +23,29 @@ import {
   TIPOS_IDENTIFICACION,
   type TipoIdentificacion,
 } from "@/lib/identificacion";
+import { ESTADOS_CIVILES } from "@/lib/estadoCivil";
 import { CANTONES_POR_PROVINCIA, PROVINCIAS } from "@/lib/territorio";
 import { guardarPersona, revisarConflictos, type Conflicto } from "./acciones";
-import { esquemaPersona, type DatosPersona, type EntradaPersona } from "./esquema";
+import { esObligatorio, esquemaFicha, type DatosPersona, type EntradaPersona } from "./esquema";
+import { subirFoto, type TipoFoto } from "./fotos";
 
 type EstadoConsulta = "inactiva" | "buscando" | "encontrada" | "sin-resultado";
 
-export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id?: string }) {
+/** Fotos que se pueden adjuntar desde el registro; el resto, en la ficha. */
+const FOTOS_AL_CREAR = ["frente", "dorso"] as const;
+
+export function FormularioPersona({
+  inicial,
+  id,
+  despachoId,
+}: {
+  inicial: EntradaPersona;
+  id?: string;
+  despachoId: string;
+}) {
   const t = useTranslations("clientes.formulario");
   const tComun = useTranslations("comun");
+  const tFotos = useTranslations("clientes.fotos");
   const router = useRouter();
   const [pendiente, iniciar] = useTransition();
   const [resultadoConflictos, setResultadoConflictos] = useState<{
@@ -48,6 +63,7 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
     numero: "",
     estado: "inactiva",
   });
+  const [fotos, setFotos] = useState<Partial<Record<TipoFoto, File>>>({});
   const nombreAutocompletado = useRef<string | null>(null);
 
   const {
@@ -58,7 +74,7 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
     getValues,
     formState: { errors },
   } = useForm<EntradaPersona, unknown, DatosPersona>({
-    resolver: zodResolver(esquemaPersona),
+    resolver: zodResolver(esquemaFicha),
     defaultValues: inicial,
   });
 
@@ -66,6 +82,10 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
   const tipoIdentificacion = useWatch({ control, name: "tipo_identificacion" });
   const provincia = useWatch({ control, name: "provincia" }) ?? "";
   const nombre = useWatch({ control, name: "nombre" }) ?? "";
+  const relacion = useWatch({ control, name: "relacion" });
+  const tipo = useWatch({ control, name: "tipo" });
+  const exige = (campo: Parameters<typeof esObligatorio>[0]) =>
+    esObligatorio(campo, { relacion, tipo });
 
   // Estado derivado: qué número se puede consultar ahora mismo.
   const limpio = limpiarIdentificacion(identificacion);
@@ -138,7 +158,17 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
       iniciar(async () => {
         const r = await guardarPersona(datos, { id, confirmarConflictos: confirmar });
         if (r.ok) {
-          router.push(`/clientes/${r.id}`);
+          // La persona ya quedó guardada: si una foto falla, se avisa en su ficha.
+          const resultados = await Promise.all(
+            FOTOS_AL_CREAR.map((tipoFoto) => {
+              const archivo = fotos[tipoFoto];
+              return archivo
+                ? subirFoto(archivo, { despachoId, personaId: r.id, tipo: tipoFoto })
+                : null;
+            }),
+          );
+          const fallo = resultados.some(Boolean);
+          router.push(`/clientes/${r.id}${fallo ? "?error=fotos" : ""}`);
           router.refresh();
         } else if (r.error === "conflicto") {
           setResultadoConflictos({
@@ -152,28 +182,40 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
     });
 
   const errorDe = (campo: keyof EntradaPersona) =>
-    errors[campo] ? t(`errores.${campo}`) : undefined;
+    !errors[campo]
+      ? undefined
+      : errors[campo].message === "falta"
+        ? tComun("obligatorios.falta")
+        : t(`errores.${campo}`);
 
   return (
-    <form onSubmit={enviar(false)} className="space-y-8" noValidate>
+    <form onSubmit={enviar(false)} className="group/form space-y-8" noValidate>
+      <NotaObligatorios />
       <fieldset className="space-y-6">
         <legend className="text-lg font-semibold">{t("identificacion")}</legend>
         <div className="grid gap-6 sm:grid-cols-2">
-          <Campo id="relacion" etiqueta={t("relacion")}>
-            <select id="relacion" {...register("relacion")} className={claseControl}>
+          <Campo requerido id="relacion" etiqueta={t("relacion")}>
+            <select id="relacion" required {...register("relacion")} className={claseControl}>
               <option value="cliente">{t("relaciones.cliente")}</option>
               <option value="contraparte">{t("relaciones.contraparte")}</option>
             </select>
           </Campo>
-          <Campo id="tipo" etiqueta={t("tipo")}>
-            <select id="tipo" {...register("tipo")} className={claseControl}>
+          <Campo requerido id="tipo" etiqueta={t("tipo")}>
+            <select id="tipo" required {...register("tipo")} className={claseControl}>
               <option value="fisica">{t("tipos.fisica")}</option>
               <option value="juridica">{t("tipos.juridica")}</option>
             </select>
           </Campo>
-          <Campo id="tipo_identificacion" etiqueta={t("tipoIdentificacion")}>
+          <Campo
+            requerido={exige("tipo_identificacion")}
+            id="tipo_identificacion"
+            etiqueta={t("tipoIdentificacion")}
+            error={errorDe("tipo_identificacion")}
+          >
             <select
               id="tipo_identificacion"
+              required={exige("tipo_identificacion")}
+              aria-invalid={Boolean(errors.tipo_identificacion)}
               {...register("tipo_identificacion", { setValueAs: (v) => (v === "" ? null : v) })}
               className={claseControl}
             >
@@ -186,6 +228,7 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
             </select>
           </Campo>
           <Campo
+            requerido={exige("identificacion")}
             id="identificacion"
             etiqueta={t("numero")}
             ayuda={t(`consulta.${consulta}`)}
@@ -193,6 +236,7 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
           >
             <input
               id="identificacion"
+              required={exige("identificacion")}
               inputMode="numeric"
               autoComplete="off"
               aria-invalid={Boolean(errors.identificacion)}
@@ -202,14 +246,38 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
             />
           </Campo>
         </div>
-        <Campo id="nombre" etiqueta={t("nombre")} error={errorDe("nombre")}>
+        <Campo requerido id="nombre" etiqueta={t("nombre")} error={errorDe("nombre")}>
           <input
             id="nombre"
+            required
             aria-invalid={Boolean(errors.nombre)}
             {...register("nombre")}
             className={claseControl}
           />
         </Campo>
+        {tipo === "fisica" ? (
+          <Campo
+            requerido={exige("estado_civil")}
+            id="estado_civil"
+            etiqueta={t("estadoCivil")}
+            error={errorDe("estado_civil")}
+          >
+            <select
+              id="estado_civil"
+              required={exige("estado_civil")}
+              aria-invalid={Boolean(errors.estado_civil)}
+              {...register("estado_civil")}
+              className={claseControl}
+            >
+              <option value="">{t("sinEstadoCivil")}</option>
+              {ESTADOS_CIVILES.map((e) => (
+                <option key={e} value={e}>
+                  {t(`estadosCiviles.${e}`)}
+                </option>
+              ))}
+            </select>
+          </Campo>
+        ) : null}
 
         {conflictos.length > 0 ? (
           <div role="alert" className="border-alerta border-l-2 pl-4">
@@ -236,11 +304,29 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
       <fieldset className="tarjeta space-y-6">
         <legend className="text-lg font-semibold">{t("contacto")}</legend>
         <div className="grid gap-6 sm:grid-cols-2">
-          <Campo id="telefono" etiqueta={t("telefono")}>
-            <input id="telefono" type="tel" {...register("telefono")} className={claseControl} />
+          <Campo
+            requerido={exige("telefono")}
+            id="telefono"
+            etiqueta={t("telefono")}
+            error={errorDe("telefono")}
+          >
+            <input
+              id="telefono"
+              type="tel"
+              required={exige("telefono")}
+              aria-invalid={Boolean(errors.telefono)}
+              {...register("telefono")}
+              className={claseControl}
+            />
           </Campo>
           <Campo id="correo" etiqueta={t("correo")} error={errorDe("correo")}>
-            <input id="correo" type="email" {...register("correo")} className={claseControl} />
+            <input
+              id="correo"
+              type="email"
+              aria-invalid={Boolean(errors.correo)}
+              {...register("correo")}
+              className={claseControl}
+            />
           </Campo>
           <Campo id="provincia" etiqueta={t("provincia")}>
             <select
@@ -294,6 +380,29 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
         </Campo>
       </fieldset>
 
+      {id ? null : (
+        <fieldset className="tarjeta space-y-6">
+          <legend className="text-lg font-semibold">{tFotos("titulo")}</legend>
+          <p className="text-tenue text-sm">{tFotos("opcional")}</p>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {FOTOS_AL_CREAR.map((tipoFoto) => (
+              <Campo key={tipoFoto} id={`foto-${tipoFoto}`} etiqueta={tFotos(`tipos.${tipoFoto}`)}>
+                <input
+                  id={`foto-${tipoFoto}`}
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const archivo = e.target.files?.[0];
+                    setFotos((previas) => ({ ...previas, [tipoFoto]: archivo }));
+                  }}
+                  className={claseControl}
+                />
+              </Campo>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
       <div className="flex flex-wrap items-center gap-4">
         {conflictos.length > 0 ? (
           <button
@@ -312,6 +421,9 @@ export function FormularioPersona({ inicial, id }: { inicial: EntradaPersona; id
         <Link href={id ? `/clientes/${id}` : "/clientes"} className={claseBotonSecundario}>
           {tComun("cancelar")}
         </Link>
+        {Object.keys(errors).length > 0 ? (
+          <Mensaje tipo="error" texto={tComun("obligatorios.resumen")} />
+        ) : null}
         {errorServidor ? <Mensaje tipo="error" texto={tComun("errores.servidor")} /> : null}
       </div>
     </form>

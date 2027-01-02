@@ -20,7 +20,7 @@ export async function CamposComunes({
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2">
-        <Campo id="cliente_id" etiqueta={t("cliente")}>
+        <Campo requerido id="cliente_id" etiqueta={t("cliente")}>
           <select
             id="cliente_id"
             name="cliente_id"
@@ -55,7 +55,7 @@ export async function CamposComunes({
         </Campo>
       </div>
       <div className="grid gap-6 sm:grid-cols-3">
-        <Campo id="fecha" etiqueta={t("fecha")}>
+        <Campo requerido id="fecha" etiqueta={t("fecha")}>
           <input
             id="fecha"
             name="fecha"
@@ -65,13 +65,13 @@ export async function CamposComunes({
             className={`${claseControl} tabular-nums`}
           />
         </Campo>
-        <Campo id="moneda" etiqueta={t("moneda")}>
-          <select id="moneda" name="moneda" defaultValue="CRC" className={claseControl}>
+        <Campo requerido id="moneda" etiqueta={t("moneda")}>
+          <select id="moneda" name="moneda" required defaultValue="CRC" className={claseControl}>
             <option value="CRC">{t("monedas.CRC")}</option>
             <option value="USD">{t("monedas.USD")}</option>
           </select>
         </Campo>
-        <Campo id="monto" etiqueta={t("monto")}>
+        <Campo requerido id="monto" etiqueta={t("monto")}>
           <input
             id="monto"
             name="monto"
