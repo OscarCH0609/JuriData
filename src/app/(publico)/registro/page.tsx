@@ -16,6 +16,7 @@ export default async function PaginaRegistro() {
   const conGoogle = await googleDisponible();
   return (
     <MarcoAcceso
+      volver
       titulo={t("tituloRegistro")}
       descripcion={t(conGoogle ? "descripcionRegistro" : "descripcionRegistroSinGoogle")}
     >

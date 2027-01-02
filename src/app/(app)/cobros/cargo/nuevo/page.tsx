@@ -48,7 +48,7 @@ export default async function PaginaNuevoCargo({
             {t("tipos.gasto")}
           </label>
         </fieldset>
-        <Campo id="descripcion" etiqueta={t("formulario.descripcion")}>
+        <Campo requerido id="descripcion" etiqueta={t("formulario.descripcion")}>
           <input
             id="descripcion"
             name="descripcion"

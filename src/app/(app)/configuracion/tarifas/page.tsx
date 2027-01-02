@@ -28,7 +28,7 @@ async function CamposTabla({ tabla }: { tabla?: Tabla }) {
     <>
       {tabla ? <input type="hidden" name="id" value={tabla.id} /> : null}
       <div className="grid gap-4 sm:grid-cols-[1fr_10rem_10rem]">
-        <Campo id={`nombre-${sufijo}`} etiqueta={t("nombre")}>
+        <Campo requerido id={`nombre-${sufijo}`} etiqueta={t("nombre")}>
           <input
             id={`nombre-${sufijo}`}
             name="nombre"
@@ -38,10 +38,11 @@ async function CamposTabla({ tabla }: { tabla?: Tabla }) {
             className={claseControl}
           />
         </Campo>
-        <Campo id={`tipo-${sufijo}`} etiqueta={t("tipo")}>
+        <Campo requerido id={`tipo-${sufijo}`} etiqueta={t("tipo")}>
           <select
             id={`tipo-${sufijo}`}
             name="tipo"
+            required
             defaultValue={tabla?.tipo ?? "honorarios"}
             className={claseControl}
           >
@@ -49,10 +50,11 @@ async function CamposTabla({ tabla }: { tabla?: Tabla }) {
             <option value="timbres">{t("tipos.timbres")}</option>
           </select>
         </Campo>
-        <Campo id={`minimo-${sufijo}`} etiqueta={t("minimo")}>
+        <Campo requerido id={`minimo-${sufijo}`} etiqueta={t("minimo")}>
           <input
             id={`minimo-${sufijo}`}
             name="minimo"
+            required
             type="number"
             min={0}
             step="0.01"
@@ -61,7 +63,7 @@ async function CamposTabla({ tabla }: { tabla?: Tabla }) {
           />
         </Campo>
       </div>
-      <Campo id={`tramos-${sufijo}`} etiqueta={t("tramos")} ayuda={t("tramosAyuda")}>
+      <Campo requerido id={`tramos-${sufijo}`} etiqueta={t("tramos")} ayuda={t("tramosAyuda")}>
         <textarea
           id={`tramos-${sufijo}`}
           name="tramos"
@@ -114,7 +116,12 @@ export default async function PaginaTarifas() {
       ))}
       <section className="tarjeta">
         <h2 className="text-lg font-semibold">{t("nueva")}</h2>
-        <FormularioAccion accion={guardarTabla} textoBoton={t("crear")} className="mt-4 space-y-4">
+        <FormularioAccion
+          limpiar
+          accion={guardarTabla}
+          textoBoton={t("crear")}
+          className="mt-4 space-y-4"
+        >
           <CamposTabla />
         </FormularioAccion>
       </section>

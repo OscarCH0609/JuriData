@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseControl, claseEnlace } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import {
   cambiarContrasena,
@@ -21,7 +22,7 @@ const claseBotonAncho = `${claseBotonPrimario} w-full py-3`;
 
 function CampoCorreo({ etiqueta }: { etiqueta: string }) {
   return (
-    <Campo id="correo" etiqueta={etiqueta}>
+    <Campo requerido id="correo" etiqueta={etiqueta}>
       <input
         id="correo"
         name="correo"
@@ -47,7 +48,7 @@ function CampoContrasena({
   nueva?: boolean;
 }) {
   return (
-    <Campo id={id} etiqueta={etiqueta} ayuda={ayuda}>
+    <Campo requerido id={id} etiqueta={etiqueta} ayuda={ayuda}>
       <input
         id={id}
         name={id}
@@ -71,7 +72,7 @@ export function FormularioIngreso({ siguiente }: { siguiente: string }) {
     {},
   );
   return (
-    <form action={accion} className="space-y-4">
+    <Formulario accion={accion} className="space-y-4">
       <input type="hidden" name="siguiente" value={siguiente} />
       <CampoCorreo etiqueta={t("correo")} />
       <div>
@@ -87,7 +88,7 @@ export function FormularioIngreso({ siguiente }: { siguiente: string }) {
       {estado.error === "credenciales" ? (
         <p className="text-tenue text-sm">{t("sinContrasenaAun")}</p>
       ) : null}
-    </form>
+    </Formulario>
   );
 }
 
@@ -112,8 +113,8 @@ export function FormularioRegistro() {
     );
   }
   return (
-    <form action={accion} className="space-y-4">
-      <Campo id="nombre" etiqueta={t("nombre")}>
+    <Formulario accion={accion} className="space-y-4">
+      <Campo requerido id="nombre" etiqueta={t("nombre")}>
         <input
           id="nombre"
           name="nombre"
@@ -130,7 +131,7 @@ export function FormularioRegistro() {
         {pendiente ? t("creando") : t("crearCuenta")}
       </button>
       {estado.error ? <Mensaje tipo="error" texto={t(`errores.${estado.error}`)} /> : null}
-    </form>
+    </Formulario>
   );
 }
 
@@ -145,13 +146,13 @@ export function FormularioRecuperar() {
     return <Mensaje tipo="exito" texto={t("recuperacionEnviada")} />;
   }
   return (
-    <form action={accion} className="space-y-4">
+    <Formulario accion={accion} className="space-y-4">
       <CampoCorreo etiqueta={t("correo")} />
       <button type="submit" disabled={pendiente} className={claseBotonAncho}>
         {t("enviarRecuperacion")}
       </button>
       {estado.error ? <Mensaje tipo="error" texto={t(`errores.${estado.error}`)} /> : null}
-    </form>
+    </Formulario>
   );
 }
 
@@ -163,7 +164,7 @@ export function FormularioContrasena() {
     {},
   );
   return (
-    <form action={accion} className="max-w-md space-y-4">
+    <Formulario accion={accion} className="max-w-md space-y-4">
       <CampoContrasena etiqueta={t("contrasenaNueva")} ayuda={t("reglaContrasena")} nueva />
       <CampoContrasena id="confirmacion" etiqueta={t("confirmarContrasena")} nueva />
       <button type="submit" disabled={pendiente} className={claseBotonPrimario}>
@@ -171,6 +172,6 @@ export function FormularioContrasena() {
       </button>
       {estado.ok ? <Mensaje tipo="exito" texto={t("contrasenaGuardada")} /> : null}
       {estado.error ? <Mensaje tipo="error" texto={t(`errores.${estado.error}`)} /> : null}
-    </form>
+    </Formulario>
   );
 }

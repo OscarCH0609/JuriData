@@ -8,7 +8,22 @@
     "principal": "Navegación principal",
     "menu": "Menú",
     "cerrarMenu": "Cerrar menú",
-    "saltarAlContenido": "Saltar al contenido"
+    "saltarAlContenido": "Saltar al contenido",
+    "volver": {
+      "escritorio": "Volver al escritorio",
+      "clientes": "Volver a clientes",
+      "procesos": "Volver a procesos",
+      "expedientes": "Volver a expedientes",
+      "agenda": "Volver a la agenda",
+      "cobros": "Volver a cobros",
+      "reportes": "Volver a reportes",
+      "protocolo": "Volver al protocolo",
+      "configuracion": "Volver a configuración",
+      "ficha": "Volver a la ficha",
+      "proceso": "Volver al proceso",
+      "expediente": "Volver al expediente"
+    },
+    "buscarExpediente": "Número de expediente"
   },
   "idioma": {
     "etiqueta": "Idioma",
@@ -128,7 +143,18 @@
     "errores": {
       "validacion": "Revisá los datos marcados e intentá de nuevo.",
       "servidor": "No pudimos guardar los cambios. Intentá de nuevo en un momento.",
-      "permiso": "No tenés permiso para hacer este cambio."
+      "permiso": "No tenés permiso para hacer este cambio.",
+      "numeroUsado": "Ese número de expediente ya fue utilizado. Escribí otro."
+    },
+    "obligatorios": {
+      "nota": "Los campos con <marca>*</marca> son obligatorios.",
+      "falta": "Este dato es obligatorio.",
+      "correo": "Escribí un correo válido, por ejemplo nombre@correo.com.",
+      "corto": "Escribí al menos {minimo} caracteres.",
+      "minimo": "El valor mínimo es {minimo}.",
+      "maximo": "El valor máximo es {maximo}.",
+      "formato": "Revisá este dato.",
+      "resumen": "No se guardó. Completá o corregí los campos marcados en rojo."
     }
   },
   "cuentas": {
@@ -237,8 +263,6 @@
       "telefono": "Teléfono",
       "correo": "Correo del despacho",
       "guardar": "Guardar datos del despacho",
-      "prefijo": "Prefijo de expedientes",
-      "prefijoAyuda": "Los números quedan así: EXP-2026-001.",
       "diasRecordatorio": "Días de aviso",
       "diasRecordatorioAyuda": "Cuántos días antes llega el recordatorio por correo.",
       "tasaIva": "IVA de honorarios (%)",
@@ -432,18 +456,30 @@
         "distrito": "Revisá el distrito.",
         "direccion": "Es demasiado largo.",
         "ocupacion": "Es demasiado largo.",
-        "notas": "Es demasiado largo."
+        "notas": "Es demasiado largo.",
+        "estado_civil": "Elegí una opción.",
+        "idioma": "Elegí una opción."
       },
       "idioma": "Idioma de los documentos",
       "idiomaAyuda": "Estados de cuenta y correos salen en este idioma.",
       "idiomas": {
         "es": "Español",
         "en": "Inglés"
+      },
+      "estadoCivil": "Estado civil",
+      "sinEstadoCivil": "Elegí una opción",
+      "estadosCiviles": {
+        "soltero": "Soltero/a",
+        "casado": "Casado/a",
+        "union_de_hecho": "Unión de hecho",
+        "separado": "Separado/a judicialmente",
+        "divorciado": "Divorciado/a",
+        "viudo": "Viudo/a"
       }
     },
     "importacion": {
       "instrucciones": "Subí un archivo CSV (separado por comas o punto y coma) con una fila de encabezados. Antes de importar vas a ver una vista previa.",
-      "columnas": "nombre, identificacion, relacion (cliente o contraparte), tipo (fisica o juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, notas",
+      "columnas": "nombre, identificacion, relacion (cliente o contraparte), tipo (fisica o juridica), telefono, correo, provincia, canton, distrito, direccion, ocupacion, estado_civil, notas",
       "archivo": "Archivo CSV",
       "resumen": "{total} filas leídas, {validas} listas para importar.",
       "vistaPrevia": "Vista previa de la importación",
@@ -467,7 +503,31 @@
       "en": "Inglés"
     },
     "noEliminable": "No se puede eliminar porque tiene expedientes. Cerrá o archivá sus expedientes; la ficha se conserva como respaldo.",
-    "errorEliminar": "No pudimos eliminarlo. Intentá de nuevo."
+    "errorEliminar": "No pudimos eliminarlo. Intentá de nuevo.",
+    "fotos": {
+      "titulo": "Fotos",
+      "descripcion": "Fotos de la cédula u otro documento. Solo las ve el equipo del despacho con acceso a clientes.",
+      "opcional": "Opcional. También las podés agregar después, desde la ficha.",
+      "tipos": {
+        "frente": "Cédula, frente",
+        "dorso": "Cédula, dorso",
+        "otra": "Otra foto"
+      },
+      "agregar": "Agregar foto",
+      "agregarFoto": "Agregar foto: {foto}",
+      "subiendo": "Un momento…",
+      "ver": "{foto}, abrir en tamaño completo",
+      "eliminar": "Eliminar",
+      "eliminarFoto": "Eliminar foto: {foto}",
+      "confirmar": "Sí, eliminar",
+      "conservar": "Conservar",
+      "errores": {
+        "formato": "No pudimos leer esa foto. Usá una imagen JPG o PNG de menos de 30 MB.",
+        "servidor": "No pudimos guardar la foto. Intentá de nuevo en un momento.",
+        "eliminar": "No pudimos eliminar la foto. Intentá de nuevo en un momento.",
+        "alCrear": "Los datos se guardaron, pero una foto no se pudo subir. Agregala desde aquí."
+      }
+    }
   },
   "procesos": {
     "nueva": "Nueva plantilla",
@@ -535,7 +595,8 @@
       "quitarCampo": "Quitar campo",
       "agregarCampo": "Agregar campo",
       "guardar": "Guardar plantilla",
-      "avisoVersion": "Se guarda como versión nueva. Los expedientes existentes conservan la suya."
+      "avisoVersion": "Se guarda como versión nueva. Los expedientes existentes conservan la suya.",
+      "errorOpciones": "Una lista necesita al menos una opción."
     }
   },
   "plazos": {
@@ -563,7 +624,7 @@
   },
   "expedientes": {
     "buscar": "Buscar",
-    "buscarPlaceholder": "Título, número interno o número judicial",
+    "buscarPlaceholder": "Número, título o nombre del cliente",
     "estado": "Estado",
     "estados": {
       "activo": "Activo",
@@ -608,7 +669,7 @@
     },
     "nuevo": {
       "encabezado": "Nuevo expediente",
-      "descripcion": "Elegí el cliente y la plantilla. Las etapas se copian al expediente y el plazo de la primera empieza a correr desde la fecha de apertura.",
+      "descripcion": "Escribí el número, elegí el cliente y la plantilla. Las etapas se copian al expediente y el plazo de la primera empieza a correr desde la fecha de apertura.",
       "titulo": "Título",
       "tituloAyuda": "Por ejemplo: Diferencias por carrera profesional.",
       "cliente": "Cliente",
@@ -629,12 +690,22 @@
       "faltanClientes": "Para abrir un expediente primero necesitás al menos un cliente.",
       "faltanPlantillas": "Para abrir un expediente primero necesitás al menos una plantilla de proceso.",
       "crearCliente": "Agregar cliente",
-      "crearPlantilla": "Crear plantilla"
+      "crearPlantilla": "Crear plantilla",
+      "elegirCliente": "Elegí un cliente"
     },
     "cobros": "Cobros",
     "acuerdoHonorarios": "Acuerdo de honorarios",
     "estadoCuenta": "Estado de cuenta",
-    "registrarCargo": "Registrar cargo"
+    "registrarCargo": "Registrar cargo",
+    "numero": {
+      "etiqueta": "Número de expediente",
+      "ayuda": "El que usa tu despacho. No se puede repetir.",
+      "revisando": "Revisando si está disponible…",
+      "disponible": "Este número está disponible.",
+      "usado": "El número {numero} ya fue utilizado en «{titulo}». Escribí otro."
+    },
+    "todosLosEstados": "Todos los estados",
+    "vacioTodos": "Todavía no hay expedientes."
   },
   "agenda": {
     "calculadora": "Calculadora de plazos",
@@ -744,7 +815,6 @@
     },
     "acuerdo": {
       "titulo": "Acuerdo de honorarios",
-      "volverExpediente": "Volver al expediente",
       "verEstadoCuenta": "Ver estado de cuenta",
       "tipo": "Tipo de acuerdo",
       "tipos": {
@@ -758,9 +828,7 @@
         "cuota_litis": "Un porcentaje de lo que se obtenga en el proceso."
       },
       "monto": "Monto",
-      "montoAyuda": "Para monto fijo o por etapa.",
       "porcentaje": "Porcentaje",
-      "porcentajeAyuda": "Para cuota litis.",
       "notas": "Condiciones",
       "notasAyuda": "Forma de pago, adelantos, qué incluye y qué no.",
       "guardar": "Guardar acuerdo"
@@ -861,7 +929,6 @@
     },
     "gastos": {
       "descripcionPagina": "Alquiler, servicios, papelería y demás gastos del despacho, con el IVA que pagaste.",
-      "volver": "Volver a reportes",
       "nuevo": "Registrar gasto",
       "guardar": "Guardar gasto",
       "fecha": "Fecha",
@@ -895,7 +962,7 @@
     "contacto": "Para consultas sobre estos documentos o sobre tus datos, escribí a",
     "privacidad": {
       "titulo": "Política de privacidad",
-      "fecha": "30 de diciembre de 2026",
+      "fecha": "1 de enero de 2027",
       "secciones": [
         {
           "titulo": "Qué es JuriData",
@@ -914,7 +981,7 @@
           "titulo": "Qué datos recogemos",
           "parrafos": [
             "De tu cuenta de Google: nombre, correo electrónico y foto de perfil, que Google nos entrega cuando iniciás sesión.",
-            "Lo que vos o tu despacho ingresan: clientes, contrapartes, expedientes, actuaciones, eventos, cobros, gastos y escrituras.",
+            "Lo que vos o tu despacho ingresan: clientes (incluidos su estado civil y las fotos de su identificación, si las adjuntan), contrapartes, expedientes, actuaciones, eventos, cobros, gastos y escrituras.",
             "Si conectás Google Calendar: los eventos del calendario JuriData que la app crea en tu cuenta y los cambios que hagás en ellos.",
             "Cookies estrictamente necesarias: la sesión y el idioma elegido. No usamos cookies de publicidad ni de analítica."
           ]
@@ -936,8 +1003,8 @@
         {
           "titulo": "Dónde se guardan y cómo se protegen",
           "parrafos": [
-            "La información se guarda en servidores de Supabase (base de datos y autenticación) y la aplicación se sirve desde Netlify. Estos proveedores pueden estar fuera de Costa Rica.",
-            "Cada despacho solo puede ver sus propios datos: la base de datos aplica reglas de acceso por fila. Las credenciales de Google se guardan cifradas y nunca se envían al navegador. Toda la comunicación viaja cifrada por HTTPS."
+            "La información se guarda en servidores de Supabase (base de datos, archivos y autenticación) y la aplicación se sirve desde Netlify. Estos proveedores pueden estar fuera de Costa Rica.",
+            "Cada despacho solo puede ver sus propios datos: la base de datos aplica reglas de acceso por fila. Las fotos de los clientes están en un espacio privado y solo se abren con enlaces temporales. Las credenciales de Google se guardan cifradas y nunca se envían al navegador. Toda la comunicación viaja cifrada por HTTPS."
           ]
         },
         {
@@ -1074,7 +1141,6 @@
       "vencioEl": "Venció el {fecha}",
       "periodo": "Del {desde} al {hasta}",
       "navegar": "Cambiar de quincena",
-      "volver": "Volver al protocolo",
       "anterior": "Quincena anterior",
       "siguiente": "Quincena siguiente",
       "presentadoEl": "Presentado el {fecha}",

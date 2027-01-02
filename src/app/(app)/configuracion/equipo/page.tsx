@@ -130,11 +130,12 @@ export default async function PaginaEquipo() {
         </h2>
         <p className="text-tenue mt-1">{t(conGoogle ? "invitarAyuda" : "invitarSinGoogle")}</p>
         <FormularioAccion
+          limpiar
           accion={invitarAsistente}
           textoBoton={t("enviarInvitacion")}
           className="mt-4 space-y-6"
         >
-          <Campo id="correo-invitacion" etiqueta={t("correo")}>
+          <Campo requerido id="correo-invitacion" etiqueta={t("correo")}>
             <input
               id="correo-invitacion"
               name="correo"

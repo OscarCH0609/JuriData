@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { claseBotonPrimario, claseControl } from "@/components/ui/clases";
 import { Campo } from "@/components/ui/Campo";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { crearDespacho, type EstadoBienvenida } from "./acciones";
 
@@ -14,8 +15,9 @@ export function FormularioBienvenida() {
   const [estado, accion, pendiente] = useActionState<EstadoBienvenida, FormData>(crearDespacho, {});
 
   return (
-    <form action={accion} className="mt-8 space-y-6">
+    <Formulario accion={accion} className="mt-8 space-y-6">
       <Campo
+        requerido
         id="nombre"
         etiqueta={t("nombreDespacho")}
         ayuda={t("nombreAyuda")}
@@ -41,6 +43,6 @@ export function FormularioBienvenida() {
         {t("crear")}
       </button>
       {estado.error === "servidor" ? <Mensaje tipo="error" texto={t("errorServidor")} /> : null}
-    </form>
+    </Formulario>
   );
 }

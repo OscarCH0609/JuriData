@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { EnlaceVolver } from "@/components/ui/EnlaceVolver";
 import { Marca } from "@/features/navegacion/Marca";
 
 /**
@@ -10,14 +11,18 @@ import { Marca } from "@/features/navegacion/Marca";
 export async function MarcoAcceso({
   titulo,
   descripcion,
+  volver,
   children,
 }: {
   titulo: string;
   descripcion?: string;
+  /** Muestra la flecha de regreso a la pantalla de ingreso. */
+  volver?: boolean;
   children: ReactNode;
 }) {
   const t = await getTranslations("cuentas.ingresar");
   const tApp = await getTranslations("app");
+  const tAcceso = await getTranslations("cuentas.acceso");
   const tLegal = await getTranslations("legal");
 
   return (
@@ -27,7 +32,16 @@ export async function MarcoAcceso({
           <Marca />
         </Link>
         <p className="text-tenue mt-2 max-w-sm">{t("queEs")}</p>
-        <h1 className="mt-10 text-2xl font-semibold tracking-tight text-balance">{titulo}</h1>
+        {volver ? (
+          <div className="mt-8">
+            <EnlaceVolver href="/ingresar" texto={tAcceso("volverIngresar")} />
+          </div>
+        ) : null}
+        <h1
+          className={`${volver ? "mt-4" : "mt-10"} text-2xl font-semibold tracking-tight text-balance`}
+        >
+          {titulo}
+        </h1>
         {descripcion ? <p className="text-tenue mt-2">{descripcion}</p> : null}
 
         <div className="mt-8">{children}</div>

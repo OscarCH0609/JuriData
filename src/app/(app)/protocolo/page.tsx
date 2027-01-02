@@ -179,11 +179,12 @@ export default async function PaginaProtocolo() {
             </ul>
             {!abierto ? (
               <FormularioAccion
+                limpiar
                 accion={abrirTomo}
                 textoBoton={t("abrirTomo")}
                 className="mt-4 space-y-3"
               >
-                <Campo id="numero" etiqueta={t("numeroTomo")}>
+                <Campo requerido id="numero" etiqueta={t("numeroTomo")}>
                   <input
                     id="numero"
                     name="numero"
@@ -194,7 +195,7 @@ export default async function PaginaProtocolo() {
                     className={`${claseControl} tabular-nums`}
                   />
                 </Campo>
-                <Campo id="fecha_apertura" etiqueta={t("fechaApertura")}>
+                <Campo requerido id="fecha_apertura" etiqueta={t("fechaApertura")}>
                   <input
                     id="fecha_apertura"
                     name="fecha_apertura"
@@ -204,10 +205,11 @@ export default async function PaginaProtocolo() {
                     className={`${claseControl} tabular-nums`}
                   />
                 </Campo>
-                <Campo id="total_folios" etiqueta={t("totalFolios")}>
+                <Campo requerido id="total_folios" etiqueta={t("totalFolios")}>
                   <input
                     id="total_folios"
                     name="total_folios"
+                    required
                     type="number"
                     min={1}
                     max={1000}

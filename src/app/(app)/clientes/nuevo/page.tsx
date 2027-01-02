@@ -15,7 +15,7 @@ export default async function PaginaNuevoCliente({
   searchParams: Promise<{ relacion?: string }>;
 }) {
   const { relacion } = await searchParams;
-  await requerirModulo("clientes");
+  const { despachoId } = await requerirModulo("clientes");
   const t = await getTranslations("clientes");
   const esContraparte = relacion === "contraparte";
 
@@ -24,6 +24,7 @@ export default async function PaginaNuevoCliente({
       <EncabezadoPagina titulo={esContraparte ? t("nuevaContraparte") : t("nuevoCliente")} />
       <div className="mt-8">
         <FormularioPersona
+          despachoId={despachoId}
           inicial={{
             relacion: esContraparte ? "contraparte" : "cliente",
             tipo: "fisica",

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { Campo } from "@/components/ui/Campo";
 import {
   claseBotonPeligro,
@@ -13,6 +13,7 @@ import {
   claseBotonSecundario,
   claseControl,
 } from "@/components/ui/clases";
+import { NotaObligatorios } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { guardarPlantilla } from "./acciones";
 import { esquemaPlantilla, type DatosPlantilla, type EntradaPlantilla } from "./esquema";
@@ -49,6 +50,7 @@ export function EditorPlantilla({
   });
   const etapas = useFieldArray({ control, name: "etapas" });
   const campos = useFieldArray({ control, name: "campos" });
+  const camposActuales = useWatch({ control, name: "campos" });
 
   const enviar = handleSubmit((datos) => {
     setError(false);
@@ -62,16 +64,19 @@ export function EditorPlantilla({
   });
 
   return (
-    <form onSubmit={enviar} className="space-y-10" noValidate>
+    <form onSubmit={enviar} className="group/form space-y-10" noValidate>
+      <NotaObligatorios />
       <fieldset className="space-y-6">
         <legend className="text-lg font-semibold">{t("datos")}</legend>
         <Campo
+          requerido
           id="nombre"
           etiqueta={t("nombre")}
           error={errors.nombre ? t("errorNombre") : undefined}
         >
           <input
             id="nombre"
+            required
             aria-invalid={Boolean(errors.nombre)}
             {...register("nombre")}
             className={claseControl}
@@ -129,12 +134,15 @@ export function EditorPlantilla({
               </p>
               <div className="border-regla space-y-4 border-l pl-6">
                 <Campo
+                  requerido
                   id={`etapa-${i}-nombre`}
                   etiqueta={t("etapaNombre", { numero: i + 1 })}
                   error={errors.etapas?.[i]?.nombre ? t("errorNombreEtapa") : undefined}
                 >
                   <input
                     id={`etapa-${i}-nombre`}
+                    required
+                    aria-invalid={Boolean(errors.etapas?.[i]?.nombre)}
                     {...register(`etapas.${i}.nombre`)}
                     className={claseControl}
                   />
@@ -230,9 +238,16 @@ export function EditorPlantilla({
         <ul className="divide-regla mt-4 divide-y">
           {campos.fields.map((campo, i) => (
             <li key={campo.id} className="grid gap-4 py-4 sm:grid-cols-[1fr_10rem]">
-              <Campo id={`campo-${i}-etiqueta`} etiqueta={t("campoEtiqueta")}>
+              <Campo
+                requerido
+                id={`campo-${i}-etiqueta`}
+                etiqueta={t("campoEtiqueta")}
+                error={errors.campos?.[i]?.etiqueta ? tComun("obligatorios.falta") : undefined}
+              >
                 <input
                   id={`campo-${i}-etiqueta`}
+                  required
+                  aria-invalid={Boolean(errors.campos?.[i]?.etiqueta)}
                   {...register(`campos.${i}.etiqueta`)}
                   className={claseControl}
                 />
@@ -251,12 +266,16 @@ export function EditorPlantilla({
                 </select>
               </Campo>
               <Campo
+                requerido={camposActuales?.[i]?.tipo === "lista"}
+                error={errors.campos?.[i]?.opciones ? t("errorOpciones") : undefined}
                 id={`campo-${i}-opciones`}
                 etiqueta={t("campoOpciones")}
                 ayuda={t("campoOpcionesAyuda")}
               >
                 <textarea
                   id={`campo-${i}-opciones`}
+                  required={camposActuales?.[i]?.tipo === "lista"}
+                  aria-invalid={Boolean(errors.campos?.[i]?.opciones)}
                   rows={2}
                   {...register(`campos.${i}.opciones`)}
                   className={claseControl}
@@ -303,7 +322,7 @@ export function EditorPlantilla({
         {familiaId ? <p className="text-tenue text-sm">{t("avisoVersion")}</p> : null}
         {error ? <Mensaje tipo="error" texto={tComun("errores.servidor")} /> : null}
         {Object.keys(errors).length > 0 ? (
-          <Mensaje tipo="error" texto={tComun("errores.validacion")} />
+          <Mensaje tipo="error" texto={tComun("obligatorios.resumen")} />
         ) : null}
       </div>
     </form>

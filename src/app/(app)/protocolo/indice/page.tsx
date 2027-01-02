@@ -61,9 +61,6 @@ export default async function PaginaIndice({
         descripcion={t("periodo", { desde: fecha(desde), hasta: fecha(hasta) })}
       />
       <nav aria-label={t("navegar")} className="mt-4 flex flex-wrap gap-6">
-        <Link href="/protocolo" className={claseEnlace}>
-          {t("volver")}
-        </Link>
         <Link href={enlace(anterior)} className={claseEnlace}>
           {t("anterior")}
         </Link>

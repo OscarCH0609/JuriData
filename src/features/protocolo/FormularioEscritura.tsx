@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseControl } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { asentarEscritura, type EstadoEscritura } from "./acciones";
 
@@ -36,11 +37,11 @@ export function FormularioEscritura({
   }, [estado]);
 
   return (
-    <form ref={formulario} action={accion} className="space-y-5">
+    <Formulario ref={formulario} accion={accion} className="space-y-5">
       <input type="hidden" name="tomo_id" value={tomoId} />
       <p className="text-base font-semibold">{t("numero", { numero: siguienteNumero })}</p>
       <div className="grid gap-4 sm:grid-cols-4">
-        <Campo id="fecha" etiqueta={t("fecha")}>
+        <Campo requerido id="fecha" etiqueta={t("fecha")}>
           <input
             id="fecha"
             name="fecha"
@@ -53,7 +54,7 @@ export function FormularioEscritura({
         <Campo id="hora" etiqueta={t("hora")}>
           <input id="hora" name="hora" type="time" className={`${claseControl} tabular-nums`} />
         </Campo>
-        <Campo id="folio_inicio" etiqueta={t("folioInicio")}>
+        <Campo requerido id="folio_inicio" etiqueta={t("folioInicio")}>
           <input
             id="folio_inicio"
             name="folio_inicio"
@@ -64,7 +65,7 @@ export function FormularioEscritura({
             className={`${claseControl} tabular-nums`}
           />
         </Campo>
-        <Campo id="folio_fin" etiqueta={t("folioFin")}>
+        <Campo requerido id="folio_fin" etiqueta={t("folioFin")}>
           <input
             id="folio_fin"
             name="folio_fin"
@@ -76,7 +77,7 @@ export function FormularioEscritura({
           />
         </Campo>
       </div>
-      <Campo id="acto" etiqueta={t("acto")}>
+      <Campo requerido id="acto" etiqueta={t("acto")}>
         <input
           id="acto"
           name="acto"
@@ -86,7 +87,7 @@ export function FormularioEscritura({
           className={claseControl}
         />
       </Campo>
-      <Campo id="otorgantes" etiqueta={t("otorgantes")} ayuda={t("otorgantesAyuda")}>
+      <Campo requerido id="otorgantes" etiqueta={t("otorgantes")} ayuda={t("otorgantesAyuda")}>
         <textarea
           id="otorgantes"
           name="otorgantes"
@@ -119,8 +120,8 @@ export function FormularioEscritura({
         </Campo>
       </div>
       <div className="grid gap-4 sm:grid-cols-4">
-        <Campo id="moneda" etiqueta={tf("moneda")}>
-          <select id="moneda" name="moneda" defaultValue="CRC" className={claseControl}>
+        <Campo requerido id="moneda" etiqueta={tf("moneda")}>
+          <select id="moneda" name="moneda" required defaultValue="CRC" className={claseControl}>
             <option value="CRC">{tf("monedas.CRC")}</option>
             <option value="USD">{tf("monedas.USD")}</option>
           </select>
@@ -169,6 +170,6 @@ export function FormularioEscritura({
           <Mensaje tipo="error" texto={tComun(`errores.${estado.error}`)} />
         ) : null}
       </div>
-    </form>
+    </Formulario>
   );
 }

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseBotonSecundario, claseControl } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import type { EstadoFormulario } from "@/features/configuracion/acciones";
 import { guardarEvento } from "./acciones";
@@ -36,9 +37,9 @@ export function FormularioEvento({
   const [todoElDia, setTodoElDia] = useState(inicial.todo_el_dia);
 
   return (
-    <form action={accion} className="space-y-6">
+    <Formulario accion={accion} className="space-y-6">
       {inicial.id ? <input type="hidden" name="id" value={inicial.id} /> : null}
-      <Campo id="titulo" etiqueta={t("titulo")}>
+      <Campo requerido id="titulo" etiqueta={t("titulo")}>
         <input
           id="titulo"
           name="titulo"
@@ -49,8 +50,14 @@ export function FormularioEvento({
         />
       </Campo>
       <div className="grid gap-6 sm:grid-cols-2">
-        <Campo id="tipo" etiqueta={t("tipo")}>
-          <select id="tipo" name="tipo" defaultValue={inicial.tipo} className={claseControl}>
+        <Campo requerido id="tipo" etiqueta={t("tipo")}>
+          <select
+            id="tipo"
+            name="tipo"
+            required
+            defaultValue={inicial.tipo}
+            className={claseControl}
+          >
             {(["audiencia", "vencimiento", "cita", "firma", "otro"] as const).map((tipo) => (
               <option key={tipo} value={tipo}>
                 {tTipos(tipo)}
@@ -58,7 +65,7 @@ export function FormularioEvento({
             ))}
           </select>
         </Campo>
-        <Campo id="fecha" etiqueta={t("fecha")}>
+        <Campo requerido id="fecha" etiqueta={t("fecha")}>
           <input
             id="fecha"
             name="fecha"
@@ -81,7 +88,7 @@ export function FormularioEvento({
       </label>
       {todoElDia ? null : (
         <div className="grid gap-6 sm:grid-cols-2">
-          <Campo id="hora_inicio" etiqueta={t("horaInicio")}>
+          <Campo requerido id="hora_inicio" etiqueta={t("horaInicio")}>
             <input
               id="hora_inicio"
               name="hora_inicio"
@@ -151,6 +158,6 @@ export function FormularioEvento({
         </Link>
         {estado.error ? <Mensaje tipo="error" texto={tComun(`errores.${estado.error}`)} /> : null}
       </div>
-    </form>
+    </Formulario>
   );
 }

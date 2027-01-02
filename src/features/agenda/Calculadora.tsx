@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseControl } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import { calcularPlazo } from "./acciones";
 
@@ -13,9 +14,9 @@ export function Calculadora({ hoy }: { hoy: string }) {
   const [estado, accion, pendiente] = useActionState(calcularPlazo, {});
 
   return (
-    <form action={accion} className="space-y-6">
+    <Formulario accion={accion} className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-3">
-        <Campo id="desde" etiqueta={t("desde")} ayuda={t("desdeAyuda")}>
+        <Campo requerido id="desde" etiqueta={t("desde")} ayuda={t("desdeAyuda")}>
           <input
             id="desde"
             name="desde"
@@ -25,7 +26,7 @@ export function Calculadora({ hoy }: { hoy: string }) {
             className={`${claseControl} tabular-nums`}
           />
         </Campo>
-        <Campo id="dias" etiqueta={t("dias")}>
+        <Campo requerido id="dias" etiqueta={t("dias")}>
           <input
             id="dias"
             name="dias"
@@ -37,8 +38,8 @@ export function Calculadora({ hoy }: { hoy: string }) {
             className={`${claseControl} tabular-nums`}
           />
         </Campo>
-        <Campo id="tipo" etiqueta={t("tipo")}>
-          <select id="tipo" name="tipo" defaultValue="habiles" className={claseControl}>
+        <Campo requerido id="tipo" etiqueta={t("tipo")}>
+          <select id="tipo" name="tipo" required defaultValue="habiles" className={claseControl}>
             <option value="habiles">{t("habiles")}</option>
             <option value="naturales">{t("naturales")}</option>
           </select>
@@ -59,6 +60,6 @@ export function Calculadora({ hoy }: { hoy: string }) {
         </div>
       ) : null}
       {estado.error ? <Mensaje tipo="error" texto={t("error")} /> : null}
-    </form>
+    </Formulario>
   );
 }

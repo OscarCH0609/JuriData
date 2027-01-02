@@ -28,7 +28,7 @@ export default async function PaginaPerfil() {
             className={`${claseControl} bg-fondo`}
           />
         </Campo>
-        <Campo id="nombre" etiqueta={t("nombre")}>
+        <Campo requerido id="nombre" etiqueta={t("nombre")}>
           <input
             id="nombre"
             name="nombre"

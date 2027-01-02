@@ -5,8 +5,10 @@ import { useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { Campo } from "@/components/ui/Campo";
 import { claseBotonPrimario, claseBotonSecundario, claseControl } from "@/components/ui/clases";
+import { Formulario } from "@/components/ui/Formulario";
 import { Mensaje } from "@/components/ui/Mensaje";
 import type { CampoGuardado } from "@/features/procesos/esquema";
+import { CampoNumero } from "./CampoNumero";
 import { crearExpediente, type EstadoNuevo } from "./acciones";
 
 interface Opcion {
@@ -54,19 +56,32 @@ export function FormularioExpediente({
   }
 
   return (
-    <form action={accion} className="space-y-6">
-      <Campo id="titulo" etiqueta={t("titulo")} ayuda={t("tituloAyuda")} error={error("titulo")}>
+    <Formulario accion={accion} className="space-y-6">
+      <CampoNumero
+        id="numero"
+        errorServidor={estado.error === "numeroUsado" ? tComun("errores.numeroUsado") : undefined}
+      />
+      <Campo
+        requerido
+        id="titulo"
+        etiqueta={t("titulo")}
+        ayuda={t("tituloAyuda")}
+        error={error("titulo")}
+      >
         <input id="titulo" name="titulo" required maxLength={300} className={claseControl} />
       </Campo>
       <div className="grid gap-6 sm:grid-cols-2">
-        <Campo id="cliente_id" etiqueta={t("cliente")} error={error("cliente_id")}>
+        <Campo requerido id="cliente_id" etiqueta={t("cliente")} error={error("cliente_id")}>
           <select
             id="cliente_id"
             name="cliente_id"
             required
-            defaultValue={clienteInicial}
+            defaultValue={clienteInicial ?? ""}
             className={claseControl}
           >
+            <option value="" disabled>
+              {t("elegirCliente")}
+            </option>
             {clientes.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nombre}
@@ -84,10 +99,11 @@ export function FormularioExpediente({
             ))}
           </select>
         </Campo>
-        <Campo id="plantilla_id" etiqueta={t("plantilla")} error={error("plantilla_id")}>
+        <Campo requerido id="plantilla_id" etiqueta={t("plantilla")} error={error("plantilla_id")}>
           <select
             id="plantilla_id"
             name="plantilla_id"
+            required
             value={plantillaId}
             onChange={(e) => setPlantillaId(e.target.value)}
             className={claseControl}
@@ -99,10 +115,11 @@ export function FormularioExpediente({
             ))}
           </select>
         </Campo>
-        <Campo id="responsable_id" etiqueta={t("responsable")}>
+        <Campo requerido id="responsable_id" etiqueta={t("responsable")}>
           <select
             id="responsable_id"
             name="responsable_id"
+            required
             defaultValue={usuarioId}
             className={claseControl}
           >
@@ -124,7 +141,7 @@ export function FormularioExpediente({
         <Campo id="oficina" etiqueta={t("oficina")} ayuda={t("oficinaAyuda")}>
           <input id="oficina" name="oficina" maxLength={200} className={claseControl} />
         </Campo>
-        <Campo id="apertura" etiqueta={t("apertura")} ayuda={t("aperturaAyuda")}>
+        <Campo requerido id="apertura" etiqueta={t("apertura")} ayuda={t("aperturaAyuda")}>
           <input
             id="apertura"
             name="apertura"
@@ -153,6 +170,7 @@ export function FormularioExpediente({
           <legend className="text-base font-semibold">{t("camposPlantilla")}</legend>
           {plantilla.campos.map((c) => (
             <Campo
+              requerido={c.requerido}
               key={`${plantillaId}-${c.clave}`}
               id={`campo_${c.clave}`}
               etiqueta={c.etiqueta}
@@ -195,6 +213,6 @@ export function FormularioExpediente({
         </Link>
         {estado.error ? <Mensaje tipo="error" texto={tComun(`errores.${estado.error}`)} /> : null}
       </div>
-    </form>
+    </Formulario>
   );
 }

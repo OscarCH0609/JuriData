@@ -34,8 +34,8 @@ export default async function PaginaAreas() {
           </li>
         ))}
       </ul>
-      <FormularioAccion accion={crearArea} textoBoton={t("agregar")} className="space-y-4">
-        <Campo id="nombre-area" etiqueta={t("nueva")}>
+      <FormularioAccion limpiar accion={crearArea} textoBoton={t("agregar")} className="space-y-4">
+        <Campo requerido id="nombre-area" etiqueta={t("nueva")}>
           <input
             id="nombre-area"
             name="nombre"

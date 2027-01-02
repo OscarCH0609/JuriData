@@ -1,0 +1,33 @@
+// Del framework Bootstrap solo se usa la base de su botón (`.btn`). Como módulo
+// CSS, sus clases quedan aisladas y no chocan con las utilidades de Tailwind
+// (las dos bibliotecas comparten nombres como `.border` o `.p-4`).
+@import "functions";
+@import "variables";
+@import "maps";
+@import "mixins";
+
+// Sin variantes de color: el botón usa los colores de la app.
+$theme-colors: ();
+@import "buttons";
+
+.volver {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-width: 0;
+  --bs-btn-color: var(--color-tinta);
+  --bs-btn-bg: var(--color-superficie);
+  --bs-btn-border-radius: var(--radius-control);
+  --bs-btn-hover-color: var(--color-tinta);
+  --bs-btn-hover-bg: var(--color-fondo);
+  --bs-btn-active-color: var(--color-tinta);
+  --bs-btn-active-bg: var(--color-regla);
+  --bs-btn-focus-box-shadow: 0 0 0 2px var(--color-superficie), 0 0 0 4px var(--color-acento);
+
+  // Cuadrado de 40 px, con el mismo alto y borde que los demás botones.
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  box-shadow: var(--shadow-control);
+}

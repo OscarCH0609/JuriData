@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CampoNumero } from "@/features/expedientes/CampoNumero";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -326,7 +327,8 @@ export default async function PaginaExpediente({ params }: { params: Promise<{ i
               className="mt-4 space-y-4"
             >
               <input type="hidden" name="id" value={x.id} />
-              <Campo id="titulo-e" etiqueta={t("tituloCampo")}>
+              <CampoNumero key={x.numero} id="numero-e" inicial={x.numero} expedienteId={x.id} />
+              <Campo requerido id="titulo-e" etiqueta={t("tituloCampo")}>
                 <input
                   id="titulo-e"
                   name="titulo"
@@ -351,10 +353,11 @@ export default async function PaginaExpediente({ params }: { params: Promise<{ i
                   className={claseControl}
                 />
               </Campo>
-              <Campo id="responsable-e" etiqueta={t("responsable")}>
+              <Campo requerido id="responsable-e" etiqueta={t("responsable")}>
                 <select
                   id="responsable-e"
                   name="responsable_id"
+                  required
                   defaultValue={x.responsable_id ?? ""}
                   className={claseControl}
                 >

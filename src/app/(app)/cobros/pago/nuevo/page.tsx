@@ -46,8 +46,14 @@ export default async function PaginaNuevoPago({
           hoy={hoyCostaRica()}
         />
         <div className="grid gap-6 sm:grid-cols-2">
-          <Campo id="metodo" etiqueta={t("formulario.metodo")}>
-            <select id="metodo" name="metodo" defaultValue="sinpe" className={claseControl}>
+          <Campo requerido id="metodo" etiqueta={t("formulario.metodo")}>
+            <select
+              id="metodo"
+              name="metodo"
+              required
+              defaultValue="sinpe"
+              className={claseControl}
+            >
               {METODOS_PAGO.map((m) => (
                 <option key={m} value={m}>
                   {t(`metodos.${m}`)}

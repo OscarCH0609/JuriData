@@ -9,11 +9,15 @@ import { obtenerContexto } from "@/features/cuentas/contexto";
 import { empujarEvento, quitarDeGoogle } from "@/features/google/sincronizacion";
 import type { CampoGuardado, Plantilla } from "@/features/procesos/esquema";
 import { hoyCostaRica, sumarPlazo, type Fecha } from "@/lib/plazos";
+import { limpiarNumero, normalizarNumero } from "@/lib/texto";
 import type { EtapaExpediente } from "./tipos";
 
 const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+const numeroExpediente = z.string().max(40).transform(limpiarNumero).pipe(z.string().min(1));
+
 const esquemaNuevo = z.object({
+  numero: numeroExpediente,
   titulo: z.string().trim().min(1).max(300),
   cliente_id: z.uuid(),
   contraparte_id: z.union([z.literal(""), z.uuid()]).transform((v) => v || null),
@@ -28,14 +32,43 @@ const esquemaNuevo = z.object({
     .trim()
     .max(200)
     .transform((v) => v || null),
-  responsable_id: z.union([z.literal(""), z.uuid()]).transform((v) => v || null),
+  responsable_id: z.uuid(),
   honorarios_pactados: z
     .union([z.literal(""), z.coerce.number().min(0).max(999_999_999_999)])
     .transform((v) => (v === "" ? null : v)),
   apertura: fecha,
 });
 
-export type EstadoNuevo = { error?: "validacion" | "servidor"; campo?: string };
+export type EstadoNuevo = { error?: "validacion" | "servidor" | "numeroUsado"; campo?: string };
+
+/** Código de Postgres para un valor único repetido. */
+const REPETIDO = "23505";
+
+export interface UsoDeNumero {
+  id: string;
+  numero: string;
+  titulo: string;
+}
+
+/** Busca si un número ya lo tiene otro expediente del despacho. */
+export async function consultarNumero(
+  numero: string,
+  excluir?: string,
+): Promise<UsoDeNumero | null> {
+  const datos = z
+    .object({ numero: z.string().min(1).max(40), excluir: z.uuid().optional() })
+    .safeParse({ numero, excluir });
+  if (!datos.success) return null;
+  const { supabase, despachoId } = await obtenerContexto();
+  let consulta = supabase
+    .from("expedientes")
+    .select("id, numero, titulo")
+    .eq("despacho_id", despachoId)
+    .eq("numero_normalizado", normalizarNumero(datos.data.numero));
+  if (datos.data.excluir) consulta = consulta.neq("id", datos.data.excluir);
+  const { data } = await consulta.maybeSingle<UsoDeNumero>();
+  return data;
+}
 
 /** Vencimiento y evento de agenda de una etapa que empieza hoy (o en `inicio`). */
 async function programarEtapa(
@@ -95,6 +128,27 @@ async function borrarVencimiento(
   for (const e of data ?? []) await quitarDeGoogle(e.creado_por, e.google_event_id);
 }
 
+/** Los vencimientos llevan el número en el título: si cambia, también ahí. */
+async function renombrarVencimientos(
+  supabase: Awaited<ReturnType<typeof obtenerContexto>>["supabase"],
+  expedienteId: string,
+  anterior: string,
+  nuevo: string,
+) {
+  const { data } = await supabase
+    .from("eventos")
+    .select("id, titulo")
+    .eq("expediente_id", expedienteId)
+    .not("etapa_id", "is", null)
+    .returns<{ id: string; titulo: string }[]>();
+  for (const e of data ?? []) {
+    if (!e.titulo.startsWith(`${anterior} · `)) continue;
+    const titulo = nuevo + e.titulo.slice(anterior.length);
+    await supabase.from("eventos").update({ titulo }).eq("id", e.id);
+    await empujarEvento(e.id);
+  }
+}
+
 /** Crea un expediente a partir de una plantilla y programa el vencimiento de la primera etapa. */
 export async function crearExpediente(
   _previo: EstadoNuevo,
@@ -123,24 +177,19 @@ export async function crearExpediente(
     if (valor) campos[c.clave] = valor;
   }
 
-  const { data: numero, error: errorNumero } = await supabase.rpc("siguiente_numero_expediente", {
-    p_despacho_id: despachoId,
-  });
-  if (errorNumero || !numero) return { error: "servidor" };
-
   const { data: expediente, error } = await supabase
     .from("expedientes")
     .insert({
       ...datos.data,
       despacho_id: despachoId,
-      numero,
       area_id: plantilla.area_id,
       campos,
       creado_por: usuario.id,
-      responsable_id: datos.data.responsable_id ?? usuario.id,
     })
     .select("id")
     .single<{ id: string }>();
+  // Otra persona pudo usar el número entre la revisión y este momento.
+  if (error?.code === REPETIDO) return { error: "numeroUsado", campo: "numero" };
   if (error || !expediente) return { error: "servidor" };
 
   const { data: etapas, error: errorEtapas } = await supabase
@@ -167,7 +216,7 @@ export async function crearExpediente(
     await programarEtapa(primera, datos.data.apertura, {
       despachoId,
       expedienteId: expediente.id,
-      numero: numero as string,
+      numero: datos.data.numero,
       usuarioId: usuario.id,
       extras: await obtenerInhabiles(supabase, despachoId),
     });
@@ -315,6 +364,7 @@ export async function actualizarDatosExpediente(
   const datos = z
     .object({
       id: z.uuid(),
+      numero: numeroExpediente,
       titulo: z.string().trim().min(1).max(300),
       numero_judicial: z
         .string()
@@ -326,7 +376,7 @@ export async function actualizarDatosExpediente(
         .trim()
         .max(200)
         .transform((v) => v || null),
-      responsable_id: z.union([z.literal(""), z.uuid()]).transform((v) => v || null),
+      responsable_id: z.uuid(),
       honorarios_pactados: z
         .union([z.literal(""), z.coerce.number().min(0).max(999_999_999_999)])
         .transform((v) => (v === "" ? null : v)),
@@ -335,8 +385,17 @@ export async function actualizarDatosExpediente(
   if (!datos.success) return { error: "validacion" as const };
   const { id, ...cambios } = datos.data;
   const { supabase } = await obtenerContexto();
+  const { data: previo } = await supabase
+    .from("expedientes")
+    .select("numero")
+    .eq("id", id)
+    .single<{ numero: string }>();
   const { error } = await supabase.from("expedientes").update(cambios).eq("id", id);
+  if (error?.code === REPETIDO) return { error: "numeroUsado" as const };
   if (error) return { error: "servidor" as const };
+  if (previo && previo.numero !== cambios.numero) {
+    await renombrarVencimientos(supabase, id, previo.numero, cambios.numero);
+  }
   revalidatePath(`/expedientes/${id}`);
   return { ok: true };
 }

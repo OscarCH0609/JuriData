@@ -15,6 +15,7 @@ El primer diseño ("editorial sobrio": papel crema, serifas y reglas finas) se v
 - Un azul de acento para selección, enlaces y "hoy"; un color por área de práctica, asignado por su orden en el despacho (las áreas son editables); rojo solo para lo vencido.
 - Iconos de **Phosphor** (`@phosphor-icons/react`, MIT), de un solo color.
 - El elemento propio de JuriData es `LineaDePlazos`: cada plazo es una barra sobre los días hábiles. En pantallas angostas se vuelve una lista con las fechas escritas.
+- De **Bootstrap 5** solo se usa la base de su botón (`.btn`), para el botón de retroceso, con el ícono `arrow-left` de Bootstrap Icons. Se compila con Sass como módulo CSS (`EnlaceVolver.module.scss`): cargar Bootstrap completo chocaría con Tailwind, porque comparten nombres de clase y los dos reinician los estilos base.
 
 Los tokens siguen en `@theme`, en `src/app/globals.css`, y `tests/contraste.test.ts` verifica el contraste AA.
 
