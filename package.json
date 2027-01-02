@@ -67,7 +67,7 @@
     "sass": "^1.109.0",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "vitest": "^5.1.2"
   }
 }
